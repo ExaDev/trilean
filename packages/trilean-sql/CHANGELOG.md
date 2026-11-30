@@ -1,3 +1,15 @@
+## [3.0.27](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.26...trilean-sql%403.0.27) (2026-11-30)
+
+### Build System
+
+* **deps-dev:** bump typescript-eslint from 8.73.0 to 8.74.0 ([ac7b057](https://github.com/ExaDev/trilean/commit/ac7b0570743a74644ba2cbcaf7526dcf987ec704))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.11
+- Updated trilean to 3.3.3
+
 ## [3.0.26](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.25...trilean-sql%403.0.26) (2026-11-30)
 
 ### Build System
