@@ -1,12 +1,12 @@
 {
   "name": "trilean-linear",
   "description": "A linear-system solver for trilean: solveLinear, a registry function that solves a square system over matrices by Gaussian elimination with partial pivoting, and refuses a singular one as an indeterminate domain-error. It is kept out of the evaluator because solving is not closed-form.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "bugs": {
     "url": "https://github.com/ExaDev/trilean/issues"
   },
   "dependencies": {
-    "trilean": "3.3.3"
+    "trilean": "3.3.4"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",

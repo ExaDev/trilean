@@ -1,3 +1,9 @@
+## [2.0.12](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.11...trilean-regex%402.0.12) (2026-11-30)
+
+### Build System
+
+* **deps-dev:** bump @exadev/eslint-config from 3.1.0 to 3.1.2 ([eb93c80](https://github.com/ExaDev/trilean/commit/eb93c80fe8ecc1a50a55fd60bacd49313e994803))
+
 ## [2.0.11](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.10...trilean-regex%402.0.11) (2026-11-30)
 
 ### Build System

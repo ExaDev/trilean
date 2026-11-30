@@ -1,3 +1,15 @@
+## [3.0.28](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.27...trilean-sql%403.0.28) (2026-11-30)
+
+### Build System
+
+* **deps-dev:** bump @exadev/eslint-config from 3.1.0 to 3.1.2 ([eb93c80](https://github.com/ExaDev/trilean/commit/eb93c80fe8ecc1a50a55fd60bacd49313e994803))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.12
+- Updated trilean to 3.3.4
+
 ## [3.0.27](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.26...trilean-sql%403.0.27) (2026-11-30)
 
 ### Build System
