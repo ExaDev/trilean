@@ -1,3 +1,20 @@
+## [3.0.26](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.25...trilean-sql%403.0.26) (2026-11-30)
+
+### Build System
+
+* **deps-dev:** bump @electric-sql/pglite from 0.5.16 to 0.5.17 ([6c2965e](https://github.com/ExaDev/trilean/commit/6c2965efa5644f34f2fddf6517a64490f228d31e))
+* **deps-dev:** bump @vitest/coverage-v8 from 5.1.0 to 5.1.1 ([ecd22b2](https://github.com/ExaDev/trilean/commit/ecd22b2074308c773e51ba3d3deab75df8ad2571))
+* **deps-dev:** bump better-sqlite3 from 13.1.1 to 13.2.0 ([6f8fe2d](https://github.com/ExaDev/trilean/commit/6f8fe2d23b1c43f253b585f14447c39c5e321b94))
+* **deps-dev:** bump turbo from 2.11.11 to 2.11.13 ([28095cb](https://github.com/ExaDev/trilean/commit/28095cbf1717fbbeca07fa0c55aea371a8d18939))
+* **deps-dev:** bump typescript-eslint from 8.72.2 to 8.73.0 ([c74e6b4](https://github.com/ExaDev/trilean/commit/c74e6b4fb8473580839f3eaa004c4409886616b9))
+* **deps-dev:** bump vitest from 5.1.0 to 5.1.1 ([70744af](https://github.com/ExaDev/trilean/commit/70744afd32b097391ddfa01a463bb1c2097c71c2))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.10
+- Updated trilean to 3.3.2
+
 ## [3.0.25](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.24...trilean-sql%403.0.25) (2026-11-23)
 
 

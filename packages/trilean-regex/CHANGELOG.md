@@ -1,3 +1,11 @@
+## [2.0.10](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.9...trilean-regex%402.0.10) (2026-11-30)
+
+### Build System
+
+* **deps-dev:** bump turbo from 2.11.11 to 2.11.13 ([28095cb](https://github.com/ExaDev/trilean/commit/28095cbf1717fbbeca07fa0c55aea371a8d18939))
+* **deps-dev:** bump typescript-eslint from 8.72.2 to 8.73.0 ([c74e6b4](https://github.com/ExaDev/trilean/commit/c74e6b4fb8473580839f3eaa004c4409886616b9))
+* **deps-dev:** bump vitest from 5.1.0 to 5.1.1 ([70744af](https://github.com/ExaDev/trilean/commit/70744afd32b097391ddfa01a463bb1c2097c71c2))
+
 ## [2.0.9](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.8...trilean-regex%402.0.9) (2026-11-20)
 
 ### Build System

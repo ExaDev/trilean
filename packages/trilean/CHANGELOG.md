@@ -1,3 +1,21 @@
+## [3.3.2](https://github.com/ExaDev/trilean/compare/trilean%403.3.1...trilean%403.3.2) (2026-11-30)
+
+### Build System
+
+* **deps-dev:** bump @cloudflare/vitest-plugin from 1.8.2 to 1.8.3 ([1406c9b](https://github.com/ExaDev/trilean/commit/1406c9b977a66020675276bc0074a2f009d5b726))
+* **deps-dev:** bump @cloudflare/vitest-plugin from 1.8.3 to 1.8.4 ([0b01edb](https://github.com/ExaDev/trilean/commit/0b01edbc92bc9f3ef4d8cd81f61cea7a03c8670d))
+* **deps-dev:** bump @cloudflare/vitest-plugin from 1.8.4 to 1.8.5 ([dd29930](https://github.com/ExaDev/trilean/commit/dd299307610c0d029724413012d99fa84652b1b5))
+* **deps-dev:** bump @cloudflare/vitest-plugin from 1.8.5 to 1.9.0 ([5956ddc](https://github.com/ExaDev/trilean/commit/5956ddc671dc44730c3da313e22d2feec1ac70cb))
+* **deps-dev:** bump @vitest/coverage-v8 from 5.1.0 to 5.1.1 ([ecd22b2](https://github.com/ExaDev/trilean/commit/ecd22b2074308c773e51ba3d3deab75df8ad2571))
+* **deps-dev:** bump turbo from 2.11.11 to 2.11.13 ([28095cb](https://github.com/ExaDev/trilean/commit/28095cbf1717fbbeca07fa0c55aea371a8d18939))
+* **deps-dev:** bump typescript-eslint from 8.72.2 to 8.73.0 ([c74e6b4](https://github.com/ExaDev/trilean/commit/c74e6b4fb8473580839f3eaa004c4409886616b9))
+* **deps-dev:** bump vitest from 5.1.0 to 5.1.1 ([70744af](https://github.com/ExaDev/trilean/commit/70744afd32b097391ddfa01a463bb1c2097c71c2))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.10
+
 ## [3.3.1](https://github.com/ExaDev/trilean/compare/trilean%403.3.0...trilean%403.3.1) (2026-11-23)
 
 ### Tests

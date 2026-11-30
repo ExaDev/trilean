@@ -1,0 +1,17 @@
+## 1.0.0 (2026-11-30)
+
+### Features
+
+* **trilean-linear:** add a package with solveLinear for matrix values ([bc291eb](https://github.com/ExaDev/trilean/commit/bc291ebcb1e0134b4ab29598217c6d1bc48be735)), references [#210](https://github.com/ExaDev/trilean/issues/210)
+
+### Build System
+
+* **deps-dev:** bump @vitest/coverage-v8 from 5.1.0 to 5.1.1 ([ecd22b2](https://github.com/ExaDev/trilean/commit/ecd22b2074308c773e51ba3d3deab75df8ad2571))
+* **deps-dev:** bump turbo from 2.11.11 to 2.11.13 ([28095cb](https://github.com/ExaDev/trilean/commit/28095cbf1717fbbeca07fa0c55aea371a8d18939))
+* **deps-dev:** bump typescript-eslint from 8.72.2 to 8.73.0 ([c74e6b4](https://github.com/ExaDev/trilean/commit/c74e6b4fb8473580839f3eaa004c4409886616b9))
+* **deps-dev:** bump vitest from 5.1.0 to 5.1.1 ([70744af](https://github.com/ExaDev/trilean/commit/70744afd32b097391ddfa01a463bb1c2097c71c2))
+
+
+### Dependencies
+
+- Updated trilean to 3.3.2
