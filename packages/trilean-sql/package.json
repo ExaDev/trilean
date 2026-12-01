@@ -14,7 +14,7 @@
     "@electric-sql/pglite": "^0.6.0",
     "@exadev/eslint-config": "3.1.2",
     "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.7",
     "@vitest/coverage-v8": "^5.1.1",
     "ajv": "8.20.0",
     "better-sqlite3": "^13.2.0",
