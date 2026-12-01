@@ -1,3 +1,9 @@
+## [2.0.13](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.12...trilean-regex%402.0.13) (2026-12-01)
+
+### Build System
+
+* **deps-dev:** bump @types/node from 26.6.6 to 26.6.7 ([d18bd7c](https://github.com/ExaDev/trilean/commit/d18bd7c160ba4e99dc7a38e332c3d329c0f296c4))
+
 ## [2.0.12](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.11...trilean-regex%402.0.12) (2026-11-30)
 
 ### Build System
