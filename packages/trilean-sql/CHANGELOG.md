@@ -1,3 +1,15 @@
+## [3.0.32](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.31...trilean-sql%403.0.32) (2026-12-03)
+
+### Build System
+
+* **deps-dev:** bump @types/node from 26.6.7 to 26.6.11 ([e9f3546](https://github.com/ExaDev/trilean/commit/e9f35465cacf136ed5baec6fd20f5cbeb187762b))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.14
+- Updated trilean to 3.3.7
+
 ## [3.0.31](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.30...trilean-sql%403.0.31) (2026-12-01)
 
 ### Build System
