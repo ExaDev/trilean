@@ -1,3 +1,14 @@
+## [1.0.6](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.5...trilean-linear%401.0.6) (2026-12-03)
+
+### Build System
+
+* **deps-dev:** bump @vitest/coverage-v8 from 5.1.1 to 5.1.2 ([c7e8e5c](https://github.com/ExaDev/trilean/commit/c7e8e5c77b9e0c86b5f5d9d9f69c08473e3f3106))
+
+
+### Dependencies
+
+- Updated trilean to 3.3.8
+
 ## [1.0.5](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.4...trilean-linear%401.0.5) (2026-12-03)
 
 ### Build System

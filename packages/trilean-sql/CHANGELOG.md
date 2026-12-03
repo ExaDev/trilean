@@ -1,3 +1,14 @@
+## [3.0.33](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.32...trilean-sql%403.0.33) (2026-12-03)
+
+### Build System
+
+* **deps-dev:** bump @vitest/coverage-v8 from 5.1.1 to 5.1.2 ([c7e8e5c](https://github.com/ExaDev/trilean/commit/c7e8e5c77b9e0c86b5f5d9d9f69c08473e3f3106))
+
+
+### Dependencies
+
+- Updated trilean to 3.3.8
+
 ## [3.0.32](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.31...trilean-sql%403.0.32) (2026-12-03)
 
 ### Build System
