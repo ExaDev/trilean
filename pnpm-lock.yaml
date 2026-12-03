@@ -272,7 +272,7 @@ importers:
   packages/trilean:
     dependencies:
       trilean-regex:
-        specifier: 2.0.14
+        specifier: 2.0.15
         version: link:../trilean-regex
     devDependencies:
       '@arethetypeswrong/cli':
@@ -339,7 +339,7 @@ importers:
   packages/trilean-linear:
     dependencies:
       trilean:
-        specifier: 3.3.8
+        specifier: 3.3.9
         version: link:../trilean
     devDependencies:
       '@arethetypeswrong/cli':
@@ -433,10 +433,10 @@ importers:
   packages/trilean-sql:
     dependencies:
       trilean:
-        specifier: 3.3.8
+        specifier: 3.3.9
         version: link:../trilean
       trilean-regex:
-        specifier: 2.0.14
+        specifier: 2.0.15
         version: link:../trilean-regex
     devDependencies:
       '@arethetypeswrong/cli':

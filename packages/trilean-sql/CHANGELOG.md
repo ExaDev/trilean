@@ -1,3 +1,15 @@
+## [3.0.34](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.33...trilean-sql%403.0.34) (2026-12-03)
+
+### Build System
+
+* **deps-dev:** bump vitest from 5.1.1 to 5.1.2 ([a968f1e](https://github.com/ExaDev/trilean/commit/a968f1e3b5b6bc71d13a002136b563db65e024c6))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.15
+- Updated trilean to 3.3.9
+
 ## [3.0.33](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.32...trilean-sql%403.0.33) (2026-12-03)
 
 ### Build System

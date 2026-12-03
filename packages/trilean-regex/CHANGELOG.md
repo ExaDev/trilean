@@ -1,3 +1,9 @@
+## [2.0.15](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.14...trilean-regex%402.0.15) (2026-12-03)
+
+### Build System
+
+* **deps-dev:** bump vitest from 5.1.1 to 5.1.2 ([a968f1e](https://github.com/ExaDev/trilean/commit/a968f1e3b5b6bc71d13a002136b563db65e024c6))
+
 ## [2.0.14](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.13...trilean-regex%402.0.14) (2026-12-03)
 
 ### Build System
