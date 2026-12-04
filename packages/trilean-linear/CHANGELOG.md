@@ -1,3 +1,14 @@
+## [1.0.9](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.8...trilean-linear%401.0.9) (2026-12-04)
+
+### Build System
+
+* **deps-dev:** bump eslint from 10.15.0 to 10.16.0 ([b75fa3e](https://github.com/ExaDev/trilean/commit/b75fa3e1f3e670133ef89c4ffe7faebf0b4368ee))
+
+
+### Dependencies
+
+- Updated trilean to 3.3.11
+
 ## [1.0.8](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.7...trilean-linear%401.0.8) (2026-12-04)
 
 ### Build System

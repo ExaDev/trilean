@@ -1,3 +1,14 @@
+## [3.3.11](https://github.com/ExaDev/trilean/compare/trilean%403.3.10...trilean%403.3.11) (2026-12-04)
+
+### Build System
+
+* **deps-dev:** bump eslint from 10.15.0 to 10.16.0 ([b75fa3e](https://github.com/ExaDev/trilean/commit/b75fa3e1f3e670133ef89c4ffe7faebf0b4368ee))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.17
+
 ## [3.3.10](https://github.com/ExaDev/trilean/compare/trilean%403.3.9...trilean%403.3.10) (2026-12-04)
 
 ### Build System
