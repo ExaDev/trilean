@@ -1,3 +1,15 @@
+## [3.0.35](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.34...trilean-sql%403.0.35) (2026-12-04)
+
+### Build System
+
+* **deps-dev:** bump eslint-config-prettier from 10.1.8 to 10.1.9 ([3194a6e](https://github.com/ExaDev/trilean/commit/3194a6e107549b8850cc7722f4592ebf172b3381))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.16
+- Updated trilean to 3.3.10
+
 ## [3.0.34](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.33...trilean-sql%403.0.34) (2026-12-03)
 
 ### Build System
