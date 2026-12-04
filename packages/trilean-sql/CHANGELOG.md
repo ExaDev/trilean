@@ -1,3 +1,9 @@
+## [3.0.36](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.35...trilean-sql%403.0.36) (2026-12-04)
+
+### Build System
+
+* **deps-dev:** bump @electric-sql/pglite from 0.6.0 to 0.6.1 ([a3660d4](https://github.com/ExaDev/trilean/commit/a3660d43d6e0a4e08c62af035e14502914714c05))
+
 ## [3.0.35](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.34...trilean-sql%403.0.35) (2026-12-04)
 
 ### Build System
