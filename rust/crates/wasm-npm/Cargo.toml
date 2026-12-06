@@ -1,0 +1,13 @@
+[package]
+name = "wasm-npm"
+description = "Turns the output of wasm-bindgen into an npm package: the #init modules for each runtime, the entry point and its declarations, and the checks on the package manifest."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+# Used by the xtask of each repository that ships a wasm package, pinned by git revision, and not published to a registry.
+publish = false
+
+[lints]
+workspace = true

@@ -12,6 +12,7 @@ publish = false
 serde_json.workspace = true
 trilean-eval.workspace = true
 trilean-json-shape.workspace = true
+wasm-npm.workspace = true
 
 [lints]
 workspace = true

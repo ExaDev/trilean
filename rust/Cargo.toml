@@ -9,6 +9,7 @@ members = [
     "crates/trilean-json-shape-derive",
     "crates/trilean-json-shape-pattern",
     "crates/trilean-regex",
+    "crates/wasm-npm",
     "tests/compile-fail",
     "tests/trilean-conformance",
     "xtask",
@@ -25,6 +26,7 @@ homepage = "https://github.com/ExaDev/trilean"
 # A crate published to crates.io names each sibling it depends on with a version as well as a path: crates.io keeps the version and drops the path. The version is the sibling's own, which scripts/crate-versions.py writes here when a release moves it.
 [workspace.dependencies]
 corpus-format = { path = "crates/corpus-format" }
+wasm-npm = { path = "crates/wasm-npm" }
 trilean-eval = { path = "crates/trilean-eval", version = "3.3.11" }
 trilean-json-shape = { path = "crates/trilean-json-shape", version = "3.3.11" }
 trilean-json-shape-derive = { path = "crates/trilean-json-shape-derive", version = "3.3.11" }
