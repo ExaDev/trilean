@@ -34,6 +34,7 @@ allow = [
     { crate = "trilean-regex", reason = "The regular-expression grammar, parser and matcher. It has no dependencies of its own." },
     { crate = "trilean-regex-wasm", reason = "The wasm binding of trilean-regex, built into the npm package." },
     { crate = "xtask", reason = "Builds the npm packages from the binding crates." },
+    { crate = "wasm-npm", reason = "The package generator every repository that ships a wasm package takes by git revision: the #init modules, the entry point and its declarations, and the checks on the manifest. It has no dependencies of its own." },
     { crate = "wasm-bindgen", reason = "The glue between the binding crate and JavaScript; deny-boundaries.toml limits it to binding crates." },
     { crate = "wasm-bindgen-macro", reason = "The attribute macro wasm-bindgen is used through." },
     { crate = "wasm-bindgen-macro-support", reason = "What wasm-bindgen-macro expands with." },

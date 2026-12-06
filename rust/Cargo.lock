@@ -247,12 +247,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "wasm-npm"
+version = "0.0.0"
+
+[[package]]
 name = "xtask"
 version = "0.0.0"
 dependencies = [
  "serde_json",
  "trilean-eval",
  "trilean-json-shape",
+ "wasm-npm",
 ]
 
 [[package]]
