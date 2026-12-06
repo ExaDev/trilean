@@ -43,7 +43,7 @@ fn run(arguments: &[String]) -> Result<(), String> {
             let root = rust.parent().ok_or("the rust directory has no parent")?;
             let layout = Layout {
                 rust: &rust,
-                root,
+                package_directory: &root.join("packages").join(package.name),
                 install_command: "sh scripts/rust.sh install-wasm-bindgen",
             };
             let companion: Option<&dyn Companion> = match package.kind {

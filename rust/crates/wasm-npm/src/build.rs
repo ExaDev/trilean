@@ -51,8 +51,8 @@ fn target_directory(rust: &Path) -> PathBuf {
 pub struct Layout<'a> {
     /// The directory of the Cargo workspace, which holds `Cargo.lock`.
     pub rust: &'a Path,
-    /// The repository root, whose `packages` directory holds each package.
-    pub root: &'a Path,
+    /// The directory of the package being built, which holds its `package.json` and receives its output directory: `packages/<name>` in a repository of several packages, the repository root in one of a single package.
+    pub package_directory: &'a Path,
     /// The command that installs the `wasm-bindgen` command line tool at the version `Cargo.lock` pins, named in the error when the tool is missing or at another version.
     pub install_command: &'a str,
 }
@@ -79,7 +79,7 @@ pub fn build_npm_package(
     let test_hooks = variant == Some(Variant::TestHooks);
     let measure = variant == Some(Variant::Measure);
     let rust = layout.rust;
-    let package_directory = layout.root.join("packages").join(package.name);
+    let package_directory = layout.package_directory.to_path_buf();
     if test_hooks && package.kind != Kind::Api {
         return Err(format!(
             "{} has no copy for the tests of its binding, which only a package whose entry point is the binding's API has",
@@ -163,8 +163,8 @@ pub fn build_npm_package(
 
     if measure {
         println!(
-            "built packages/{}/{out_name}: the glue and the module",
-            package.name
+            "built {}/{out_name}: the glue and the module",
+            package_directory.display()
         );
         return Ok(());
     }
@@ -194,8 +194,8 @@ pub fn build_npm_package(
         );
     }
     println!(
-        "built packages/{}/{out_name}: {}",
-        package.name,
+        "built {}/{out_name}: {}",
+        package_directory.display(),
         written
             .entry_points
             .iter()
