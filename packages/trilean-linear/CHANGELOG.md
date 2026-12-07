@@ -1,3 +1,10 @@
+## [1.0.10](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.9...trilean-linear%401.0.10) (2026-12-07)
+
+
+### Dependencies
+
+- Updated trilean to 3.3.12
+
 ## [1.0.9](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.8...trilean-linear%401.0.9) (2026-12-04)
 
 ### Build System
