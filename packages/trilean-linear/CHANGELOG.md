@@ -1,3 +1,14 @@
+## [1.0.11](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.10...trilean-linear%401.0.11) (2026-12-08)
+
+### Build System
+
+* **deps-dev:** bump globals from 17.14.0 to 17.15.0 ([73e75cf](https://github.com/ExaDev/trilean/commit/73e75cfc327fdf27020057c3f0bcf6d158e18ebc))
+
+
+### Dependencies
+
+- Updated trilean to 3.3.13
+
 ## [1.0.10](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.9...trilean-linear%401.0.10) (2026-12-07)
 
 

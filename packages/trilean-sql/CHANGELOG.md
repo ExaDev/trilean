@@ -1,3 +1,15 @@
+## [3.0.39](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.38...trilean-sql%403.0.39) (2026-12-08)
+
+### Build System
+
+* **deps-dev:** bump globals from 17.14.0 to 17.15.0 ([73e75cf](https://github.com/ExaDev/trilean/commit/73e75cfc327fdf27020057c3f0bcf6d158e18ebc))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.18
+- Updated trilean to 3.3.13
+
 ## [3.0.38](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.37...trilean-sql%403.0.38) (2026-12-07)
 
 
