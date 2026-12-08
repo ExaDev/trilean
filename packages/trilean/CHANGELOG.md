@@ -1,3 +1,9 @@
+## [3.3.14](https://github.com/ExaDev/trilean/compare/trilean%403.3.13...trilean%403.3.14) (2026-12-08)
+
+### Build System
+
+* **deps-dev:** bump @cloudflare/vitest-plugin from 1.10.1 to 1.10.2 ([c4adc43](https://github.com/ExaDev/trilean/commit/c4adc43e980bccba8d6bc2c7325dd678279c8924))
+
 ## [3.3.13](https://github.com/ExaDev/trilean/compare/trilean%403.3.12...trilean%403.3.13) (2026-12-08)
 
 ### Build System

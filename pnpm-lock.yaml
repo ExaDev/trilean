@@ -339,7 +339,7 @@ importers:
   packages/trilean-linear:
     dependencies:
       trilean:
-        specifier: 3.3.13
+        specifier: 3.3.14
         version: link:../trilean
     devDependencies:
       '@arethetypeswrong/cli':
@@ -433,7 +433,7 @@ importers:
   packages/trilean-sql:
     dependencies:
       trilean:
-        specifier: 3.3.13
+        specifier: 3.3.14
         version: link:../trilean
       trilean-regex:
         specifier: 2.0.18

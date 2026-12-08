@@ -1,3 +1,10 @@
+## [3.0.40](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.39...trilean-sql%403.0.40) (2026-12-08)
+
+
+### Dependencies
+
+- Updated trilean to 3.3.14
+
 ## [3.0.39](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.38...trilean-sql%403.0.39) (2026-12-08)
 
 ### Build System
