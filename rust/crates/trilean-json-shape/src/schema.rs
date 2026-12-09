@@ -85,11 +85,15 @@ fn shape_schema(shape: &ShapeDef, options: Writer<'_>) -> Value {
         )],
         Kind::String {
             min_length,
+            max_length,
             pattern,
         } => {
             let mut pairs = typed("string");
             if let Some(least) = min_length {
                 push(&mut pairs, "minLength", count(*least));
+            }
+            if let Some(most) = max_length {
+                push(&mut pairs, "maxLength", count(most.limit));
             }
             if let Some(source) = pattern {
                 push(&mut pairs, "pattern", text(source));

@@ -19,6 +19,7 @@ impl Shape for NonEmptyString {
 
     fn reference() -> ShapeDef {
         ShapeDef::new(Kind::String {
+            max_length: None,
             min_length: Some(1),
             pattern: None,
         })

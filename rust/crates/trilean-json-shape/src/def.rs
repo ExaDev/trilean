@@ -21,6 +21,28 @@ pub enum Class {
     Named,
 }
 
+/// What a limit on the length of a string counts.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum LengthUnit {
+    /// Unicode scalar values, which is what JSON Schema's `maxLength` counts.
+    Chars,
+    /// UTF-16 code units, which is what a JavaScript string's `length` counts.
+    Utf16,
+    /// Bytes of the UTF-8 encoding, which is what a file system limits a name by.
+    Utf8,
+}
+
+/// The longest a string may be, in a unit.
+///
+/// The JSON Schema written for it holds `maxLength` of the same number whatever the unit: a string within the limit
+/// in either of the other units has at most that many characters, so the schema never refuses a string the shape
+/// accepts, and is looser only for text outside ASCII.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct MaxLength {
+    pub limit: usize,
+    pub unit: LengthUnit,
+}
+
 /// What a value of a shape looks like.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Kind {
@@ -34,10 +56,11 @@ pub enum Kind {
     ConstString(String),
     /// One of these strings.
     Enum(Vec<String>),
-    /// A string, at least `min_length` characters long (Unicode scalar values, as JSON Schema counts them) and,
-    /// when `pattern` is given, matching it.
+    /// A string, at least `min_length` characters long (Unicode scalar values, as JSON Schema counts them), at most
+    /// `max_length` long in its unit and, when `pattern` is given, matching it.
     String {
         min_length: Option<usize>,
+        max_length: Option<MaxLength>,
         pattern: Option<String>,
     },
     /// A whole number between the bounds. A number written with a zero fraction (`97.0`) is whole, as in JSON Schema.
@@ -125,6 +148,7 @@ pub enum Constraint {
     ExclusiveMin(f64),
     Max(f64),
     MinLength(usize),
+    MaxLength(MaxLength),
     Pattern(String),
     MinItems(usize),
     MaxItems(usize),
@@ -183,6 +207,9 @@ impl ShapeDef {
             }
             (Kind::String { min_length, .. }, Constraint::MinLength(length)) => {
                 *min_length = Some(length)
+            }
+            (Kind::String { max_length, .. }, Constraint::MaxLength(limit)) => {
+                *max_length = Some(limit)
             }
             (Kind::String { pattern, .. }, Constraint::Pattern(source)) => {
                 check_pattern(&source);

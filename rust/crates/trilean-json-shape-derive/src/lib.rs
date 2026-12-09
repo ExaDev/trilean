@@ -8,7 +8,9 @@
 //! On a container: `strict` (the same as `deny_unknown_fields`), `name = "..."` (the definition name, which is the
 //! type's identifier otherwise), `together(a, b)` (each named field requires the others) and `min_properties = n`.
 //! On a field, a tuple variant's field, and a variant of an untagged enum: `min = n`, `max = n`, `min_length = n`,
-//! `min_items = n`, `max_items = n`, `unique_items`, `min_properties = n`, `pattern = "..."`,
+//! `max_length = n` (characters, as JSON Schema counts them), `max_length_utf16 = n` (UTF-16 code units) and
+//! `max_length_utf8 = n` (bytes of the UTF-8 encoding), the last two written to the schema as `maxLength` of the same
+//! number, which is looser only outside ASCII, `min_items = n`, `max_items = n`, `unique_items`, `min_properties = n`, `pattern = "..."`,
 //! `property_names = "..."` (a pattern the keys of a map match) and `constant = true` or `constant = "text"`. On a
 //! named field only, `prefix_items(A, B)` gives the first items of an array the shapes of those types, in order (JSON
 //! Schema's `prefixItems`), the rest following the element type. Doc comments become descriptions.
@@ -191,6 +193,7 @@ enum Spec {
     ExclusiveMin(f64),
     Max(f64),
     MinLength(usize),
+    MaxLength(usize, &'static str),
     Pattern(String),
     MinItems(usize),
     MaxItems(usize),
@@ -207,6 +210,11 @@ impl Spec {
             Spec::ExclusiveMin(_) => "exclusive_min",
             Spec::Max(_) => "max",
             Spec::MinLength(_) => "min_length",
+            Spec::MaxLength(_, unit) => match *unit {
+                "Chars" => "max_length",
+                "Utf16" => "max_length_utf16",
+                _ => "max_length_utf8",
+            },
             Spec::Pattern(_) => "pattern",
             Spec::MinItems(_) => "min_items",
             Spec::MaxItems(_) => "max_items",
@@ -221,7 +229,7 @@ impl Spec {
     fn classes(&self) -> &'static [&'static str] {
         match self {
             Spec::Min(_) | Spec::ExclusiveMin(_) | Spec::Max(_) => &["Integer", "Number"],
-            Spec::MinLength(_) | Spec::Pattern(_) => &["String"],
+            Spec::MinLength(_) | Spec::MaxLength(..) | Spec::Pattern(_) => &["String"],
             Spec::MinItems(_) | Spec::MaxItems(_) | Spec::UniqueItems | Spec::PrefixItems(_) => {
                 &["Array"]
             }
@@ -239,6 +247,15 @@ impl Spec {
             Spec::Max(bound) => quote! { ::trilean_json_shape::Constraint::Max(#bound) },
             Spec::MinLength(length) => {
                 quote! { ::trilean_json_shape::Constraint::MinLength(#length) }
+            }
+            Spec::MaxLength(limit, unit) => {
+                let unit = Ident::new(unit, Span::call_site());
+                quote! {
+                    ::trilean_json_shape::Constraint::MaxLength(::trilean_json_shape::MaxLength {
+                        limit: #limit,
+                        unit: ::trilean_json_shape::LengthUnit::#unit,
+                    })
+                }
             }
             Spec::Pattern(source) => {
                 quote! { ::trilean_json_shape::Constraint::Pattern(#source.to_owned()) }
@@ -442,6 +459,18 @@ fn read(attributes: &[Attribute], position: Position) -> Result<Attrs> {
                         "max" => Spec::Max(bound),
                         _ => Spec::ExclusiveMin(bound),
                     }));
+                }
+                "max_length" | "max_length_utf16" | "max_length_utf8" => {
+                    applies_to(&on_member)?;
+                    let count = count_of(&meta.value()?.parse::<Lit>()?)?;
+                    attrs.constraints.push(constrained(Spec::MaxLength(
+                        count,
+                        match key.as_str() {
+                            "max_length" => "Chars",
+                            "max_length_utf16" => "Utf16",
+                            _ => "Utf8",
+                        },
+                    )));
                 }
                 "min_length" | "min_items" | "max_items" => {
                     applies_to(&on_member)?;

@@ -40,6 +40,7 @@ impl Shape for JsonValue {
         ShapeDef::new(Kind::OneOf(vec![
             ShapeDef::new(Kind::String {
                 min_length: None,
+                max_length: None,
                 pattern: None,
             }),
             ShapeDef::new(Kind::Number {

@@ -430,6 +430,7 @@ impl Generator<'_> {
             Kind::String {
                 min_length,
                 pattern,
+                ..
             } => Value::String(
                 self.strings(min_length.unwrap_or(0), pattern.as_deref(), true)
                     .into_iter()
@@ -600,6 +601,7 @@ impl Generator<'_> {
             Kind::String {
                 min_length,
                 pattern,
+                ..
             } => {
                 let strings = self.strings(min_length.unwrap_or(0), pattern.as_deref(), true);
                 assert!(
@@ -671,6 +673,7 @@ impl Generator<'_> {
             Kind::String {
                 min_length: Some(length),
                 pattern: None,
+                ..
             } => {
                 rows.push((
                     "at the minimum length".to_owned(),
@@ -795,6 +798,7 @@ impl Generator<'_> {
             Kind::String {
                 min_length,
                 pattern,
+                ..
             } => {
                 add!("not a string", Value::Number(1.0));
                 if let Some(length) = min_length.filter(|length| *length > 0) {
