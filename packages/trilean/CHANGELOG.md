@@ -1,3 +1,9 @@
+## [3.6.0](https://github.com/ExaDev/trilean/compare/trilean%403.5.0...trilean%403.6.0) (2026-12-09)
+
+### Features
+
+* **json-shape:** limit the length of a string in a chosen unit ([8cc3818](https://github.com/ExaDev/trilean/commit/8cc3818d5833fd229da6aef887dd45bafe2cc8b3))
+
 ## [3.5.0](https://github.com/ExaDev/trilean/compare/trilean%403.4.0...trilean%403.5.0) (2026-12-09)
 
 ### Features

@@ -1,3 +1,10 @@
+## [1.0.15](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.14...trilean-linear%401.0.15) (2026-12-09)
+
+
+### Dependencies
+
+- Updated trilean to 3.6.0
+
 ## [1.0.14](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.13...trilean-linear%401.0.14) (2026-12-09)
 
 
