@@ -1,8 +1,8 @@
-// expect: is not supported: a second quantifier, a lazy quantifier and counted repetition are not supported
+// expect: is not supported: a second quantifier and a lazy quantifier are not supported
 use trilean_json_shape::Shape;
 
 #[derive(Shape)]
 pub struct Wrong {
-    #[shape(pattern = "a{2}")]
+    #[shape(pattern = "a*?")]
     pub name: String,
 }
