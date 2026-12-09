@@ -1632,7 +1632,7 @@ mod tests {
                 "`rename` is given twice",
             ),
             (
-                "struct A { #[shape(pattern = \"a{2}\")] a: String }",
+                "struct A { #[shape(pattern = \"a*?\")] a: String }",
                 "is not supported",
             ),
             (

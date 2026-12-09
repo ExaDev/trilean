@@ -7,11 +7,15 @@
 //!
 //! Supported: literal characters, `.` (any character except a line terminator), escaped punctuation (`\.`, `\\`,
 //! `\/` and the other syntax characters, and `\-` inside a class), classes with ranges and negation (`[a-z0-9._-]`,
-//! `[^/]`), groups (`(...)` and `(?:...)`), alternation, the greedy quantifiers `*`, `+` and `?`, and the anchors `^`
-//! and `$`. Anything else (counted repetition, lazy quantifiers, `\d`-style classes, lookaround) is refused, so a
-//! pattern that would mean something else in another engine does not compile.
+//! `[^/]`), groups (`(...)` and `(?:...)`), alternation, the greedy quantifiers `*`, `+` and `?`, counted repetition
+//! (`{n}`, `{n,}` and `{n,m}`, with no count above [`MAX_REPETITION`]) and the anchors `^` and `$`. Anything else
+//! (lazy quantifiers, `\d`-style classes, lookaround) is refused, so a pattern that would mean something else in
+//! another engine does not compile.
 
 use std::fmt;
+
+/// The largest count a counted repetition may name, since the automaton holds one copy of the repeated atom for each.
+pub const MAX_REPETITION: usize = 1024;
 
 /// Why a pattern is not in the supported subset.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -151,11 +155,13 @@ impl Parser<'_> {
                 (1, None)
             } else if self.eat('?') {
                 (0, Some(1))
+            } else if self.eat('{') {
+                self.counts()?
             } else {
                 (1, Some(1))
             };
             if matches!(self.peek(), Some('*' | '+' | '?' | '{')) {
-                return self.fail("a second quantifier, a lazy quantifier and counted repetition are not supported");
+                return self.fail("a second quantifier and a lazy quantifier are not supported");
             }
             if matches!(atom, Atom::Start | Atom::End) && (min, max) != (1, Some(1)) {
                 return self.fail("an anchor cannot be quantified");
@@ -163,6 +169,46 @@ impl Parser<'_> {
             items.push(Item { atom, min, max });
         }
         Ok(items)
+    }
+
+    /// The counts of a counted repetition, after its opening brace: `n}`, `n,}` or `n,m}`.
+    fn counts(&mut self) -> Result<(usize, Option<usize>), PatternError> {
+        let least = self.count()?;
+        let most = if self.eat(',') {
+            if self.peek() == Some('}') {
+                None
+            } else {
+                Some(self.count()?)
+            }
+        } else {
+            Some(least)
+        };
+        if !self.eat('}') {
+            return self.fail("a counted repetition is not closed");
+        }
+        if most.is_some_and(|most| most < least) {
+            return self.fail("a counted repetition has a largest count below its smallest");
+        }
+        Ok((least, most))
+    }
+
+    /// A count written in decimal digits, within [`MAX_REPETITION`].
+    fn count(&mut self) -> Result<usize, PatternError> {
+        let mut count: Option<usize> = None;
+        while let Some(digit) = self.peek().and_then(|next| next.to_digit(10)) {
+            self.position += 1;
+            let next = count
+                .unwrap_or(0)
+                .saturating_mul(10)
+                .saturating_add(digit as usize);
+            if next > MAX_REPETITION {
+                return self.fail(
+                    "a count in a counted repetition is above the largest the subset allows",
+                );
+            }
+            count = Some(next);
+        }
+        count.map_or_else(|| self.fail("a counted repetition needs a count"), Ok)
     }
 
     /// The character an escape after a backslash stands for: punctuation only, and `-` only inside a class, as the
@@ -276,26 +322,29 @@ fn compile_sequence(items: &[Item], next: usize, states: &mut Vec<State>) -> usi
     })
 }
 
+/// The states of one item: the atom as many times as it must occur, then as many more as it may, which for no largest
+/// count is a loop. The copies are laid out from the end, so each is compiled with the state that follows it.
 fn compile_item(item: &Item, next: usize, states: &mut Vec<State>) -> usize {
-    match (item.min, item.max) {
-        (0, Some(1)) => {
-            let atom = compile_atom(&item.atom, next, states);
-            push(states, State::Split(atom, next))
-        }
-        (0, None) => {
+    let mut entry = match item.max {
+        None => {
             let split = push(states, State::Split(next, next));
             let atom = compile_atom(&item.atom, split, states);
             states[split] = State::Split(atom, next);
             split
         }
-        (1, None) => {
-            let split = push(states, State::Split(next, next));
-            let atom = compile_atom(&item.atom, split, states);
-            states[split] = State::Split(atom, next);
-            atom
+        Some(most) => {
+            let mut tail = next;
+            for _ in item.min..most {
+                let atom = compile_atom(&item.atom, tail, states);
+                tail = push(states, State::Split(atom, next));
+            }
+            tail
         }
-        _ => compile_atom(&item.atom, next, states),
+    };
+    for _ in 0..item.min {
+        entry = compile_atom(&item.atom, entry, states);
     }
+    entry
 }
 
 fn compile_atom(atom: &Atom, next: usize, states: &mut Vec<State>) -> usize {
@@ -501,11 +550,31 @@ mod tests {
     #[test]
     fn unsupported_syntax_is_refused() {
         for source in [
-            "a{2}", "a*?", r"\d", r"a\-b", "(?=a)", "(a", "a)", "[", "[]", "[z-a]", "*", "^*",
+            "a*?", "a{}", "a{,3}", "a{3,2}", "a{2", "a{2}{3}", "a{2}*", "a{1025}", "a{x}", r"\d",
+            r"a\-b", "(?=a)", "(a", "a)", "[", "[]", "[z-a]", "*", "^*",
         ] {
             assert!(Pattern::new(source).is_err(), "{source} must be refused");
         }
         assert!(Pattern::new(r"[a\-z]").is_ok());
+    }
+
+    #[test]
+    fn counted_repetition_matches_between_its_counts() {
+        assert!(matches("^a{2}$", "aa"));
+        assert!(!matches("^a{2}$", "a"));
+        assert!(!matches("^a{2}$", "aaa"));
+        assert!(matches("^a{2,}$", "aaaa"));
+        assert!(!matches("^a{2,}$", "a"));
+        assert!(matches("^a{0,2}$", ""));
+        assert!(matches("^a{0,2}$", "aa"));
+        assert!(!matches("^a{0,2}$", "aaa"));
+        assert!(matches("^[A-Za-z0-9][A-Za-z0-9._@-]{0,3}$", "a.b-"));
+        assert!(!matches("^[A-Za-z0-9][A-Za-z0-9._@-]{0,3}$", "a.b-c"));
+        assert!(matches("^(?:ab){1,2}$", "abab"));
+        assert!(!matches("^(?:ab){1,2}$", "ababab"));
+        assert!(matches("^.{3}$", "\u{1F600}\u{1F600}\u{1F600}"));
+        assert!(matches("^a{1024}$", &"a".repeat(1024)));
+        assert!(matches("^(?:a|b){2}c?$", "abc"));
     }
 
     #[test]
