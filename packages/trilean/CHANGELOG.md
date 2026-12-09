@@ -1,3 +1,9 @@
+## [3.5.0](https://github.com/ExaDev/trilean/compare/trilean%403.4.0...trilean%403.5.0) (2026-12-09)
+
+### Features
+
+* **json-shape:** give the first items of an array their own shapes ([9e290e5](https://github.com/ExaDev/trilean/commit/9e290e5cf0f424d12f4abe77c7b3f7dc1b6b59bc))
+
 ## [3.4.0](https://github.com/ExaDev/trilean/compare/trilean%403.3.14...trilean%403.4.0) (2026-12-09)
 
 ### Features
