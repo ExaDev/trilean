@@ -12,6 +12,8 @@
 //! `max_length_utf8 = n` (bytes of the UTF-8 encoding), the last two written to the schema as `maxLength` of the same
 //! number, which is looser only outside ASCII, `min_items = n`, `max_items = n`, `unique_items`, `min_properties = n`, `pattern = "..."`,
 //! `property_names = "..."` (a pattern the keys of a map match) and `constant = true` or `constant = "text"`. On a
+//! named field only, `default_value = false` (or a string or a number) is what the schema says an absent value stands
+//! for, written as `default`, which validation does not apply. On a
 //! named field only, `prefix_items(A, B)` gives the first items of an array the shapes of those types, in order (JSON
 //! Schema's `prefixItems`), the rest following the element type. Doc comments become descriptions.
 //!
@@ -293,6 +295,14 @@ enum Constant {
     Text(String),
 }
 
+/// A value a field's schema says an absent value stands for.
+#[derive(Clone)]
+enum DefaultValue {
+    Bool(bool),
+    Text(String),
+    Number(f64),
+}
+
 /// Everything a `serde` or `shape` attribute can say at any position. Which keys a position may hold is checked
 /// once, in [`read`], and nothing outside it reads an attribute.
 #[derive(Default)]
@@ -311,6 +321,7 @@ struct Attrs {
     flatten: bool,
     constraints: Vec<Constrained>,
     constant: Option<Located>,
+    default_value: Option<DefaultValue>,
 }
 
 fn number_of(expression: &Expr) -> Result<f64> {
@@ -500,6 +511,16 @@ fn read(attributes: &[Attribute], position: Position) -> Result<Attrs> {
                     } else {
                         Spec::KeyPattern(source)
                     }));
+                }
+                "default_value" => {
+                    applies_to(&[Position::Field])?;
+                    attrs.default_value = Some(match meta.value()?.parse::<Lit>()? {
+                        Lit::Bool(flag) => DefaultValue::Bool(flag.value),
+                        Lit::Str(text) => DefaultValue::Text(text.value()),
+                        Lit::Int(number) => DefaultValue::Number(number.base10_parse()?),
+                        Lit::Float(number) => DefaultValue::Number(number.base10_parse()?),
+                        other => return Err(syn::Error::new(other.span(), "default_value takes a boolean, a string or a number")),
+                    });
                 }
                 "constant" => {
                     applies_to(&on_member)?;
@@ -708,6 +729,12 @@ fn fields_definition(members: &[Member]) -> TokenStream2 {
             Some((_, Constant::Text(text))) => Some(quote! { __shape = __shape.constant_string(#text); }),
             None => None,
         };
+        let default_value = match &member.attrs.default_value {
+            Some(DefaultValue::Bool(flag)) => Some(quote! { __shape = __shape.with_default(::trilean_json_shape::Value::Bool(#flag)); }),
+            Some(DefaultValue::Text(text)) => Some(quote! { __shape = __shape.with_default(::trilean_json_shape::Value::String(#text.to_owned())); }),
+            Some(DefaultValue::Number(number)) => Some(quote! { __shape = __shape.with_default(::trilean_json_shape::Value::Number(#number)); }),
+            None => None,
+        };
         let optional = member.attrs.default;
         quote! {
             {
@@ -715,6 +742,7 @@ fn fields_definition(members: &[Member]) -> TokenStream2 {
                 #( __shape = __shape.constrained(#constraints); )*
                 #constant
                 #described
+                #default_value
                 __fields.push(::trilean_json_shape::FieldDef {
                     name: #key.to_owned(),
                     shape: __shape,
