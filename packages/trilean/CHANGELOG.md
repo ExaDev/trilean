@@ -1,3 +1,9 @@
+## [3.4.0](https://github.com/ExaDev/trilean/compare/trilean%403.3.14...trilean%403.4.0) (2026-12-09)
+
+### Features
+
+* **json-shape-pattern:** accept counted repetition in a pattern ([08ad127](https://github.com/ExaDev/trilean/commit/08ad127dfb5a0dfdedbdc1531ab32fdcabb17047))
+
 ## [3.3.14](https://github.com/ExaDev/trilean/compare/trilean%403.3.13...trilean%403.3.14) (2026-12-08)
 
 ### Build System
