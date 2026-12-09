@@ -845,6 +845,7 @@ impl Generator<'_> {
                 min_items,
                 max_items,
                 unique,
+                ..
             } => {
                 add!("not an array", wrong_type("x"));
                 if let Some(least) = min_items.filter(|least| *least > 0) {

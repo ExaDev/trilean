@@ -179,10 +179,13 @@ impl<'a> Checker<'a> {
     /// `value` read as `shape` (see [`normalise`]).
     fn normalised(&self, shape: &ShapeDef, value: &Value) -> Value {
         match (&shape.kind, value) {
-            (Kind::Array { items, .. }, Value::Array(elements)) => Value::Array(
+            (Kind::Array { prefix, items, .. }, Value::Array(elements)) => Value::Array(
                 elements
                     .iter()
-                    .map(|element| self.normalised(items, element))
+                    .enumerate()
+                    .map(|(position, element)| {
+                        self.normalised(prefix.get(position).unwrap_or(items), element)
+                    })
                     .collect(),
             ),
             (Kind::Map { values, .. }, Value::Object(pairs)) => Value::Object(
@@ -296,11 +299,12 @@ impl<'a> Checker<'a> {
                 max,
             } => self.number(false, [*min, *exclusive_min, *max], value),
             Kind::Array {
+                prefix,
                 items,
                 min_items,
                 max_items,
                 unique,
-            } => self.array(items, *min_items, *max_items, *unique, value),
+            } => self.array(prefix, items, *min_items, *max_items, *unique, value),
             Kind::Map {
                 values,
                 min_properties,
@@ -372,6 +376,7 @@ impl<'a> Checker<'a> {
 
     fn array(
         &mut self,
+        prefix: &[ShapeDef],
         items: &ShapeDef,
         min_items: Option<usize>,
         max_items: Option<usize>,
@@ -402,7 +407,7 @@ impl<'a> Checker<'a> {
         }
         for (position, element) in elements.iter().enumerate() {
             self.path.push_index(position);
-            self.shape(items, element);
+            self.shape(prefix.get(position).unwrap_or(items), element);
             self.path.pop();
         }
     }
@@ -552,6 +557,7 @@ mod tests {
     fn a_pattern_is_compiled_once_however_many_values_are_checked() {
         let source = "^unique-counted-[0-9]+$";
         let shape = ShapeDef::new(Kind::Array {
+            prefix: Vec::new(),
             items: Box::new(ShapeDef::new(Kind::String {
                 min_length: None,
                 pattern: Some(source.to_owned()),

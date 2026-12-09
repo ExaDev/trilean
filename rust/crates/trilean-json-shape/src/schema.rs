@@ -107,14 +107,39 @@ fn shape_schema(shape: &ShapeDef, options: Writer<'_>) -> Value {
             max,
         } => bounded("number", [*min, *exclusive_min, *max]),
         Kind::Array {
+            prefix,
             items,
             min_items,
             max_items,
             unique,
         } => {
             let mut pairs = typed("array");
-            if items.kind != Kind::Any || items.description.is_some() {
-                push(&mut pairs, "items", shape_schema(items, options));
+            let rest = items.kind != Kind::Any || items.description.is_some();
+            if prefix.is_empty() {
+                if rest {
+                    push(&mut pairs, "items", shape_schema(items, options));
+                }
+            } else {
+                let shapes = Value::Array(
+                    prefix
+                        .iter()
+                        .map(|part| shape_schema(part, options))
+                        .collect(),
+                );
+                match options.draft {
+                    Draft::Draft07 => {
+                        push(&mut pairs, "items", shapes);
+                        if rest {
+                            push(&mut pairs, "additionalItems", shape_schema(items, options));
+                        }
+                    }
+                    Draft::Draft2020_12 => {
+                        push(&mut pairs, "prefixItems", shapes);
+                        if rest {
+                            push(&mut pairs, "items", shape_schema(items, options));
+                        }
+                    }
+                }
             }
             if let Some(least) = min_items {
                 push(&mut pairs, "minItems", count(*least));
@@ -387,7 +412,9 @@ fn refers_to(definitions: &Definitions, name: &str) -> bool {
 fn mentions(shape: &ShapeDef, name: &str) -> bool {
     match &shape.kind {
         Kind::Ref(target) => target == name,
-        Kind::Array { items, .. } => mentions(items, name),
+        Kind::Array { prefix, items, .. } => {
+            prefix.iter().any(|part| mentions(part, name)) || mentions(items, name)
+        }
         Kind::Map { values, .. } => mentions(values, name),
         Kind::Object(definition) => {
             definition

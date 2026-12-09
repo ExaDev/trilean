@@ -52,6 +52,8 @@ pub enum Kind {
         max: Option<f64>,
     },
     Array {
+        /// The shapes of the first items, one each in order (JSON Schema's `prefixItems`); `items` describes the rest.
+        prefix: Vec<ShapeDef>,
         items: Box<ShapeDef>,
         min_items: Option<usize>,
         max_items: Option<usize>,
@@ -127,6 +129,8 @@ pub enum Constraint {
     MinItems(usize),
     MaxItems(usize),
     UniqueItems,
+    /// The shapes of the first items of an array, in order.
+    PrefixItems(Vec<ShapeDef>),
     MinProperties(usize),
     KeyPattern(String),
 }
@@ -191,6 +195,7 @@ impl ShapeDef {
                 *max_items = Some(count)
             }
             (Kind::Array { unique, .. }, Constraint::UniqueItems) => *unique = true,
+            (Kind::Array { prefix, .. }, Constraint::PrefixItems(shapes)) => *prefix = shapes,
             (Kind::Map { min_properties, .. }, Constraint::MinProperties(count)) => {
                 *min_properties = Some(count);
             }
@@ -272,7 +277,10 @@ impl Definitions {
                         visit(additional, strip);
                     }
                 }
-                Kind::Array { items, .. } => visit(items, strip),
+                Kind::Array { prefix, items, .. } => {
+                    prefix.iter_mut().for_each(|part| visit(part, strip));
+                    visit(items, strip);
+                }
                 Kind::Map { values, .. } => visit(values, strip),
                 Kind::OneOf(shapes) | Kind::AllOf(shapes) => {
                     shapes.iter_mut().for_each(|part| visit(part, strip));

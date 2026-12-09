@@ -295,3 +295,71 @@ fn typescript_declarations_follow_the_shape() {
     assert!(tagged.contains(r#"kind: "leaf""#), "{tagged}");
     assert!(tagged.contains("children: Node[];"), "{tagged}");
 }
+
+/// A text of at least one character.
+#[derive(Shape, Debug, PartialEq)]
+#[serde(untagged)]
+enum Present {
+    Text(#[shape(min_length = 1)] String),
+}
+
+/// A program and its arguments.
+#[derive(Shape, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
+struct Argv {
+    #[shape(prefix_items(Present), min_items = 1)]
+    command: Vec<String>,
+}
+
+#[test]
+fn the_first_items_of_an_array_follow_their_own_shapes() {
+    for valid in [
+        r#"{"command":["ls"]}"#,
+        r#"{"command":["ls",""]}"#,
+        r#"{"command":["ls","-l","dir"]}"#,
+    ] {
+        assert!(Argv::accepts(&parse(valid)), "{valid}");
+    }
+    for invalid in [
+        r#"{"command":[""]}"#,
+        r#"{"command":["","x"]}"#,
+        r#"{"command":[]}"#,
+        r#"{"command":["ls",1]}"#,
+    ] {
+        assert!(!Argv::accepts(&parse(invalid)), "{invalid}");
+    }
+    let refused =
+        Argv::from_json(&parse(r#"{"command":["","x"]}"#)).expect_err("the program is empty");
+    assert_eq!(
+        refused
+            .0
+            .iter()
+            .map(trilean_json_shape::Issue::pointer)
+            .collect::<Vec<_>>(),
+        ["/command/0"],
+        "{refused:?}"
+    );
+}
+
+#[test]
+fn a_prefix_is_written_in_both_drafts_and_as_a_tuple() {
+    let defaults = SchemaOptions::default();
+    let schema = schema_of::<Argv>("Argv", &defaults).to_string();
+    assert!(schema.contains(r#""prefixItems":[{"$ref":"#), "{schema}");
+    assert!(schema.contains(r#""items":{"type":"string"}"#), "{schema}");
+    let draft07 = SchemaOptions {
+        draft: Draft::Draft07,
+        ..SchemaOptions::default()
+    };
+    let schema = schema_of::<Argv>("Argv", &draft07).to_string();
+    assert!(schema.contains(r#""items":[{"$ref":"#), "{schema}");
+    assert!(
+        schema.contains(r#""additionalItems":{"type":"string"}"#),
+        "{schema}"
+    );
+    let written = typescript_declarations(&Definitions::of::<Argv>());
+    assert!(
+        written.contains("command: [Present, ...string[]];"),
+        "{written}"
+    );
+}

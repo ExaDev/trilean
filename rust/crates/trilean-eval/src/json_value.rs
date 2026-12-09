@@ -50,6 +50,7 @@ impl Shape for JsonValue {
             ShapeDef::new(Kind::Bool),
             ShapeDef::new(Kind::Null),
             ShapeDef::new(Kind::Array {
+                prefix: Vec::new(),
                 items: itself(),
                 min_items: None,
                 max_items: None,
