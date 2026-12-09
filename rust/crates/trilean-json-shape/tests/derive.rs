@@ -363,3 +363,44 @@ fn a_prefix_is_written_in_both_drafts_and_as_a_tuple() {
         "{written}"
     );
 }
+
+/// Names bounded by what a file system counts.
+#[derive(Shape, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
+struct Bounded {
+    #[shape(max_length = 3)]
+    chars: Option<String>,
+    #[shape(max_length_utf16 = 3)]
+    units: Option<String>,
+    #[shape(max_length_utf8 = 3)]
+    bytes: Option<String>,
+}
+
+#[test]
+fn a_string_is_limited_in_the_unit_it_names() {
+    // "é" is one character, one UTF-16 unit and two bytes; "😀" is one character, two UTF-16 units and four bytes.
+    for (field, text, accepted) in [
+        ("chars", "abc", true),
+        ("chars", "abcd", false),
+        ("chars", "😀😀😀", true),
+        ("units", "abc", true),
+        ("units", "😀😀", false),
+        ("units", "é😀", true),
+        ("bytes", "abc", true),
+        ("bytes", "éé", false),
+        ("bytes", "éa", true),
+        ("bytes", "😀", false),
+    ] {
+        let document = format!(
+            r#"{{"{field}":{}}}"#,
+            serde_json::to_string(text).expect("text")
+        );
+        assert_eq!(Bounded::accepts(&parse(&document)), accepted, "{document}");
+    }
+}
+
+#[test]
+fn a_length_limit_is_written_as_max_length_whatever_its_unit() {
+    let schema = schema_of::<Bounded>("Bounded", &SchemaOptions::default()).to_string();
+    assert_eq!(schema.matches(r#""maxLength":3"#).count(), 3, "{schema}");
+}

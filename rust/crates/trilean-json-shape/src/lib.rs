@@ -46,7 +46,10 @@ mod typescript;
 mod validate;
 mod value;
 
-pub use def::{Class, Constraint, Definitions, FieldDef, Kind, ObjectDef, Registry, ShapeDef};
+pub use def::{
+    Class, Constraint, Definitions, FieldDef, Kind, LengthUnit, MaxLength, ObjectDef, Registry,
+    ShapeDef,
+};
 pub use path::{Issue, Issues, Path, PathSegment};
 pub use pattern::{Pattern, PatternError};
 pub use schema::{Draft, SchemaOptions, json_schema, schema_definitions, schema_of};

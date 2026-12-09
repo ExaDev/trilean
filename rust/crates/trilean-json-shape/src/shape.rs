@@ -96,6 +96,7 @@ impl Shape for String {
     fn reference() -> ShapeDef {
         ShapeDef::new(Kind::String {
             min_length: None,
+            max_length: None,
             pattern: None,
         })
     }

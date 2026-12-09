@@ -7,7 +7,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use crate::def::{Definitions, Kind, ObjectDef, ShapeDef};
+use crate::def::{Definitions, Kind, LengthUnit, MaxLength, ObjectDef, ShapeDef};
 use crate::path::{Issue, Path};
 use crate::value::Value;
 
@@ -286,8 +286,9 @@ impl<'a> Checker<'a> {
             }
             Kind::String {
                 min_length,
+                max_length,
                 pattern,
-            } => self.string(*min_length, pattern.as_deref(), value),
+            } => self.string(*min_length, *max_length, pattern.as_deref(), value),
             Kind::Integer {
                 min,
                 exclusive_min,
@@ -330,7 +331,13 @@ impl<'a> Checker<'a> {
         }
     }
 
-    fn string(&mut self, min_length: Option<usize>, pattern: Option<&str>, value: &Value) {
+    fn string(
+        &mut self,
+        min_length: Option<usize>,
+        max_length: Option<MaxLength>,
+        pattern: Option<&str>,
+        value: &Value,
+    ) {
         let Some(text) = value.as_str() else {
             return self.expect_type("a string", value);
         };
@@ -338,6 +345,16 @@ impl<'a> Checker<'a> {
             && text.chars().count() < least
         {
             self.report(format!("expected at least {least} characters"));
+        }
+        if let Some(most) = max_length {
+            let (length, noun) = match most.unit {
+                LengthUnit::Chars => (text.chars().count(), "characters"),
+                LengthUnit::Utf16 => (text.encode_utf16().count(), "UTF-16 code units"),
+                LengthUnit::Utf8 => (text.len(), "bytes"),
+            };
+            if length > most.limit {
+                self.report(format!("expected at most {} {noun}", most.limit));
+            }
         }
         if let Some(source) = pattern {
             match crate::pattern::shared(source) {
@@ -560,6 +577,7 @@ mod tests {
             prefix: Vec::new(),
             items: Box::new(ShapeDef::new(Kind::String {
                 min_length: None,
+                max_length: None,
                 pattern: Some(source.to_owned()),
             })),
             min_items: None,
