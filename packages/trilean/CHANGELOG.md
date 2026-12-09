@@ -1,3 +1,9 @@
+## [3.7.0](https://github.com/ExaDev/trilean/compare/trilean%403.6.0...trilean%403.7.0) (2026-12-09)
+
+### Features
+
+* **json-shape:** publish the default a field stands for ([5ddc98f](https://github.com/ExaDev/trilean/commit/5ddc98f3f1c614c7c9f4b5ceba690798e1a6251a))
+
 ## [3.6.0](https://github.com/ExaDev/trilean/compare/trilean%403.5.0...trilean%403.6.0) (2026-12-09)
 
 ### Features
