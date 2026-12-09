@@ -404,3 +404,42 @@ fn a_length_limit_is_written_as_max_length_whatever_its_unit() {
     let schema = schema_of::<Bounded>("Bounded", &SchemaOptions::default()).to_string();
     assert_eq!(schema.matches(r#""maxLength":3"#).count(), 3, "{schema}");
 }
+
+/// Settings whose absent members the schema says stand for a value.
+#[derive(Shape, Debug, PartialEq)]
+#[serde(deny_unknown_fields)]
+struct Defaulted {
+    #[shape(default_value = false)]
+    flag: Option<bool>,
+    #[shape(default_value = "plain")]
+    style: Option<String>,
+    #[shape(default_value = 3)]
+    count: Option<u32>,
+    plain: Option<bool>,
+}
+
+#[test]
+fn a_default_is_published_and_never_applied() {
+    let schema = schema_of::<Defaulted>("Defaulted", &SchemaOptions::default()).to_string();
+    assert!(
+        schema.contains(r#""flag":{"type":"boolean","default":false}"#),
+        "{schema}"
+    );
+    assert!(
+        schema.contains(r#""style":{"type":"string","default":"plain"}"#),
+        "{schema}"
+    );
+    assert!(schema.contains(r#""default":3"#), "{schema}");
+    assert_eq!(schema.matches(r#""default""#).count(), 3, "{schema}");
+    // Validation does not fill an absent member in: the default is for the reader of the schema.
+    let read = Defaulted::from_json(&parse("{}")).expect("every member is optional");
+    assert_eq!(
+        read,
+        Defaulted {
+            flag: None,
+            style: None,
+            count: None,
+            plain: None
+        }
+    );
+}

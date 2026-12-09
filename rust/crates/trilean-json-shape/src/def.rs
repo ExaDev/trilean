@@ -4,6 +4,7 @@
 use std::any::TypeId;
 
 use crate::shape::Shape;
+use crate::value::Value;
 
 /// The class of a type's shape, which decides at compile time which `#[shape(...)]` constraints may apply to a field
 /// of that type. A named type (a derived struct or enum) is written as a reference to its definition, so no
@@ -109,6 +110,9 @@ pub enum Kind {
 #[derive(Clone, Debug, PartialEq)]
 pub struct ShapeDef {
     pub description: Option<String>,
+    /// The value a reader of the schema is told an absent value stands for (JSON Schema's `default`). It is an
+    /// annotation: validation does not apply it.
+    pub default: Option<Value>,
     pub kind: Kind,
 }
 
@@ -163,8 +167,15 @@ impl ShapeDef {
     pub fn new(kind: Kind) -> Self {
         ShapeDef {
             description: None,
+            default: None,
             kind,
         }
+    }
+
+    /// Says that an absent value stands for `value`, which the schema writes as `default`.
+    pub fn with_default(mut self, value: Value) -> Self {
+        self.default = Some(value);
+        self
     }
 
     pub fn described(mut self, description: &str) -> Self {

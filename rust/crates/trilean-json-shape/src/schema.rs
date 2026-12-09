@@ -208,6 +208,9 @@ fn shape_schema(shape: &ShapeDef, options: Writer<'_>) -> Value {
     if let Some(description) = &shape.description {
         push(&mut pairs, "description", text(description));
     }
+    if let Some(default) = &shape.default {
+        push(&mut pairs, "default", default.clone());
+    }
     object(pairs)
 }
 
