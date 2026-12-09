@@ -194,6 +194,7 @@ impl<T: Shape> Shape for Vec<T> {
     const CLASS: Class = Class::Array;
     fn reference() -> ShapeDef {
         ShapeDef::new(Kind::Array {
+            prefix: Vec::new(),
             items: Box::new(T::reference()),
             min_items: None,
             max_items: None,

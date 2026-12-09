@@ -9,8 +9,9 @@
 //! type's identifier otherwise), `together(a, b)` (each named field requires the others) and `min_properties = n`.
 //! On a field, a tuple variant's field, and a variant of an untagged enum: `min = n`, `max = n`, `min_length = n`,
 //! `min_items = n`, `max_items = n`, `unique_items`, `min_properties = n`, `pattern = "..."`,
-//! `property_names = "..."` (a pattern the keys of a map match) and `constant = true` or `constant = "text"`. Doc
-//! comments become descriptions.
+//! `property_names = "..."` (a pattern the keys of a map match) and `constant = true` or `constant = "text"`. On a
+//! named field only, `prefix_items(A, B)` gives the first items of an array the shapes of those types, in order (JSON
+//! Schema's `prefixItems`), the rest following the element type. Doc comments become descriptions.
 //!
 //! Supported types: a struct with named fields (an object), an enum of unit variants (a string enum), an enum with
 //! `#[serde(tag = "...")]` whose variants are unit, struct or newtype variants over a struct (an internally tagged
@@ -196,6 +197,7 @@ enum Spec {
     UniqueItems,
     MinProperties(usize),
     KeyPattern(String),
+    PrefixItems(Vec<Type>),
 }
 
 impl Spec {
@@ -211,6 +213,7 @@ impl Spec {
             Spec::UniqueItems => "unique_items",
             Spec::MinProperties(_) => "min_properties",
             Spec::KeyPattern(_) => "property_names",
+            Spec::PrefixItems(_) => "prefix_items",
         }
     }
 
@@ -219,7 +222,9 @@ impl Spec {
         match self {
             Spec::Min(_) | Spec::ExclusiveMin(_) | Spec::Max(_) => &["Integer", "Number"],
             Spec::MinLength(_) | Spec::Pattern(_) => &["String"],
-            Spec::MinItems(_) | Spec::MaxItems(_) | Spec::UniqueItems => &["Array"],
+            Spec::MinItems(_) | Spec::MaxItems(_) | Spec::UniqueItems | Spec::PrefixItems(_) => {
+                &["Array"]
+            }
             Spec::MinProperties(_) => &["Map", "OpenObject"],
             Spec::KeyPattern(_) => &["Map"],
         }
@@ -241,6 +246,11 @@ impl Spec {
             Spec::MinItems(count) => quote! { ::trilean_json_shape::Constraint::MinItems(#count) },
             Spec::MaxItems(count) => quote! { ::trilean_json_shape::Constraint::MaxItems(#count) },
             Spec::UniqueItems => quote! { ::trilean_json_shape::Constraint::UniqueItems },
+            Spec::PrefixItems(types) => quote! {
+                ::trilean_json_shape::Constraint::PrefixItems(::std::vec![
+                    #( <#types as ::trilean_json_shape::Shape>::reference() ),*
+                ])
+            },
             Spec::MinProperties(count) => {
                 quote! { ::trilean_json_shape::Constraint::MinProperties(#count) }
             }
@@ -441,6 +451,13 @@ fn read(attributes: &[Attribute], position: Position) -> Result<Attrs> {
                         "min_items" => Spec::MinItems(count),
                         _ => Spec::MaxItems(count),
                     }));
+                }
+                "prefix_items" => {
+                    applies_to(&[Position::Field])?;
+                    let content;
+                    syn::parenthesized!(content in meta.input);
+                    let types = syn::punctuated::Punctuated::<Type, Token![,]>::parse_terminated(&content)?;
+                    attrs.constraints.push(constrained(Spec::PrefixItems(types.into_iter().collect())));
                 }
                 "unique_items" => {
                     applies_to(&on_member)?;
@@ -850,10 +867,23 @@ fn member_registers(members: &[Member]) -> Vec<TokenStream2> {
         .iter()
         .map(|member| {
             let ty = &member.ty;
+            let prefix: Vec<&Type> = member
+                .attrs
+                .constraints
+                .iter()
+                .filter_map(|constrained| match &constrained.spec {
+                    Spec::PrefixItems(types) => Some(types.iter()),
+                    _ => None,
+                })
+                .flatten()
+                .collect();
             if member.attrs.flatten {
                 quote! { <#ty as ::trilean_json_shape::Shape>::register_members(__registry); }
             } else {
-                quote! { <#ty as ::trilean_json_shape::Shape>::register(__registry); }
+                quote! {
+                    <#ty as ::trilean_json_shape::Shape>::register(__registry);
+                    #( <#prefix as ::trilean_json_shape::Shape>::register(__registry); )*
+                }
             }
         })
         .collect()

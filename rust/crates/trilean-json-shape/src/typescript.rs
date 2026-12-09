@@ -67,6 +67,35 @@ fn type_of(shape: &ShapeDef, indent: &str) -> String {
         Kind::Enum(options) => union(options.iter().map(|option| literal(option)).collect()),
         Kind::String { .. } => "string".to_owned(),
         Kind::Integer { .. } | Kind::Number { .. } => "number".to_owned(),
+        Kind::Array {
+            prefix,
+            items,
+            min_items,
+            ..
+        } if !prefix.is_empty() => {
+            let required = min_items.unwrap_or(0);
+            let mut parts: Vec<String> = prefix
+                .iter()
+                .enumerate()
+                .map(|(position, part)| {
+                    let written = type_of(part, indent);
+                    if position < required {
+                        written
+                    } else {
+                        format!("{written}?")
+                    }
+                })
+                .collect();
+            if items.kind != Kind::Any || items.description.is_some() {
+                let element = type_of(items, indent);
+                parts.push(if element.contains(' ') {
+                    format!("...({element})[]")
+                } else {
+                    format!("...{element}[]")
+                });
+            }
+            format!("[{}]", parts.join(", "))
+        }
         Kind::Array { items, .. } => {
             let element = type_of(items, indent);
             if element.contains(' ') {

@@ -56,7 +56,15 @@ impl Forms<'_> {
                     );
                 }
             }
-            Kind::Array { items, .. } => {
+            Kind::Array { prefix, items, .. } => {
+                for (position, part) in prefix.iter().enumerate() {
+                    self.all(
+                        part,
+                        &format!("{at}/prefixItems/{position}"),
+                        reached,
+                        found,
+                    );
+                }
                 self.all(items, &format!("{at}/items"), reached, found);
             }
             Kind::Map { values, .. } => {
@@ -132,10 +140,14 @@ impl Forms<'_> {
                     }
                 }
             }
-            (Kind::Array { items, .. }, Value::Array(members)) => {
-                let here = format!("{at}/items");
-                for member in members {
-                    self.used(items, member, &here, used);
+            (Kind::Array { prefix, items, .. }, Value::Array(members)) => {
+                for (position, member) in members.iter().enumerate() {
+                    match prefix.get(position) {
+                        Some(part) => {
+                            self.used(part, member, &format!("{at}/prefixItems/{position}"), used);
+                        }
+                        None => self.used(items, member, &format!("{at}/items"), used),
+                    }
                 }
             }
             (Kind::Map { values, .. }, Value::Object(pairs)) => {
