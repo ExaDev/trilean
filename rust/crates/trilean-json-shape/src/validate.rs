@@ -8,7 +8,7 @@
 use std::collections::{HashMap, HashSet};
 
 use crate::def::{Definitions, Kind, LengthUnit, MaxLength, ObjectDef, ShapeDef};
-use crate::path::{Issue, Path};
+use crate::path::{Issue, IssueKind, Path};
 use crate::value::Value;
 
 /// Every way `value` does not match `shape`, with the path of the value each is about. Empty when it matches.
@@ -95,9 +95,14 @@ impl<'a> Checker<'a> {
     }
 
     fn report(&mut self, message: impl Into<String>) {
+        self.report_kind(message, IssueKind::Other);
+    }
+
+    fn report_kind(&mut self, message: impl Into<String>, kind: IssueKind) {
         self.issues.push(Issue {
             path: self.path.segments().to_vec(),
             message: message.into(),
+            kind,
         });
     }
 
@@ -491,7 +496,7 @@ impl<'a> Checker<'a> {
                 self.path.push_key(key);
                 match &object.additional {
                     Some(shape) => self.shape(shape, entry),
-                    None => self.report("unexpected property"),
+                    None => self.report_kind("unexpected property", IssueKind::UnexpectedProperty),
                 }
                 self.path.pop();
             }

@@ -50,7 +50,7 @@ pub use def::{
     Class, Constraint, Definitions, FieldDef, Kind, LengthUnit, MaxLength, ObjectDef, Registry,
     ShapeDef,
 };
-pub use path::{Issue, Issues, Path, PathSegment};
+pub use path::{Issue, IssueKind, Issues, Path, PathSegment};
 pub use pattern::{Pattern, PatternError};
 pub use schema::{Draft, SchemaOptions, json_schema, schema_definitions, schema_of};
 pub use shape::{Map, OpenObject, Shape};
