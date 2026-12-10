@@ -1,3 +1,14 @@
+## [1.0.19](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.18...trilean-linear%401.0.19) (2026-12-10)
+
+### Build System
+
+* **deps-dev:** bump prettier from 3.10.1 to 3.10.2 ([4a365a4](https://github.com/ExaDev/trilean/commit/4a365a41fc405219a4037bf9d456994f60663567))
+
+
+### Dependencies
+
+- Updated trilean to 3.7.3
+
 ## [1.0.18](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.17...trilean-linear%401.0.18) (2026-12-10)
 
 
