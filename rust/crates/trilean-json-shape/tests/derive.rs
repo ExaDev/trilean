@@ -1,8 +1,8 @@
 //! The derive, the validator and the emitters, on types written for these tests.
 
 use trilean_json_shape::{
-    Definitions, Draft, Map, OpenObject, SchemaOptions, Shape, Value, schema_definitions,
-    schema_of, typescript_declarations,
+    Definitions, Draft, IssueKind, Map, OpenObject, SchemaOptions, Shape, Value,
+    schema_definitions, schema_of, typescript_declarations,
 };
 
 fn parse(text: &str) -> Value {
@@ -442,4 +442,25 @@ fn a_default_is_published_and_never_applied() {
             plain: None
         }
     );
+}
+
+#[test]
+fn an_issue_says_whether_it_is_an_unexpected_property_apart_from_its_message() {
+    let definitions = Definitions::of::<Point>();
+    let shape = Point::definition();
+
+    let unexpected =
+        trilean_json_shape::check(&definitions, &shape, &parse(r#"{"x": 1, "extra": 2}"#));
+    assert_eq!(unexpected.len(), 1);
+    assert_eq!(unexpected[0].kind, IssueKind::UnexpectedProperty);
+    assert_eq!(unexpected[0].pointer(), "/extra");
+
+    let wrong = trilean_json_shape::check(&definitions, &shape, &parse(r#"{"x": "one"}"#));
+    assert_eq!(wrong.len(), 1);
+    assert_eq!(wrong[0].kind, IssueKind::Other);
+
+    let both =
+        trilean_json_shape::check(&definitions, &shape, &parse(r#"{"x": "one", "extra": 2}"#));
+    let kinds: Vec<IssueKind> = both.iter().map(|issue| issue.kind).collect();
+    assert!(kinds.contains(&IssueKind::UnexpectedProperty) && kinds.contains(&IssueKind::Other));
 }

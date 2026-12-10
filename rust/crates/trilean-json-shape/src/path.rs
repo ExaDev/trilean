@@ -47,11 +47,22 @@ impl Path {
     }
 }
 
+/// What an issue is about, for a caller that treats one kind of problem differently from the rest, such as one that ignores a key it does not know. The message is the text for a person; this is what a program reads.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum IssueKind {
+    /// A closed object has a key it declares no field for; the issue's path ends at that key.
+    UnexpectedProperty,
+    /// Any other problem: a value of the wrong type, a missing field, a failed constraint.
+    Other,
+}
+
 /// One problem with a document, at the path of the value it is about.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Issue {
     pub path: Vec<PathSegment>,
     pub message: String,
+    pub kind: IssueKind,
 }
 
 impl Issue {
@@ -92,6 +103,7 @@ impl Issues {
         Issues(vec![Issue {
             path: path.segments().to_vec(),
             message: message.into(),
+            kind: IssueKind::Other,
         }])
     }
 }

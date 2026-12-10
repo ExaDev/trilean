@@ -8,8 +8,8 @@
 use std::sync::OnceLock;
 
 use trilean_json_shape::{
-    Definitions, Draft, Issue, Kind, PathSegment, SchemaOptions, Shape, ShapeDef, Value, check,
-    json_schema, normalise, schema_definitions, typescript_declarations,
+    Definitions, Draft, Issue, IssueKind, Kind, PathSegment, SchemaOptions, Shape, ShapeDef, Value,
+    check, json_schema, normalise, schema_definitions, typescript_declarations,
 };
 
 use crate::{
@@ -114,6 +114,7 @@ fn limit_issues(value: &Value) -> Vec<Issue> {
             issues.push(Issue {
                 path: path.to_vec(),
                 message: too_much_text(),
+                kind: IssueKind::Other,
             });
         }
     }
@@ -131,6 +132,7 @@ fn limit_issues(value: &Value) -> Vec<Issue> {
             issues.push(Issue {
                 path: path.clone(),
                 message: too_many_values(),
+                kind: IssueKind::Other,
             });
         }
         if *values > MAX_VALUES {
@@ -142,6 +144,7 @@ fn limit_issues(value: &Value) -> Vec<Issue> {
                 issues.push(Issue {
                     path: path.clone(),
                     message: string_too_long(units),
+                    kind: IssueKind::Other,
                 });
             }
             note_text(units, path, issues, text);
@@ -155,6 +158,7 @@ fn limit_issues(value: &Value) -> Vec<Issue> {
                 message: format!(
                     "the value is nested more than {MAX_NESTING_DEPTH} levels deep, which is more than can be read"
                 ),
+                kind: IssueKind::Other,
             });
             return;
         }
@@ -164,6 +168,7 @@ fn limit_issues(value: &Value) -> Vec<Issue> {
                     issues.push(Issue {
                         path: path.clone(),
                         message: array_too_long(elements.len()),
+                        kind: IssueKind::Other,
                     });
                     return;
                 }
@@ -181,6 +186,7 @@ fn limit_issues(value: &Value) -> Vec<Issue> {
                         issues.push(Issue {
                             path: path.clone(),
                             message: string_too_long(units),
+                            kind: IssueKind::Other,
                         });
                     }
                     note_text(units, path, issues, text);
@@ -450,6 +456,7 @@ fn read_typed<T: Shape>(name: &str, value: &Value) -> Result<T, Vec<Issue>> {
         None => Err(vec![Issue {
             path: Vec::new(),
             message: format!("no schema is exported under the name {name}"),
+            kind: IssueKind::Other,
         }]),
     }
 }
