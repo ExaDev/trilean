@@ -1,3 +1,9 @@
+## [3.8.0](https://github.com/ExaDev/trilean/compare/trilean%403.7.3...trilean%403.8.0) (2026-12-11)
+
+### Features
+
+* **json-shape:** report what an issue is about as a kind beside its message ([55b91c5](https://github.com/ExaDev/trilean/commit/55b91c582fa8d9869de38f2da2961fdedc1732f6))
+
 ## [3.7.3](https://github.com/ExaDev/trilean/compare/trilean%403.7.2...trilean%403.7.3) (2026-12-10)
 
 ### Build System
