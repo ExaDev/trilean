@@ -12,7 +12,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
     "@electric-sql/pglite": "^0.6.1",
-    "@exadev/eslint-config": "3.1.2",
+    "@exadev/eslint-config": "4.0.0",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
