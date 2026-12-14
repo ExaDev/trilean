@@ -1,3 +1,9 @@
+## [2.0.20](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.19...trilean-regex%402.0.20) (2026-12-14)
+
+### Build System
+
+* **deps-dev:** bump typescript-eslint from 8.74.0 to 8.75.0 ([030c2f5](https://github.com/ExaDev/trilean/commit/030c2f52b4c11e2d5c78abb0a4b46d84cdca077c))
+
 ## [2.0.19](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.18...trilean-regex%402.0.19) (2026-12-10)
 
 ### Build System
