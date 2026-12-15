@@ -1,3 +1,9 @@
+## [2.0.21](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.20...trilean-regex%402.0.21) (2026-12-15)
+
+### Build System
+
+* **deps-dev:** bump turbo from 2.11.13 to 2.11.14 ([cdac79f](https://github.com/ExaDev/trilean/commit/cdac79f9882e47e0f68c7c55ff4e19fe7afcfcf7))
+
 ## [2.0.20](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.19...trilean-regex%402.0.20) (2026-12-14)
 
 ### Build System

@@ -1,3 +1,14 @@
+## [1.0.23](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.22...trilean-linear%401.0.23) (2026-12-15)
+
+### Build System
+
+* **deps-dev:** bump turbo from 2.11.13 to 2.11.14 ([cdac79f](https://github.com/ExaDev/trilean/commit/cdac79f9882e47e0f68c7c55ff4e19fe7afcfcf7))
+
+
+### Dependencies
+
+- Updated trilean to 3.8.3
+
 ## [1.0.22](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.21...trilean-linear%401.0.22) (2026-12-14)
 
 

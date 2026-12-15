@@ -1,3 +1,15 @@
+## [3.0.51](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.50...trilean-sql%403.0.51) (2026-12-15)
+
+### Build System
+
+* **deps-dev:** bump turbo from 2.11.13 to 2.11.14 ([cdac79f](https://github.com/ExaDev/trilean/commit/cdac79f9882e47e0f68c7c55ff4e19fe7afcfcf7))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.21
+- Updated trilean to 3.8.3
+
 ## [3.0.50](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.49...trilean-sql%403.0.50) (2026-12-14)
 
 
