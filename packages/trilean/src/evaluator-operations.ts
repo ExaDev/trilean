@@ -23,6 +23,7 @@ import {
 } from "./duration-order";
 import type { Absence } from "./resolvers";
 import { powerByRepeatedSquaring } from "./integer-power";
+import { evaluatePathMatches } from "./path-glob";
 import type {
   ArithmeticOperator,
   ComparisonOperator,
@@ -319,6 +320,12 @@ export function compareText(
 
       return definite(op === "portableMatches" ? isMatch : !isMatch);
     }
+    case "startsWith":
+      return definite(left.value.startsWith(right.value));
+    case "endsWith":
+      return definite(left.value.endsWith(right.value));
+    case "pathMatches":
+      return evaluatePathMatches(left.value, right.value);
     default:
       throw new Error("unreachable text comparison operator");
   }

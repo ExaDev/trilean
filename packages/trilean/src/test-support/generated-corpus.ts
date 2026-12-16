@@ -274,6 +274,24 @@ const PREDICATES: readonly unknown[] = [
     left: { kind: "textLiteral", value: "a" },
     right: { kind: "textLiteral", value: "^a$" },
   },
+  {
+    kind: "textCompare",
+    op: "startsWith",
+    left: { kind: "textLiteral", value: "abc" },
+    right: { kind: "textLiteral", value: "ab" },
+  },
+  {
+    kind: "textCompare",
+    op: "endsWith",
+    left: { kind: "textLiteral", value: "abc" },
+    right: { kind: "textLiteral", value: "bc" },
+  },
+  {
+    kind: "textCompare",
+    op: "pathMatches",
+    left: { kind: "textLiteral", value: "src/lib.rs" },
+    right: { kind: "textLiteral", value: "**/*.rs" },
+  },
   { kind: "memberOf", op: "notIn", operand: N1, candidates: [N1] },
   EXISTS,
   {
@@ -283,6 +301,16 @@ const PREDICATES: readonly unknown[] = [
     filter: EXISTS,
   },
   { kind: "every", collection: "items", item: EXISTS },
+  {
+    kind: "anyMatch",
+    operand: { kind: "reference", key: "tags" },
+    item: { kind: "exists", operand: { kind: "item" } },
+  },
+  {
+    kind: "allMatch",
+    operand: { kind: "reference", key: "tags" },
+    item: { kind: "exists", operand: { kind: "item" } },
+  },
   { kind: "treeReference", key: "eligibility-rule" },
 ];
 const EXPRESSIONS: readonly unknown[] = [
@@ -318,6 +346,7 @@ const EXPRESSIONS: readonly unknown[] = [
   },
   { kind: "fold", collection: "items", combiner: { mode: "max", item: N1 } },
   { kind: "accumulator" },
+  { kind: "item" },
   {
     kind: "delegate",
     system: "symbolic-math",

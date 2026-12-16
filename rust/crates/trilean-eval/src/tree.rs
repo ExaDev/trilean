@@ -43,6 +43,12 @@ pub enum TextComparisonOperator {
     PortableMatches,
     /// The right text, read as a pattern in the portable grammar, does not match the left.
     PortableNotMatches,
+    /// The left text begins with the right text literally.
+    StartsWith,
+    /// The left text ends with the right text literally.
+    EndsWith,
+    /// The left text, read as a POSIX-style path, matches the right hierarchical glob pattern.
+    PathMatches,
 }
 
 /// Whether a value is among the candidates.
@@ -167,6 +173,20 @@ pub enum PredicateNode {
         item: Box<PredicateNode>,
         /// Which items take part, when not all.
         filter: Option<Box<PredicateNode>>,
+    },
+    /// Whether some element of a list expression satisfies a predicate (with `item` bound to each element).
+    AnyMatch {
+        /// The expression evaluating to a list value.
+        operand: Box<ExpressionNode>,
+        /// The predicate evaluated for each element.
+        item: Box<PredicateNode>,
+    },
+    /// Whether every element of a list expression satisfies a predicate (with `item` bound to each element).
+    AllMatch {
+        /// The expression evaluating to a list value.
+        operand: Box<ExpressionNode>,
+        /// The predicate evaluated for each element.
+        item: Box<PredicateNode>,
     },
     /// A reference to a predicate tree held elsewhere, which the evaluator resolves and validates.
     TreeReference {
@@ -339,6 +359,8 @@ pub enum CoreExpressionNode {
     },
     /// The running value of the innermost enclosing `reduce` fold.
     Accumulator,
+    /// The current element of the innermost enclosing `anyMatch` or `allMatch` predicate.
+    Item,
     /// A value a delegate system supplies.
     Delegate {
         /// The system the payload is for.

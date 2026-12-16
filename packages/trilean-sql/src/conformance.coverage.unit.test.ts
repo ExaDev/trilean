@@ -88,7 +88,9 @@ describe("the operator by dialect matrix of sql-compile cases", () => {
   const admitted = compileCases.filter((testCase) => "sql" in testCase.expect);
   const rows: readonly (readonly [string, string])[] = [
     ...comparisonOperators.map((op) => ["compare", op] as const),
-    ...textComparisonOperators.map((op) => ["textCompare", op] as const),
+    ...textComparisonOperators
+      .filter((op) => op !== "pathMatches")
+      .map((op) => ["textCompare", op] as const),
     ...membershipOperators.map((op) => ["memberOf", op] as const),
   ];
 
@@ -105,6 +107,25 @@ describe("the operator by dialect matrix of sql-compile cases", () => {
       ).length,
     ).toBeGreaterThan(0);
   });
+
+  it.each(DIALECTS)(
+    "has a guard refusal for textCompare pathMatches under %s",
+    (dialect) => {
+      expect(
+        guardCases.some(
+          (testCase) =>
+            dialectOf(testCase) === dialect &&
+            testCase.expect !== null &&
+            "nodeKind" in testCase.expect &&
+            testCase.expect.nodeKind === "textCompare" &&
+            nodesOf(testCase.tree).some(
+              (node) =>
+                node.kind === "textCompare" && node.op === "pathMatches",
+            ),
+        ),
+      ).toBe(true);
+    },
+  );
 
   it.each(DIALECTS)(
     "has an exact fragment for every other node kind a tree compiles to under %s",
@@ -150,6 +171,9 @@ describe("the guard, on each side of the line, for every node kind", () => {
     "lookup",
     "conditional",
     "accumulator",
+    "item",
+    "anyMatch",
+    "allMatch",
     "delegate",
   ]);
   /** Kinds the guard admits in one form and refuses in another, which need both. */

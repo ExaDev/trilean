@@ -62,6 +62,7 @@ export function createEvaluator({
           0,
           createEvaluationBudget(maxNodes, maxNestingDepth, maxValueEntries),
           0,
+          undefined,
         ),
       ),
     evaluateValue: async (node, context, resolvers) =>
@@ -76,6 +77,7 @@ export function createEvaluator({
           0,
           createEvaluationBudget(maxNodes, maxNestingDepth, maxValueEntries),
           0,
+          undefined,
         ),
       ),
   };
@@ -116,6 +118,7 @@ export function createSyncEvaluator({
           0,
           createEvaluationBudget(maxNodes, maxNestingDepth, maxValueEntries),
           0,
+          undefined,
         ),
       ),
     evaluateValue: (node, context, resolvers) =>
@@ -130,6 +133,7 @@ export function createSyncEvaluator({
           0,
           createEvaluationBudget(maxNodes, maxNestingDepth, maxValueEntries),
           0,
+          undefined,
         ),
       ),
     compilePredicate: (node) =>

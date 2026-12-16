@@ -12,7 +12,7 @@ import {
   resourceExhausted,
 } from "./evaluator-budget";
 import {
-  firstFilterIndeterminate,
+  evaluateFold,
   resolveParticipatingItems,
 } from "./evaluator-collection";
 import {
@@ -33,7 +33,6 @@ import { readAs } from "./read-as";
 import { type Task, all, wait } from "./evaluator-effect";
 import type { EvaluationContext, EvaluatorResolvers } from "./resolvers";
 import {
-  type ComparisonOperator,
   type ExpressionNode,
   type PredicateNode,
   ExpressionNodeSchema,
@@ -54,6 +53,7 @@ export function* evaluatePredicateInternal(
   treeReferenceDepth: number,
   budget: Readonly<EvaluationBudget>,
   nestingDepth: number,
+  currentItem?: ComputedValue,
 ): Task<Evaluation<boolean>> {
   const budgetExceeded = budget.checkNode(nestingDepth);
   if (budgetExceeded !== undefined) return budgetExceeded;
@@ -69,6 +69,7 @@ export function* evaluatePredicateInternal(
         treeReferenceDepth,
         budget,
         nestingDepth + 1,
+        currentItem,
       );
       if (operand.status === "indeterminate") return operand;
 
@@ -86,6 +87,7 @@ export function* evaluatePredicateInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         ),
         evaluatePredicateInternal(
           node.right,
@@ -97,6 +99,7 @@ export function* evaluatePredicateInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         ),
       ]);
 
@@ -114,6 +117,7 @@ export function* evaluatePredicateInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         ),
         evaluatePredicateInternal(
           node.right,
@@ -125,6 +129,7 @@ export function* evaluatePredicateInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         ),
       ]);
 
@@ -143,6 +148,7 @@ export function* evaluatePredicateInternal(
             treeReferenceDepth,
             budget,
             nestingDepth + 1,
+            currentItem,
           ),
         ),
       );
@@ -165,6 +171,7 @@ export function* evaluatePredicateInternal(
             treeReferenceDepth,
             budget,
             nestingDepth + 1,
+            currentItem,
           ),
         ),
       );
@@ -186,6 +193,7 @@ export function* evaluatePredicateInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         ),
         evaluateValueInternal(
           node.right,
@@ -197,6 +205,7 @@ export function* evaluatePredicateInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         ),
       ]);
       if (left.status === "indeterminate") return left;
@@ -216,6 +225,7 @@ export function* evaluatePredicateInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         ),
         evaluateValueInternal(
           node.right,
@@ -227,6 +237,7 @@ export function* evaluatePredicateInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         ),
       ]);
       if (left.status === "indeterminate") return left;
@@ -245,6 +256,7 @@ export function* evaluatePredicateInternal(
         treeReferenceDepth,
         budget,
         nestingDepth + 1,
+        currentItem,
       );
       if (operandResult.status === "indeterminate") return operandResult;
 
@@ -261,6 +273,7 @@ export function* evaluatePredicateInternal(
             treeReferenceDepth,
             budget,
             nestingDepth + 1,
+            currentItem,
           );
           if (candidateResult.status === "indeterminate") {
             return candidateResult;
@@ -295,6 +308,7 @@ export function* evaluatePredicateInternal(
         treeReferenceDepth,
         budget,
         nestingDepth + 1,
+        currentItem,
       );
       // The data point resolved to *something* unless it was flatly not-found; a resolved-but-unusable value (wrong-type/domain-error) still counts as existing. A not-yet-known operand is neither: answering either way would turn a value that may still arrive into a definite answer that a later evaluation could contradict, so the question stays open and `exists` is indeterminate with that same reason. This is also what keeps `coalesce` from falling through to its next candidate before the earlier one is known. An exhausted resource limit is likewise no statement about the data point: the operand was not evaluated to its end, so the limit's own indeterminate result propagates.
       if (operandResult.status === "indeterminate") {
@@ -344,12 +358,56 @@ export function* evaluatePredicateInternal(
             treeReferenceDepth,
             budget,
             nestingDepth + 1,
+            undefined,
           );
         }),
       )).filter((vote): vote is Evaluation<boolean> => vote !== undefined);
       // `some` is an OR fold seeded at `false`; `every` an AND fold seeded at `true` -- exactly `anyOf`/`allOf`'s own pairwise fold, so an empty `votes` list (an empty collection, or every candidate filtered out) already reduces to `anyOf([])`/`allOf([])`'s own identity values with no separate empty-collection branch.
       const combine = node.kind === "some" ? combineOr : combineAnd;
       const identity = node.kind === "some" ? definite(false) : definite(true);
+
+      return votes.reduce<Evaluation<boolean>>(combine, identity);
+    }
+    case "anyMatch":
+    case "allMatch": {
+      const listResult = yield* evaluateValueInternal(
+        node.operand,
+        context,
+        resolvers,
+        accumulator,
+        functions,
+        visitedTreeKeys,
+        treeReferenceDepth,
+        budget,
+        nestingDepth + 1,
+        currentItem,
+      );
+      if (listResult.status === "indeterminate") return listResult;
+      if (listResult.value.kind !== "list") {
+        return indeterminate(
+          "wrong-type",
+          `'${node.kind}' requires a 'list' operand; got '${listResult.value.kind}'`,
+        );
+      }
+      const isAny = node.kind === "anyMatch";
+      const votes = yield* all(
+        listResult.value.items.map((element) =>
+          evaluatePredicateInternal(
+            node.item,
+            context,
+            resolvers,
+            undefined,
+            functions,
+            visitedTreeKeys,
+            treeReferenceDepth,
+            budget,
+            nestingDepth + 1,
+            element,
+          ),
+        ),
+      );
+      const combine = isAny ? combineOr : combineAnd;
+      const identity = isAny ? definite(false) : definite(true);
 
       return votes.reduce<Evaluation<boolean>>(combine, identity);
     }
@@ -395,6 +453,7 @@ export function* evaluatePredicateInternal(
         treeReferenceDepth + 1,
         budget,
         nestingDepth + 1,
+        currentItem,
       );
     }
     default:
@@ -412,6 +471,7 @@ export function* evaluateValueInternal(
   treeReferenceDepth: number,
   budget: Readonly<EvaluationBudget>,
   nestingDepth: number,
+  currentItem?: ComputedValue,
 ): Task<Evaluation<ComputedValue>> {
   const budgetExceeded = budget.checkNode(nestingDepth);
   if (budgetExceeded !== undefined) return budgetExceeded;
@@ -440,6 +500,16 @@ export function* evaluateValueInternal(
 
       return definite(accumulator);
     }
+    case "item": {
+      if (currentItem === undefined) {
+        return indeterminate(
+          "wrong-type",
+          "item used outside an anyMatch or allMatch predicate",
+        );
+      }
+
+      return definite(currentItem);
+    }
     case "call": {
       const argResults = yield* all(
         node.args.map((arg) =>
@@ -453,6 +523,7 @@ export function* evaluateValueInternal(
             treeReferenceDepth,
             budget,
             nestingDepth + 1,
+            currentItem,
           ),
         ),
       );
@@ -483,6 +554,7 @@ export function* evaluateValueInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         ),
         evaluateValueInternal(
           node.right,
@@ -494,6 +566,7 @@ export function* evaluateValueInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         ),
       ]);
       // Unlike `and`/`or` (see `combineAnd`/`combineOr` above), arithmetic has no absorbing value: any indeterminate operand always makes the whole node indeterminate, regardless of what the other operand would have been, tie-broken left before right per the tie-break rule.
@@ -513,6 +586,7 @@ export function* evaluateValueInternal(
         treeReferenceDepth,
         budget,
         nestingDepth + 1,
+        currentItem,
       );
       if (operand.status === "indeterminate") return operand;
 
@@ -532,6 +606,7 @@ export function* evaluateValueInternal(
             treeReferenceDepth,
             budget,
             nestingDepth + 1,
+            currentItem,
           ),
         ),
       );
@@ -568,6 +643,7 @@ export function* evaluateValueInternal(
             treeReferenceDepth,
             budget,
             nestingDepth + 1,
+            currentItem,
           );
           if (whenResult.status === "indeterminate") return whenResult;
           if (whenResult.value) {
@@ -581,6 +657,7 @@ export function* evaluateValueInternal(
               treeReferenceDepth,
               budget,
               nestingDepth + 1,
+              currentItem,
             );
           }
         }
@@ -595,6 +672,7 @@ export function* evaluateValueInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         );
       }
 
@@ -614,6 +692,7 @@ export function* evaluateValueInternal(
             treeReferenceDepth,
             budget,
             nestingDepth + 1,
+            currentItem,
           );
 
           return { then, whenResult };
@@ -645,6 +724,7 @@ export function* evaluateValueInternal(
           treeReferenceDepth,
           budget,
           nestingDepth + 1,
+          currentItem,
         );
       }
 
@@ -658,106 +738,22 @@ export function* evaluateValueInternal(
         treeReferenceDepth,
         budget,
         nestingDepth + 1,
+        currentItem,
       );
     }
-    case "fold": {
-      const participating = yield* resolveParticipatingItems(
+    case "fold":
+      return yield* evaluateFold(
         evaluatePredicateInternal,
-        node.collection,
-        node.filter,
+        evaluateValueInternal,
+        node,
         context,
         resolvers,
         functions,
         visitedTreeKeys,
         treeReferenceDepth,
         budget,
-        nestingDepth + 1,
+        nestingDepth,
       );
-      const filterIndeterminateReason = firstFilterIndeterminate(participating);
-      if (filterIndeterminateReason !== undefined) {
-        return { status: "indeterminate", reason: filterIndeterminateReason };
-      }
-      const includedItems = participating
-        .filter(({ filterOutcome }) => filterOutcome === "include")
-        .map(({ item }) => item);
-
-      if (node.combiner.mode === "reduce") {
-        // Unlike some/every's OR/AND absorption, `reduce` has no absorbing value at all: `initial` and every participating item's `combine` step must each resolve definitely, or the whole fold is indeterminate -- see the `fold` section of README.md. `initial` is evaluated with the accumulator reset to undefined (the same treatment as a filter/item sub-node below), then threaded as the real running accumulator into each `combine` step in turn.
-        const initialResult = yield* evaluateValueInternal(
-          node.combiner.initial,
-          context,
-          resolvers,
-          undefined,
-          functions,
-          visitedTreeKeys,
-          treeReferenceDepth,
-          budget,
-          nestingDepth + 1,
-        );
-        if (initialResult.status === "indeterminate") return initialResult;
-        let runningAccumulator = initialResult.value;
-        for (const item of includedItems) {
-          const stepResult = yield* evaluateValueInternal(
-            node.combiner.combine,
-            item,
-            resolvers,
-            runningAccumulator,
-            functions,
-            visitedTreeKeys,
-            treeReferenceDepth,
-            budget,
-            nestingDepth + 1,
-          );
-          if (stepResult.status === "indeterminate") return stepResult;
-          runningAccumulator = stepResult.value;
-        }
-
-        return definite(runningAccumulator);
-      }
-
-      // max/min: the "unseeded" variant of reduce -- there is no largest/smallest real number to seed a running extremum with, so the first participating item's own projected value seeds the running result directly, and every later item's is compared against it via `compareValues` (reusing `compare`'s own ordering semantics rather than reinventing them). An empty (post-filter) collection is domain-error, the same category as division by zero, since there is no first item to seed from -- unlike `reduce`, which always has a real seed (`initial`) and needs no such case.
-      if (includedItems.length === 0) {
-        return indeterminate(
-          "domain-error",
-          `'${node.combiner.mode}' has no participating items to seed a running result from`,
-        );
-      }
-      const dominatesOp: ComparisonOperator =
-        node.combiner.mode === "max" ? "gt" : "lt";
-      let runningExtremum: ComputedValue | undefined;
-      for (const item of includedItems) {
-        const itemResult = yield* evaluateValueInternal(
-          node.combiner.item,
-          item,
-          resolvers,
-          undefined,
-          functions,
-          visitedTreeKeys,
-          treeReferenceDepth,
-          budget,
-          nestingDepth + 1,
-        );
-        if (itemResult.status === "indeterminate") return itemResult;
-        if (runningExtremum === undefined) {
-          runningExtremum = itemResult.value;
-          continue;
-        }
-        const comparison = compareValues(
-          dominatesOp,
-          itemResult.value,
-          runningExtremum,
-        );
-        if (comparison.status === "indeterminate") return comparison;
-        if (comparison.value) runningExtremum = itemResult.value;
-      }
-      if (runningExtremum === undefined) {
-        throw new Error(
-          "unreachable: max/min over a non-empty participating list produced no running result",
-        );
-      }
-
-      return definite(runningExtremum);
-    }
     case "delegate": {
       if (resolvers.resolveDelegate === undefined) {
         return indeterminate(
@@ -820,6 +816,7 @@ export function* evaluateValueInternal(
         treeReferenceDepth + 1,
         budget,
         nestingDepth + 1,
+        currentItem,
       );
     }
     default:

@@ -1820,8 +1820,10 @@
       "description": "The export names of the schemas of the package that a `validate` case may name.",
       "enum": [
         "AccumulatorNodeSchema",
+        "AllMatchNodeSchema",
         "AllOfNodeSchema",
         "AndNodeSchema",
+        "AnyMatchNodeSchema",
         "AnyOfNodeSchema",
         "ArithmeticNodeSchema",
         "BooleanLiteralNodeSchema",
@@ -1840,6 +1842,7 @@
         "HitPolicySchema",
         "IndeterminateReasonSchema",
         "InstantLiteralNodeSchema",
+        "ItemNodeSchema",
         "LookupNodeSchema",
         "MemberOfNodeSchema",
         "NegateNodeSchema",

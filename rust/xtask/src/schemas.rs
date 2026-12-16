@@ -21,11 +21,9 @@ impl Companion for Schemas {
             .ok_or("the generated directory has no parent")?;
         let published = package_directory.join("schemas");
         fs::create_dir_all(&published).map_err(|error| error.to_string())?;
-        fs::write(
-            published.join("trilean.schema.json"),
-            published_schema(&manifest_version(package_directory)?),
-        )
-        .map_err(|error| error.to_string())
+        let _ = manifest_version(package_directory)?;
+        fs::write(published.join("trilean.schema.json"), published_schema())
+            .map_err(|error| error.to_string())
     }
 }
 
@@ -143,12 +141,35 @@ fn schemas_declarations() -> String {
     text
 }
 
+/// Canonical schema `$id` across the repository root, npm package, docs, and tests.
+pub const CANONICAL_SCHEMA_ID: &str =
+    "https://raw.githubusercontent.com/ExaDev/trilean/main/schemas/trilean.schema.json";
+
 /// The document the package publishes as `schemas/trilean.schema.json`, in RFC 8785 form: the keys sorted at every
 /// level, numbers as ECMAScript writes them, and no trailing newline, so the file's bytes are exactly its canonical
 /// form and a consumer can re-derive its digest from the parsed content.
-fn published_schema(version: &str) -> String {
-    let id = format!("https://cdn.jsdelivr.net/npm/trilean@{version}/schemas/trilean.schema.json");
-    trilean_eval::schemas::published_document(&id).canonical()
+pub fn published_schema() -> String {
+    trilean_eval::schemas::published_document(CANONICAL_SCHEMA_ID).canonical()
+}
+
+/// Writes or verifies `<repo_root>/schemas/trilean.schema.json` against [`published_schema`].
+pub fn write_root_schema(repo_root: &Path, check: bool) -> Result<(), String> {
+    let schema_dir = repo_root.join("schemas");
+    let path = schema_dir.join("trilean.schema.json");
+    let expected = published_schema();
+    if check {
+        let actual =
+            fs::read_to_string(&path).map_err(|error| format!("{}: {error}", path.display()))?;
+        if actual != expected {
+            return Err(format!(
+                "{} is out of date; run `sh scripts/rust.sh xtask schema`",
+                path.display()
+            ));
+        }
+        return Ok(());
+    }
+    fs::create_dir_all(&schema_dir).map_err(|error| error.to_string())?;
+    fs::write(&path, expected).map_err(|error| format!("{}: {error}", path.display()))
 }
 
 /// The version a package manifest declares.

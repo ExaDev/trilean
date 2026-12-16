@@ -22,3 +22,5 @@ sh scripts/rust.sh fmt
 sh scripts/rust.sh clippy
 sh scripts/rust.sh test
 sh scripts/rust.sh compile-fail
+sh scripts/rust.sh xtask schema --check
+sh scripts/rust.sh xtask python-stubs --check

@@ -87,6 +87,9 @@ const TEXT_OPERATORS: readonly TextComparisonOperator[] = [
   "notMatches",
   "portableMatches",
   "portableNotMatches",
+  "startsWith",
+  "endsWith",
+  "pathMatches",
 ];
 
 function referenceNode(random: Readonly<Random>): ExpressionNode {

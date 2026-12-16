@@ -261,8 +261,10 @@ const fn expression(name: &'static str, type_name: &'static str, tag: &'static s
 /// Every schema the package exports, in the order of their names.
 pub const SCHEMAS: &[Schema] = &[
     expression("AccumulatorNodeSchema", "AccumulatorNode", "accumulator"),
+    predicate("AllMatchNodeSchema", "AllMatchNode", "allMatch"),
     predicate("AllOfNodeSchema", "AllOfNode", "allOf"),
     predicate("AndNodeSchema", "AndNode", "and"),
+    predicate("AnyMatchNodeSchema", "AnyMatchNode", "anyMatch"),
     predicate("AnyOfNodeSchema", "AnyOfNode", "anyOf"),
     expression("ArithmeticNodeSchema", "ArithmeticNode", "arithmetic"),
     definition("ArithmeticOperatorSchema", "ArithmeticOperator"),
@@ -302,6 +304,7 @@ pub const SCHEMAS: &[Schema] = &[
         "InstantLiteralNode",
         "instantLiteral",
     ),
+    expression("ItemNodeSchema", "ItemNode", "item"),
     definition("JsonValueSchema", "JsonValue"),
     expression("LookupNodeSchema", "LookupNode", "lookup"),
     predicate("MemberOfNodeSchema", "MemberOfNode", "memberOf"),

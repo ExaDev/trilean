@@ -1,0 +1,31 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "trilean"
+description = "Three-valued predicate and expression evaluator and Draft 2020-12 validator."
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "ExaDev" }]
+keywords = ["trilean", "predicate", "kleene", "json-schema", "rust"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Rust",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/ExaDev/trilean"
+Repository = "https://github.com/ExaDev/trilean"
+Issues = "https://github.com/ExaDev/trilean/issues"
+
+[tool.maturin]
+module-name = "trilean"
+manifest-path = "Cargo.toml"

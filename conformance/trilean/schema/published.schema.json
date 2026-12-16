@@ -1,492 +1,488 @@
 {
   "$defs": {
-    "ExpressionNode": {
-      "anyOf": [
+    "ArithmeticOperator": {
+      "description": "A binary arithmetic operation.",
+      "enum": [
+        "add",
+        "subtract",
+        "multiply",
+        "divide",
+        "power",
+        "modulo"
+      ]
+    },
+    "ComparisonOperator": {
+      "description": "How two numbers, durations or instants are compared.",
+      "enum": [
+        "gt",
+        "gte",
+        "lt",
+        "lte",
+        "eq",
+        "neq"
+      ]
+    },
+    "ComplexLiteralNode": {
+      "description": "A complex number in either of the two forms real data arrives in. The two forms share the one kind, and are told apart by their fields: a document that mixes them, or that has a field of neither, is refused.",
+      "oneOf": [
         {
-          "oneOf": [
-            {
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "numberLiteral",
-                  "type": "string"
-                },
-                "unit": {
-                  "additionalProperties": {
-                    "type": "number"
-                  },
-                  "propertyNames": {
-                    "type": "string"
-                  },
-                  "type": "object"
-                },
-                "value": {
-                  "type": "number"
-                }
-              },
-              "required": [
-                "kind",
-                "value"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "textLiteral",
-                  "type": "string"
-                },
-                "value": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "kind",
-                "value"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "booleanLiteral",
-                  "type": "string"
-                },
-                "value": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "kind",
-                "value"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "instantLiteral",
-                  "type": "string"
-                },
-                "value": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "kind",
-                "value"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "durationLiteral",
-                  "type": "string"
-                },
-                "unit": {
-                  "enum": [
-                    "ms",
-                    "s",
-                    "min",
-                    "h",
-                    "d"
-                  ],
-                  "type": "string"
-                },
-                "value": {
-                  "type": "number"
-                }
-              },
-              "required": [
-                "kind",
-                "value",
-                "unit"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "key": {
-                  "$ref": "#/$defs/schema0"
-                },
-                "kind": {
-                  "const": "reference",
-                  "type": "string"
-                },
-                "unit": {
-                  "additionalProperties": {
-                    "type": "number"
-                  },
-                  "propertyNames": {
-                    "type": "string"
-                  },
-                  "type": "object"
-                }
-              },
-              "required": [
-                "kind",
-                "key"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "arithmetic",
-                  "type": "string"
-                },
-                "left": {
-                  "$ref": "#/$defs/ExpressionNode"
-                },
-                "op": {
-                  "enum": [
-                    "add",
-                    "subtract",
-                    "multiply",
-                    "divide",
-                    "power",
-                    "modulo"
-                  ],
-                  "type": "string"
-                },
-                "right": {
-                  "$ref": "#/$defs/ExpressionNode"
-                }
-              },
-              "required": [
-                "kind",
-                "op",
-                "left",
-                "right"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "negate",
-                  "type": "string"
-                },
-                "operand": {
-                  "$ref": "#/$defs/ExpressionNode"
-                }
-              },
-              "required": [
-                "kind",
-                "operand"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "args": {
-                  "items": {
-                    "$ref": "#/$defs/ExpressionNode"
-                  },
-                  "type": "array"
-                },
-                "fn": {
-                  "type": "string"
-                },
-                "kind": {
-                  "const": "call",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "kind",
-                "fn",
-                "args"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "keys": {
-                  "items": {
-                    "$ref": "#/$defs/ExpressionNode"
-                  },
-                  "type": "array"
-                },
-                "kind": {
-                  "const": "lookup",
-                  "type": "string"
-                },
-                "table": {
-                  "$ref": "#/$defs/schema0"
-                }
-              },
-              "required": [
-                "kind",
-                "table",
-                "keys"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "cases": {
-                  "items": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "then": {
-                        "$ref": "#/$defs/ExpressionNode"
-                      },
-                      "when": {
-                        "$ref": "#/$defs/PredicateNode"
-                      }
-                    },
-                    "required": [
-                      "when",
-                      "then"
-                    ],
-                    "type": "object"
-                  },
-                  "type": "array"
-                },
-                "fallback": {
-                  "$ref": "#/$defs/ExpressionNode"
-                },
-                "hitPolicy": {
-                  "enum": [
-                    "first",
-                    "unique"
-                  ],
-                  "type": "string"
-                },
-                "kind": {
-                  "const": "conditional",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "kind",
-                "cases",
-                "fallback"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "collection": {
-                  "$ref": "#/$defs/schema0"
-                },
-                "combiner": {
-                  "oneOf": [
-                    {
-                      "additionalProperties": false,
-                      "properties": {
-                        "item": {
-                          "$ref": "#/$defs/ExpressionNode"
-                        },
-                        "mode": {
-                          "const": "max",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "mode",
-                        "item"
-                      ],
-                      "type": "object"
-                    },
-                    {
-                      "additionalProperties": false,
-                      "properties": {
-                        "item": {
-                          "$ref": "#/$defs/ExpressionNode"
-                        },
-                        "mode": {
-                          "const": "min",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "mode",
-                        "item"
-                      ],
-                      "type": "object"
-                    },
-                    {
-                      "additionalProperties": false,
-                      "properties": {
-                        "combine": {
-                          "$ref": "#/$defs/ExpressionNode"
-                        },
-                        "initial": {
-                          "$ref": "#/$defs/ExpressionNode"
-                        },
-                        "mode": {
-                          "const": "reduce",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "mode",
-                        "initial",
-                        "combine"
-                      ],
-                      "type": "object"
-                    }
-                  ]
-                },
-                "filter": {
-                  "$ref": "#/$defs/PredicateNode"
-                },
-                "kind": {
-                  "const": "fold",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "kind",
-                "collection",
-                "combiner"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "accumulator",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "kind"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "delegate",
-                  "type": "string"
-                },
-                "payload": {
-                  "$ref": "#/$defs/schema0"
-                },
-                "system": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "kind",
-                "system",
-                "payload"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "key": {
-                  "$ref": "#/$defs/schema0"
-                },
-                "kind": {
-                  "const": "treeReference",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "kind",
-                "key"
-              ],
-              "type": "object"
-            }
-          ]
+          "$ref": "#/$defs/ComplexRectangularLiteralNode",
+          "description": "The real and imaginary parts."
         },
         {
-          "anyOf": [
-            {
-              "additionalProperties": false,
-              "properties": {
-                "im": {
-                  "type": "number"
-                },
-                "kind": {
-                  "const": "complexLiteral",
-                  "type": "string"
-                },
-                "re": {
-                  "type": "number"
-                },
-                "unit": {
-                  "additionalProperties": {
-                    "type": "number"
-                  },
-                  "propertyNames": {
-                    "type": "string"
-                  },
-                  "type": "object"
-                }
-              },
-              "required": [
-                "kind",
-                "re",
-                "im"
-              ],
-              "type": "object"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "kind": {
-                  "const": "complexLiteral",
-                  "type": "string"
-                },
-                "magnitude": {
-                  "type": "number"
-                },
-                "phase": {
-                  "type": "number"
-                },
-                "unit": {
-                  "additionalProperties": {
-                    "type": "number"
-                  },
-                  "propertyNames": {
-                    "type": "string"
-                  },
-                  "type": "object"
-                }
-              },
-              "required": [
-                "kind",
-                "magnitude",
-                "phase"
-              ],
-              "type": "object"
-            }
-          ]
+          "$ref": "#/$defs/ComplexPolarLiteralNode",
+          "description": "The magnitude and the phase."
         }
       ]
     },
-    "PredicateNode": {
+    "ComplexPolarLiteralNode": {
+      "additionalProperties": false,
+      "description": "A complex number written as a magnitude and a phase in radians.",
+      "properties": {
+        "kind": {
+          "const": "complexLiteral",
+          "description": "The node kind."
+        },
+        "magnitude": {
+          "description": "The magnitude.",
+          "type": "number"
+        },
+        "phase": {
+          "description": "The phase, in radians.",
+          "type": "number"
+        },
+        "unit": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "The unit, when it has one.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "magnitude",
+        "phase"
+      ],
+      "type": "object"
+    },
+    "ComplexRectangularLiteralNode": {
+      "additionalProperties": false,
+      "description": "A complex number written as its real and imaginary parts.",
+      "properties": {
+        "im": {
+          "description": "The imaginary part.",
+          "type": "number"
+        },
+        "kind": {
+          "const": "complexLiteral",
+          "description": "The node kind."
+        },
+        "re": {
+          "description": "The real part.",
+          "type": "number"
+        },
+        "unit": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "The unit, when it has one.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "re",
+        "im"
+      ],
+      "type": "object"
+    },
+    "ComputedValue": {
+      "description": "A value an expression evaluates to, of one of eight kinds.",
       "oneOf": [
         {
           "additionalProperties": false,
+          "description": "A real number, with the unit it is measured in.",
           "properties": {
             "kind": {
-              "const": "not",
+              "const": "number"
+            },
+            "unit": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "The unit, when it has one.",
+              "type": "object"
+            },
+            "value": {
+              "description": "The number.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A text.",
+          "properties": {
+            "kind": {
+              "const": "text"
+            },
+            "value": {
+              "description": "The text.",
               "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A truth value.",
+          "properties": {
+            "kind": {
+              "const": "boolean"
+            },
+            "value": {
+              "description": "Whether it is true.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A point in time.",
+          "properties": {
+            "kind": {
+              "const": "instant"
+            },
+            "value": {
+              "description": "An ISO-8601 timestamp.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A length of time.",
+          "properties": {
+            "kind": {
+              "const": "duration"
+            },
+            "unit": {
+              "$ref": "#/$defs/DurationUnit",
+              "description": "What the number counts."
+            },
+            "value": {
+              "description": "The number of `unit`s.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "value",
+            "unit"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A complex number, stored in rectangular form: there is one canonical form, and no field says which form it was written in.",
+          "properties": {
+            "im": {
+              "description": "The imaginary part.",
+              "type": "number"
+            },
+            "kind": {
+              "const": "complex"
+            },
+            "re": {
+              "description": "The real part.",
+              "type": "number"
+            },
+            "unit": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "The unit, when it has one.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "kind",
+            "re",
+            "im"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "An ordered list of values, each of any kind, a list included. A list holds at most the evaluator's value entry limit in entries, counted over every list in the value.",
+          "properties": {
+            "items": {
+              "description": "The items, in order.",
+              "items": {
+                "$ref": "#/$defs/ComputedValue"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "list"
+            }
+          },
+          "required": [
+            "kind",
+            "items"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A rectangular matrix of real or complex entries that share one unit, in rows. Its entries count towards the evaluator's value entry limit, one per cell, so a matrix is bounded exactly as a list is.",
+          "properties": {
+            "imaginary": {
+              "description": "The imaginary part of each entry in the same shape as `rows`, present only when some entry is complex.",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "matrix"
+            },
+            "rows": {
+              "description": "The real part of each entry, row by row. Every row has the same number of entries, and there is at least one row of at least one entry.",
+              "items": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            "unit": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "The unit every entry is measured in, when it has one.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "kind",
+            "rows"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ConditionalCase": {
+      "additionalProperties": false,
+      "description": "One case of a conditional expression.",
+      "properties": {
+        "then": {
+          "$ref": "#/$defs/ExpressionNode",
+          "description": "What the conditional evaluates to when the case applies."
+        },
+        "when": {
+          "$ref": "#/$defs/PredicateNode",
+          "description": "The case applies when this holds."
+        }
+      },
+      "required": [
+        "when",
+        "then"
+      ],
+      "type": "object"
+    },
+    "CoreExpressionNode": {
+      "description": "Every expression node except a complex literal, whose two forms share one kind.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "A number, with its unit.",
+          "properties": {
+            "kind": {
+              "const": "numberLiteral"
+            },
+            "unit": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "The unit, when it has one.",
+              "type": "object"
+            },
+            "value": {
+              "description": "The number.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A text.",
+          "properties": {
+            "kind": {
+              "const": "textLiteral"
+            },
+            "value": {
+              "description": "The text.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A truth value.",
+          "properties": {
+            "kind": {
+              "const": "booleanLiteral"
+            },
+            "value": {
+              "description": "Whether it is true.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A point in time.",
+          "properties": {
+            "kind": {
+              "const": "instantLiteral"
+            },
+            "value": {
+              "description": "An ISO-8601 timestamp.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A length of time.",
+          "properties": {
+            "kind": {
+              "const": "durationLiteral"
+            },
+            "unit": {
+              "$ref": "#/$defs/DurationUnit",
+              "description": "What the number counts."
+            },
+            "value": {
+              "description": "The number of `unit`s.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "kind",
+            "value",
+            "unit"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A value the resolvers supply for an opaque key.",
+          "properties": {
+            "key": {
+              "$ref": "#/$defs/JsonValue",
+              "description": "The opaque key."
+            },
+            "kind": {
+              "const": "reference"
+            },
+            "unit": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "description": "The unit the resolved number is read in, when it is a bare number.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "kind",
+            "key"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A binary arithmetic operation.",
+          "properties": {
+            "kind": {
+              "const": "arithmetic"
+            },
+            "left": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The left expression."
+            },
+            "op": {
+              "$ref": "#/$defs/ArithmeticOperator",
+              "description": "The operation."
+            },
+            "right": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The right expression."
+            }
+          },
+          "required": [
+            "kind",
+            "op",
+            "left",
+            "right"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Arithmetic negation.",
+          "properties": {
+            "kind": {
+              "const": "negate"
             },
             "operand": {
-              "$ref": "#/$defs/PredicateNode"
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The expression negated."
             }
           },
           "required": [
@@ -497,258 +493,172 @@
         },
         {
           "additionalProperties": false,
+          "description": "A call of a named function.",
           "properties": {
-            "kind": {
-              "const": "and",
-              "type": "string"
-            },
-            "left": {
-              "$ref": "#/$defs/PredicateNode"
-            },
-            "right": {
-              "$ref": "#/$defs/PredicateNode"
-            }
-          },
-          "required": [
-            "kind",
-            "left",
-            "right"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "or",
-              "type": "string"
-            },
-            "left": {
-              "$ref": "#/$defs/PredicateNode"
-            },
-            "right": {
-              "$ref": "#/$defs/PredicateNode"
-            }
-          },
-          "required": [
-            "kind",
-            "left",
-            "right"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "allOf",
-              "type": "string"
-            },
-            "operands": {
+            "args": {
+              "description": "The arguments.",
               "items": {
-                "$ref": "#/$defs/PredicateNode"
+                "$ref": "#/$defs/ExpressionNode"
               },
               "type": "array"
-            }
-          },
-          "required": [
-            "kind",
-            "operands"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
+            },
+            "fn": {
+              "description": "The function's name.",
+              "type": "string"
+            },
             "kind": {
-              "const": "anyOf",
-              "type": "string"
-            },
-            "operands": {
-              "items": {
-                "$ref": "#/$defs/PredicateNode"
-              },
-              "type": "array"
+              "const": "call"
             }
           },
           "required": [
             "kind",
-            "operands"
+            "fn",
+            "args"
           ],
           "type": "object"
         },
         {
           "additionalProperties": false,
+          "description": "A lookup in a table by computed keys.",
           "properties": {
-            "kind": {
-              "const": "compare",
-              "type": "string"
-            },
-            "left": {
-              "$ref": "#/$defs/ExpressionNode"
-            },
-            "op": {
-              "enum": [
-                "gt",
-                "gte",
-                "lt",
-                "lte",
-                "eq",
-                "neq"
-              ],
-              "type": "string"
-            },
-            "right": {
-              "$ref": "#/$defs/ExpressionNode"
-            }
-          },
-          "required": [
-            "kind",
-            "op",
-            "left",
-            "right"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "kind": {
-              "const": "textCompare",
-              "type": "string"
-            },
-            "left": {
-              "$ref": "#/$defs/ExpressionNode"
-            },
-            "op": {
-              "enum": [
-                "equals",
-                "notEquals",
-                "matches",
-                "notMatches",
-                "portableMatches",
-                "portableNotMatches"
-              ],
-              "type": "string"
-            },
-            "right": {
-              "$ref": "#/$defs/ExpressionNode"
-            }
-          },
-          "required": [
-            "kind",
-            "op",
-            "left",
-            "right"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "candidates": {
+            "keys": {
+              "description": "The keys.",
               "items": {
                 "$ref": "#/$defs/ExpressionNode"
               },
               "type": "array"
             },
             "kind": {
-              "const": "memberOf",
-              "type": "string"
+              "const": "lookup"
             },
-            "op": {
-              "enum": [
-                "in",
-                "notIn"
-              ],
-              "type": "string"
-            },
-            "operand": {
-              "$ref": "#/$defs/ExpressionNode"
+            "table": {
+              "$ref": "#/$defs/JsonValue",
+              "description": "The opaque identifier of the table."
             }
           },
           "required": [
             "kind",
-            "op",
-            "operand",
-            "candidates"
+            "table",
+            "keys"
           ],
           "type": "object"
         },
         {
           "additionalProperties": false,
+          "description": "The first (or only) case that holds, or a fallback.",
           "properties": {
-            "kind": {
-              "const": "exists",
-              "type": "string"
+            "cases": {
+              "description": "The cases, in order.",
+              "items": {
+                "$ref": "#/$defs/ConditionalCase"
+              },
+              "type": "array"
             },
-            "operand": {
-              "$ref": "#/$defs/ExpressionNode"
+            "fallback": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "What the conditional evaluates to when no case holds."
+            },
+            "hitPolicy": {
+              "$ref": "#/$defs/HitPolicy",
+              "description": "What happens when more than one case holds. Absent means `\"first\"`."
+            },
+            "kind": {
+              "const": "conditional"
             }
           },
           "required": [
             "kind",
-            "operand"
+            "cases",
+            "fallback"
           ],
           "type": "object"
         },
         {
           "additionalProperties": false,
+          "description": "A fold of a collection to one value.",
           "properties": {
             "collection": {
-              "$ref": "#/$defs/schema0"
+              "$ref": "#/$defs/JsonValue",
+              "description": "The opaque reference to the collection."
+            },
+            "combiner": {
+              "$ref": "#/$defs/FoldCombiner",
+              "description": "How the items are combined."
             },
             "filter": {
-              "$ref": "#/$defs/PredicateNode"
-            },
-            "item": {
-              "$ref": "#/$defs/PredicateNode"
+              "$ref": "#/$defs/PredicateNode",
+              "description": "Which items take part, when not all."
             },
             "kind": {
-              "const": "some",
-              "type": "string"
+              "const": "fold"
             }
           },
           "required": [
             "kind",
             "collection",
-            "item"
+            "combiner"
           ],
           "type": "object"
         },
         {
           "additionalProperties": false,
+          "description": "The running value of the innermost enclosing `reduce` fold.",
           "properties": {
-            "collection": {
-              "$ref": "#/$defs/schema0"
-            },
-            "filter": {
-              "$ref": "#/$defs/PredicateNode"
-            },
-            "item": {
-              "$ref": "#/$defs/PredicateNode"
-            },
             "kind": {
-              "const": "every",
+              "const": "accumulator"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The current element of the innermost enclosing `anyMatch` or `allMatch` predicate.",
+          "properties": {
+            "kind": {
+              "const": "item"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A value a delegate system supplies.",
+          "properties": {
+            "kind": {
+              "const": "delegate"
+            },
+            "payload": {
+              "$ref": "#/$defs/JsonValue",
+              "description": "The opaque payload."
+            },
+            "system": {
+              "description": "The system the payload is for.",
               "type": "string"
             }
           },
           "required": [
             "kind",
-            "collection",
-            "item"
+            "system",
+            "payload"
           ],
           "type": "object"
         },
         {
           "additionalProperties": false,
+          "description": "A reference to an expression tree held elsewhere, which the evaluator resolves and validates.",
           "properties": {
             "key": {
-              "$ref": "#/$defs/schema0"
+              "$ref": "#/$defs/JsonValue",
+              "description": "The opaque key of the tree."
             },
             "kind": {
-              "const": "treeReference",
-              "type": "string"
+              "const": "treeReference"
             }
           },
           "required": [
@@ -759,8 +669,131 @@
         }
       ]
     },
-    "schema0": {
-      "anyOf": [
+    "DurationUnit": {
+      "description": "The unit of a duration.",
+      "enum": [
+        "ms",
+        "s",
+        "min",
+        "h",
+        "d"
+      ]
+    },
+    "ExpressionNode": {
+      "description": "A node of the expression tree: an expression that evaluates to a value or to an indeterminate result.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/CoreExpressionNode",
+          "description": "Every node but a complex literal."
+        },
+        {
+          "$ref": "#/$defs/ComplexLiteralNode",
+          "description": "A complex number in rectangular or polar form."
+        }
+      ]
+    },
+    "FoldCombiner": {
+      "description": "How a fold combines the items of a collection.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "The greatest value of an expression over the items.",
+          "properties": {
+            "item": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The expression evaluated for each item."
+            },
+            "mode": {
+              "const": "max"
+            }
+          },
+          "required": [
+            "mode",
+            "item"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The least value of an expression over the items.",
+          "properties": {
+            "item": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The expression evaluated for each item."
+            },
+            "mode": {
+              "const": "min"
+            }
+          },
+          "required": [
+            "mode",
+            "item"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A running value: the initial expression, then the combining expression for each item.",
+          "properties": {
+            "combine": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The expression that combines the accumulator with an item."
+            },
+            "initial": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The value before any item."
+            },
+            "mode": {
+              "const": "reduce"
+            }
+          },
+          "required": [
+            "mode",
+            "initial",
+            "combine"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "HitPolicy": {
+      "description": "What a conditional expression does when more than one case holds.",
+      "enum": [
+        "first",
+        "unique"
+      ]
+    },
+    "IndeterminateCode": {
+      "description": "Which of the four categories of reason applies.",
+      "enum": [
+        "not-found",
+        "not-yet-known",
+        "wrong-type",
+        "domain-error"
+      ]
+    },
+    "IndeterminateReason": {
+      "additionalProperties": false,
+      "description": "Why an evaluation is indeterminate.",
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/IndeterminateCode",
+          "description": "Which of the four reason categories applies."
+        },
+        "message": {
+          "description": "A human-readable explanation, for logging and debugging.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object"
+    },
+    "JsonValue": {
+      "description": "A JSON value that this package does not interpret.",
+      "oneOf": [
         {
           "type": "string"
         },
@@ -775,23 +808,375 @@
         },
         {
           "items": {
-            "$ref": "#/$defs/schema0"
+            "$ref": "#/$defs/JsonValue"
           },
           "type": "array"
         },
         {
           "additionalProperties": {
-            "$ref": "#/$defs/schema0"
-          },
-          "propertyNames": {
-            "type": "string"
+            "$ref": "#/$defs/JsonValue"
           },
           "type": "object"
         }
       ]
+    },
+    "MembershipOperator": {
+      "description": "Whether a value is among the candidates.",
+      "enum": [
+        "in",
+        "notIn"
+      ]
+    },
+    "PredicateNode": {
+      "description": "A node of the predicate tree: an expression that evaluates to true, false or indeterminate.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Negation.",
+          "properties": {
+            "kind": {
+              "const": "not"
+            },
+            "operand": {
+              "$ref": "#/$defs/PredicateNode",
+              "description": "The predicate negated."
+            }
+          },
+          "required": [
+            "kind",
+            "operand"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Conjunction of two predicates.",
+          "properties": {
+            "kind": {
+              "const": "and"
+            },
+            "left": {
+              "$ref": "#/$defs/PredicateNode",
+              "description": "The left predicate."
+            },
+            "right": {
+              "$ref": "#/$defs/PredicateNode",
+              "description": "The right predicate."
+            }
+          },
+          "required": [
+            "kind",
+            "left",
+            "right"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Disjunction of two predicates.",
+          "properties": {
+            "kind": {
+              "const": "or"
+            },
+            "left": {
+              "$ref": "#/$defs/PredicateNode",
+              "description": "The left predicate."
+            },
+            "right": {
+              "$ref": "#/$defs/PredicateNode",
+              "description": "The right predicate."
+            }
+          },
+          "required": [
+            "kind",
+            "left",
+            "right"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Conjunction of any number of predicates.",
+          "properties": {
+            "kind": {
+              "const": "allOf"
+            },
+            "operands": {
+              "description": "The predicates.",
+              "items": {
+                "$ref": "#/$defs/PredicateNode"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "operands"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Disjunction of any number of predicates.",
+          "properties": {
+            "kind": {
+              "const": "anyOf"
+            },
+            "operands": {
+              "description": "The predicates.",
+              "items": {
+                "$ref": "#/$defs/PredicateNode"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "operands"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A comparison of two expressions.",
+          "properties": {
+            "kind": {
+              "const": "compare"
+            },
+            "left": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The left expression."
+            },
+            "op": {
+              "$ref": "#/$defs/ComparisonOperator",
+              "description": "The comparison."
+            },
+            "right": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The right expression."
+            }
+          },
+          "required": [
+            "kind",
+            "op",
+            "left",
+            "right"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A comparison of two texts.",
+          "properties": {
+            "kind": {
+              "const": "textCompare"
+            },
+            "left": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The left expression."
+            },
+            "op": {
+              "$ref": "#/$defs/TextComparisonOperator",
+              "description": "The comparison."
+            },
+            "right": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The right expression."
+            }
+          },
+          "required": [
+            "kind",
+            "op",
+            "left",
+            "right"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Whether an expression equals one of a list of expressions.",
+          "properties": {
+            "candidates": {
+              "description": "The expressions looked in.",
+              "items": {
+                "$ref": "#/$defs/ExpressionNode"
+              },
+              "type": "array"
+            },
+            "kind": {
+              "const": "memberOf"
+            },
+            "op": {
+              "$ref": "#/$defs/MembershipOperator",
+              "description": "Whether the operand must be in the list or out of it."
+            },
+            "operand": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The expression looked for."
+            }
+          },
+          "required": [
+            "kind",
+            "op",
+            "operand",
+            "candidates"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Whether an expression can be resolved to a value at all.",
+          "properties": {
+            "kind": {
+              "const": "exists"
+            },
+            "operand": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The expression."
+            }
+          },
+          "required": [
+            "kind",
+            "operand"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Whether some item of a collection satisfies a predicate.",
+          "properties": {
+            "collection": {
+              "$ref": "#/$defs/JsonValue",
+              "description": "The opaque reference to the collection."
+            },
+            "filter": {
+              "$ref": "#/$defs/PredicateNode",
+              "description": "Which items take part, when not all."
+            },
+            "item": {
+              "$ref": "#/$defs/PredicateNode",
+              "description": "The predicate each item is tested against."
+            },
+            "kind": {
+              "const": "some"
+            }
+          },
+          "required": [
+            "kind",
+            "collection",
+            "item"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Whether every item of a collection satisfies a predicate.",
+          "properties": {
+            "collection": {
+              "$ref": "#/$defs/JsonValue",
+              "description": "The opaque reference to the collection."
+            },
+            "filter": {
+              "$ref": "#/$defs/PredicateNode",
+              "description": "Which items take part, when not all."
+            },
+            "item": {
+              "$ref": "#/$defs/PredicateNode",
+              "description": "The predicate each item is tested against."
+            },
+            "kind": {
+              "const": "every"
+            }
+          },
+          "required": [
+            "kind",
+            "collection",
+            "item"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Whether some element of a list expression satisfies a predicate (with `item` bound to each element).",
+          "properties": {
+            "item": {
+              "$ref": "#/$defs/PredicateNode",
+              "description": "The predicate evaluated for each element."
+            },
+            "kind": {
+              "const": "anyMatch"
+            },
+            "operand": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The expression evaluating to a list value."
+            }
+          },
+          "required": [
+            "kind",
+            "operand",
+            "item"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Whether every element of a list expression satisfies a predicate (with `item` bound to each element).",
+          "properties": {
+            "item": {
+              "$ref": "#/$defs/PredicateNode",
+              "description": "The predicate evaluated for each element."
+            },
+            "kind": {
+              "const": "allMatch"
+            },
+            "operand": {
+              "$ref": "#/$defs/ExpressionNode",
+              "description": "The expression evaluating to a list value."
+            }
+          },
+          "required": [
+            "kind",
+            "operand",
+            "item"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "A reference to a predicate tree held elsewhere, which the evaluator resolves and validates.",
+          "properties": {
+            "key": {
+              "$ref": "#/$defs/JsonValue",
+              "description": "The opaque key of the tree."
+            },
+            "kind": {
+              "const": "treeReference"
+            }
+          },
+          "required": [
+            "kind",
+            "key"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TextComparisonOperator": {
+      "description": "How two texts are compared.",
+      "enum": [
+        "equals",
+        "notEquals",
+        "matches",
+        "notMatches",
+        "portableMatches",
+        "portableNotMatches",
+        "startsWith",
+        "endsWith",
+        "pathMatches"
+      ]
     }
   },
-  "$id": "https://cdn.jsdelivr.net/npm/trilean@1.13.0/schemas/trilean.schema.json",
+  "$id": "https://raw.githubusercontent.com/ExaDev/trilean/main/schemas/trilean.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "oneOf": [
     {

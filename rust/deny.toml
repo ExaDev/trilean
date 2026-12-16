@@ -19,7 +19,7 @@ ignore = []
 # crate in the graph uses fails the check, so this list is the set in use.
 unused-allowed-license = "deny"
 # Unicode-3.0 is the licence of the identifier tables in unicode-ident, which proc-macro2 uses.
-allow = ["MIT", "Unicode-3.0"]
+allow = ["MIT", "Unicode-3.0", "Apache-2.0 WITH LLVM-exception"]
 
 [bans]
 multiple-versions = "deny"
@@ -31,6 +31,17 @@ allow = [
     { crate = "trilean-conformance", reason = "Loads the conformance corpus, checks it against its format and runs the cases of every kind the native crates implement against them." },
     { crate = "trilean-eval", reason = "The values and trees of trilean, with the validation, JSON Schema and TypeScript declarations written from their one definition, and the three-valued evaluator of those trees." },
     { crate = "trilean-wasm", reason = "The wasm binding of trilean, built into the npm package." },
+    { crate = "trilean-py", reason = "The Python binding of trilean, built by maturin into the trilean wheel." },
+    { crate = "pyo3", reason = "The glue between the Python binding crate and CPython abi3; deny-boundaries.toml limits it to binding crates." },
+    { crate = "pyo3-ffi", reason = "Raw CPython abi3 FFI declarations used by pyo3." },
+    { crate = "pyo3-macros", reason = "The procedural macro attribute entry points pyo3 is used through." },
+    { crate = "pyo3-macros-backend", reason = "What pyo3-macros expands with." },
+    { crate = "pyo3-build-config", reason = "Detects target Python interpreter and abi3 configuration at build time for pyo3 and pyo3-ffi." },
+    { crate = "target-lexicon", reason = "Parses target triples for pyo3-build-config." },
+    { crate = "heck", reason = "Case conversion used by pyo3-macros-backend when generating Python bindings." },
+    { crate = "libc", reason = "POSIX and C ABI types used by pyo3 and pyo3-ffi." },
+    { crate = "once_cell", reason = "Lazy one-time initialisation of cached Python interned names and type objects in pyo3." },
+    { crate = "portable-atomic", reason = "Portable atomic primitives used by pyo3 across target architectures." },
     { crate = "trilean-regex", reason = "The regular-expression grammar, parser and matcher. It has no dependencies of its own." },
     { crate = "trilean-regex-wasm", reason = "The wasm binding of trilean-regex, built into the npm package." },
     { crate = "xtask", reason = "Builds the npm packages from the binding crates." },

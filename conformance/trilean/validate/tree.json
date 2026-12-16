@@ -452,7 +452,7 @@
           "kind": "textLiteral",
           "value": "hello"
         },
-        "op": "startsWith",
+        "op": "contains",
         "right": {
           "kind": "textLiteral",
           "value": "^h"
@@ -2628,6 +2628,376 @@
         "kind": "complexLiteral",
         "magnitude": 1,
         "phase": 0.5
+      },
+      "kind": "validate",
+      "schema": "ExpressionNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": true,
+        "value": {
+          "kind": "textCompare",
+          "left": {
+            "key": "role",
+            "kind": "reference"
+          },
+          "op": "startsWith",
+          "right": {
+            "kind": "textLiteral",
+            "value": "admin:"
+          }
+        }
+      },
+      "from": "recorded: trilean-eval text comparison operators (startsWith)",
+      "id": "tree.predicate-tree-textcompare-starts-with-parses.1",
+      "input": {
+        "kind": "textCompare",
+        "left": {
+          "key": "role",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "admin:"
+        }
+      },
+      "kind": "validate",
+      "schema": "TextCompareNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": true,
+        "value": {
+          "kind": "textCompare",
+          "left": {
+            "key": "file",
+            "kind": "reference"
+          },
+          "op": "endsWith",
+          "right": {
+            "kind": "textLiteral",
+            "value": ".rs"
+          }
+        }
+      },
+      "from": "recorded: trilean-eval text comparison operators (endsWith)",
+      "id": "tree.predicate-tree-textcompare-ends-with-parses.1",
+      "input": {
+        "kind": "textCompare",
+        "left": {
+          "key": "file",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": ".rs"
+        }
+      },
+      "kind": "validate",
+      "schema": "TextCompareNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": true,
+        "value": {
+          "kind": "textCompare",
+          "left": {
+            "key": "path",
+            "kind": "reference"
+          },
+          "op": "pathMatches",
+          "right": {
+            "kind": "textLiteral",
+            "value": "src/**/*.rs"
+          }
+        }
+      },
+      "from": "recorded: trilean-eval text comparison operators (pathMatches)",
+      "id": "tree.predicate-tree-textcompare-path-matches-parses.1",
+      "input": {
+        "kind": "textCompare",
+        "left": {
+          "key": "path",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "src/**/*.rs"
+        }
+      },
+      "kind": "validate",
+      "schema": "TextCompareNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": true,
+        "value": {
+          "item": {
+            "kind": "textCompare",
+            "left": {
+              "kind": "item"
+            },
+            "op": "startsWith",
+            "right": {
+              "kind": "textLiteral",
+              "value": "sec:"
+            }
+          },
+          "kind": "anyMatch",
+          "operand": {
+            "key": "tags",
+            "kind": "reference"
+          }
+        }
+      },
+      "from": "recorded: trilean-eval list quantifiers (AnyMatchNodeSchema valid)",
+      "id": "tree.predicate-tree-anymatch-parses-and-rejects-missing-item.1",
+      "input": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "startsWith",
+          "right": {
+            "kind": "textLiteral",
+            "value": "sec:"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "key": "tags",
+          "kind": "reference"
+        }
+      },
+      "kind": "validate",
+      "schema": "AnyMatchNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": false,
+        "paths": [
+          [
+            "item"
+          ]
+        ]
+      },
+      "from": "recorded: trilean-eval list quantifiers (AnyMatchNodeSchema missing item)",
+      "id": "tree.predicate-tree-anymatch-parses-and-rejects-missing-item.2",
+      "input": {
+        "kind": "anyMatch",
+        "operand": {
+          "key": "tags",
+          "kind": "reference"
+        }
+      },
+      "kind": "validate",
+      "schema": "AnyMatchNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": true,
+        "value": {
+          "item": {
+            "kind": "textCompare",
+            "left": {
+              "kind": "item"
+            },
+            "op": "pathMatches",
+            "right": {
+              "kind": "textLiteral",
+              "value": "docs/*.md"
+            }
+          },
+          "kind": "allMatch",
+          "operand": {
+            "key": "files",
+            "kind": "reference"
+          }
+        }
+      },
+      "from": "recorded: trilean-eval list quantifiers (AllMatchNodeSchema valid)",
+      "id": "tree.predicate-tree-allmatch-parses-and-rejects-missing-operand.1",
+      "input": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "pathMatches",
+          "right": {
+            "kind": "textLiteral",
+            "value": "docs/*.md"
+          }
+        },
+        "kind": "allMatch",
+        "operand": {
+          "key": "files",
+          "kind": "reference"
+        }
+      },
+      "kind": "validate",
+      "schema": "AllMatchNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": false,
+        "paths": [
+          [
+            "operand"
+          ]
+        ]
+      },
+      "from": "recorded: trilean-eval list quantifiers (AllMatchNodeSchema missing operand)",
+      "id": "tree.predicate-tree-allmatch-parses-and-rejects-missing-operand.2",
+      "input": {
+        "item": {
+          "kind": "exists",
+          "operand": {
+            "kind": "item"
+          }
+        },
+        "kind": "allMatch"
+      },
+      "kind": "validate",
+      "schema": "AllMatchNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": true,
+        "value": {
+          "kind": "item"
+        }
+      },
+      "from": "recorded: trilean-eval list quantifiers (ItemNodeSchema valid)",
+      "id": "tree.expression-tree-item-parses-and-rejects-extra-property.1",
+      "input": {
+        "kind": "item"
+      },
+      "kind": "validate",
+      "schema": "ItemNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": false,
+        "paths": [
+          [
+            "kind"
+          ]
+        ]
+      },
+      "from": "recorded: trilean-eval list quantifiers (ItemNodeSchema wrong kind)",
+      "id": "tree.expression-tree-item-parses-and-rejects-wrong-kind.2",
+      "input": {
+        "kind": "notItem"
+      },
+      "kind": "validate",
+      "schema": "ItemNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": true,
+        "value": {
+          "item": {
+            "kind": "compare",
+            "left": {
+              "kind": "item"
+            },
+            "op": "eq",
+            "right": {
+              "kind": "textLiteral",
+              "value": "ok"
+            }
+          },
+          "kind": "anyMatch",
+          "operand": {
+            "key": "tags",
+            "kind": "reference"
+          }
+        }
+      },
+      "from": "recorded: trilean-eval PredicateNodeSchema accepts anyMatch",
+      "id": "tree.predicate-tree-round-trips-anymatch.1",
+      "input": {
+        "item": {
+          "kind": "compare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "eq",
+          "right": {
+            "kind": "textLiteral",
+            "value": "ok"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "key": "tags",
+          "kind": "reference"
+        }
+      },
+      "kind": "validate",
+      "schema": "PredicateNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": true,
+        "value": {
+          "item": {
+            "kind": "compare",
+            "left": {
+              "kind": "item"
+            },
+            "op": "eq",
+            "right": {
+              "kind": "textLiteral",
+              "value": "ok"
+            }
+          },
+          "kind": "allMatch",
+          "operand": {
+            "key": "tags",
+            "kind": "reference"
+          }
+        }
+      },
+      "from": "recorded: trilean-eval PredicateNodeSchema accepts allMatch",
+      "id": "tree.predicate-tree-round-trips-allmatch.1",
+      "input": {
+        "item": {
+          "kind": "compare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "eq",
+          "right": {
+            "kind": "textLiteral",
+            "value": "ok"
+          }
+        },
+        "kind": "allMatch",
+        "operand": {
+          "key": "tags",
+          "kind": "reference"
+        }
+      },
+      "kind": "validate",
+      "schema": "PredicateNodeSchema"
+    },
+    {
+      "expect": {
+        "ok": true,
+        "value": {
+          "kind": "item"
+        }
+      },
+      "from": "recorded: trilean-eval ExpressionNodeSchema accepts item",
+      "id": "tree.expression-tree-round-trips-item.1",
+      "input": {
+        "kind": "item"
       },
       "kind": "validate",
       "schema": "ExpressionNodeSchema"

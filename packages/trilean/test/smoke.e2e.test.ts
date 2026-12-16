@@ -379,16 +379,6 @@ describe("generated schemas/trilean.schema.json", () => {
     "utf8",
   );
   const schemaDocument: unknown = JSON.parse(rawSchemaFile);
-  const packageJson = asPlainRecord(
-    JSON.parse(
-      readFileSync(new URL("../package.json", import.meta.url), "utf8"),
-    ),
-    "expected package.json to parse to a JSON object",
-  );
-  const packageVersion = packageJson.version;
-  if (typeof packageVersion !== "string") {
-    throw new Error('expected package.json to have a string "version"');
-  }
 
   it("is valid, parseable JSON with both node trees defined", () => {
     const document = asPlainRecord(
@@ -447,13 +437,13 @@ describe("generated schemas/trilean.schema.json", () => {
     },
   );
 
-  it("carries a version-pinned $id identifying this exact published version on jsDelivr", () => {
+  it("carries the canonical raw GitHub $id URL", () => {
     const document = asPlainRecord(
       schemaDocument,
       "expected the generated schema document to be a JSON object",
     );
     expect(document.$id).toBe(
-      `https://cdn.jsdelivr.net/npm/trilean@${packageVersion}/schemas/trilean.schema.json`,
+      "https://raw.githubusercontent.com/ExaDev/trilean/main/schemas/trilean.schema.json",
     );
   });
 

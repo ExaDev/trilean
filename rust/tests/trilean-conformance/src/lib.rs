@@ -409,8 +409,10 @@ pub struct RegexMatch {
 #[derive(Shape, Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SchemaName {
     AccumulatorNodeSchema,
+    AllMatchNodeSchema,
     AllOfNodeSchema,
     AndNodeSchema,
+    AnyMatchNodeSchema,
     AnyOfNodeSchema,
     ArithmeticNodeSchema,
     BooleanLiteralNodeSchema,
@@ -429,6 +431,7 @@ pub enum SchemaName {
     HitPolicySchema,
     IndeterminateReasonSchema,
     InstantLiteralNodeSchema,
+    ItemNodeSchema,
     LookupNodeSchema,
     MemberOfNodeSchema,
     NegateNodeSchema,

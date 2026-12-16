@@ -3,17 +3,20 @@
     {
       "as": "expression",
       "expect": {
-        "code": "not-found",
+        "code": "wrong-type",
         "status": "indeterminate",
         "unexpectedMember": 1
       },
-      "from": "recorded: trilean conformance/README.md (a rule the README states for resolver data)",
-      "id": "resolver-data.a-key-matching-no-entry-and-no-default-is-not-found.1",
+      "from": "recorded: item expression outside anyMatch/allMatch is wrong-type",
+      "id": "list-quantifiers.item-outside-quantifier-wrong-type.1",
       "kind": "evaluate",
-      "resolvers": {},
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
       "tree": {
-        "key": "a",
-        "kind": "reference"
+        "kind": "item"
       }
     }
   ]

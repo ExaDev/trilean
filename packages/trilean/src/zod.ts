@@ -11,8 +11,10 @@ import { readAs } from "./read-as";
 import * as tree from "./tree";
 import type {
   AccumulatorNode,
+  AllMatchNode,
   AllOfNode,
   AndNode,
+  AnyMatchNode,
   AnyOfNode,
   ArithmeticNode,
   ArithmeticOperator,
@@ -37,6 +39,7 @@ import type {
   HitPolicy,
   IndeterminateReason,
   InstantLiteralNode,
+  ItemNode,
   JsonValue,
   LookupNode,
   MemberOfNode,
@@ -326,10 +329,16 @@ export function toZod(schema: TrileanSchema<unknown>): ZodTrilean<unknown> {
 export const AccumulatorNodeSchema: ZodTrilean<AccumulatorNode> = toZod(
   tree.AccumulatorNodeSchema,
 );
+export const AllMatchNodeSchema: ZodTrilean<AllMatchNode> = toZod(
+  tree.AllMatchNodeSchema,
+);
 export const AllOfNodeSchema: ZodTrilean<AllOfNode> = toZod(
   tree.AllOfNodeSchema,
 );
 export const AndNodeSchema: ZodTrilean<AndNode> = toZod(tree.AndNodeSchema);
+export const AnyMatchNodeSchema: ZodTrilean<AnyMatchNode> = toZod(
+  tree.AnyMatchNodeSchema,
+);
 export const AnyOfNodeSchema: ZodTrilean<AnyOfNode> = toZod(
   tree.AnyOfNodeSchema,
 );
@@ -396,6 +405,7 @@ export const IndeterminateReasonSchema: ZodTrilean<IndeterminateReason> = toZod(
 export const InstantLiteralNodeSchema: ZodTrilean<InstantLiteralNode> = toZod(
   tree.InstantLiteralNodeSchema,
 );
+export const ItemNodeSchema: ZodTrilean<ItemNode> = toZod(tree.ItemNodeSchema);
 export const JsonValueSchema: ZodTrilean<JsonValue> = toZod(
   jsonValue.JsonValueSchema,
 );

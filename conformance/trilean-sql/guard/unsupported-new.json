@@ -1,0 +1,306 @@
+{
+  "cases": [
+    {
+      "expect": {
+        "nodeKind": "textCompare",
+        "path": "$",
+        "reason": "'pathMatches' uses hierarchical path-glob semantics that SQL LIKE/GLOB do not express identically across dialects; evaluate in process or use 'portableMatches'/'matches'"
+      },
+      "from": "recorded: trilean-sql guard refuses pathmatches under postgres",
+      "id": "sql.guard.unsupported-new.postgres-pathmatches",
+      "kind": "sql-guard",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          },
+          "tags": {
+            "column": "tags",
+            "paramType": "text"
+          }
+        },
+        "dialect": "postgres"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "src/*.ts"
+        }
+      }
+    },
+    {
+      "expect": {
+        "nodeKind": "anyMatch",
+        "path": "$",
+        "reason": "'anyMatch' quantifies over a list value in memory, which SQL columns do not carry; evaluate in process or model the collection as a joined table with 'some'/'every'"
+      },
+      "from": "recorded: trilean-sql guard refuses anymatch under postgres",
+      "id": "sql.guard.unsupported-new.postgres-anymatch",
+      "kind": "sql-guard",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          },
+          "tags": {
+            "column": "tags",
+            "paramType": "text"
+          }
+        },
+        "dialect": "postgres"
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "startsWith",
+          "right": {
+            "kind": "textLiteral",
+            "value": "a"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "key": "tags",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "expect": {
+        "nodeKind": "allMatch",
+        "path": "$",
+        "reason": "'allMatch' quantifies over a list value in memory, which SQL columns do not carry; evaluate in process or model the collection as a joined table with 'some'/'every'"
+      },
+      "from": "recorded: trilean-sql guard refuses allmatch under postgres",
+      "id": "sql.guard.unsupported-new.postgres-allmatch",
+      "kind": "sql-guard",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          },
+          "tags": {
+            "column": "tags",
+            "paramType": "text"
+          }
+        },
+        "dialect": "postgres"
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "endsWith",
+          "right": {
+            "kind": "textLiteral",
+            "value": "b"
+          }
+        },
+        "kind": "allMatch",
+        "operand": {
+          "key": "tags",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "expect": {
+        "nodeKind": "item",
+        "path": "$.left",
+        "reason": "'item' reads the current element of an in-memory 'anyMatch'/'allMatch' list quantifier"
+      },
+      "from": "recorded: trilean-sql guard refuses item under postgres",
+      "id": "sql.guard.unsupported-new.postgres-item",
+      "kind": "sql-guard",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          },
+          "tags": {
+            "column": "tags",
+            "paramType": "text"
+          }
+        },
+        "dialect": "postgres"
+      },
+      "tree": {
+        "kind": "compare",
+        "left": {
+          "kind": "item"
+        },
+        "op": "eq",
+        "right": {
+          "kind": "textLiteral",
+          "value": "x"
+        }
+      }
+    },
+    {
+      "expect": {
+        "nodeKind": "textCompare",
+        "path": "$",
+        "reason": "'pathMatches' uses hierarchical path-glob semantics that SQL LIKE/GLOB do not express identically across dialects; evaluate in process or use 'portableMatches'/'matches'"
+      },
+      "from": "recorded: trilean-sql guard refuses pathmatches under sqlite",
+      "id": "sql.guard.unsupported-new.sqlite-pathmatches",
+      "kind": "sql-guard",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          },
+          "tags": {
+            "column": "tags",
+            "paramType": "text"
+          }
+        },
+        "dialect": "sqlite"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "src/*.ts"
+        }
+      }
+    },
+    {
+      "expect": {
+        "nodeKind": "anyMatch",
+        "path": "$",
+        "reason": "'anyMatch' quantifies over a list value in memory, which SQL columns do not carry; evaluate in process or model the collection as a joined table with 'some'/'every'"
+      },
+      "from": "recorded: trilean-sql guard refuses anymatch under sqlite",
+      "id": "sql.guard.unsupported-new.sqlite-anymatch",
+      "kind": "sql-guard",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          },
+          "tags": {
+            "column": "tags",
+            "paramType": "text"
+          }
+        },
+        "dialect": "sqlite"
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "startsWith",
+          "right": {
+            "kind": "textLiteral",
+            "value": "a"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "key": "tags",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "expect": {
+        "nodeKind": "allMatch",
+        "path": "$",
+        "reason": "'allMatch' quantifies over a list value in memory, which SQL columns do not carry; evaluate in process or model the collection as a joined table with 'some'/'every'"
+      },
+      "from": "recorded: trilean-sql guard refuses allmatch under sqlite",
+      "id": "sql.guard.unsupported-new.sqlite-allmatch",
+      "kind": "sql-guard",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          },
+          "tags": {
+            "column": "tags",
+            "paramType": "text"
+          }
+        },
+        "dialect": "sqlite"
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "endsWith",
+          "right": {
+            "kind": "textLiteral",
+            "value": "b"
+          }
+        },
+        "kind": "allMatch",
+        "operand": {
+          "key": "tags",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "expect": {
+        "nodeKind": "item",
+        "path": "$.left",
+        "reason": "'item' reads the current element of an in-memory 'anyMatch'/'allMatch' list quantifier"
+      },
+      "from": "recorded: trilean-sql guard refuses item under sqlite",
+      "id": "sql.guard.unsupported-new.sqlite-item",
+      "kind": "sql-guard",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          },
+          "tags": {
+            "column": "tags",
+            "paramType": "text"
+          }
+        },
+        "dialect": "sqlite"
+      },
+      "tree": {
+        "kind": "compare",
+        "left": {
+          "kind": "item"
+        },
+        "op": "eq",
+        "right": {
+          "kind": "textLiteral",
+          "value": "x"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,678 @@
+{
+  "cases": [
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: anyMatch over empty list",
+      "id": "list-quantifiers.anymatch-empty-is-false.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "xs",
+            "result": {
+              "found": true,
+              "value": {
+                "items": [],
+                "kind": "list"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "equals",
+          "right": {
+            "kind": "textLiteral",
+            "value": "hit"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "key": "xs",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: anyMatch matches element",
+      "id": "list-quantifiers.anymatch-hit-is-true.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "xs",
+            "result": {
+              "found": true,
+              "value": {
+                "items": [
+                  {
+                    "kind": "text",
+                    "value": "a"
+                  },
+                  {
+                    "kind": "text",
+                    "value": "sec:read"
+                  }
+                ],
+                "kind": "list"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "startsWith",
+          "right": {
+            "kind": "textLiteral",
+            "value": "sec:"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "key": "xs",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: anyMatch matches nothing",
+      "id": "list-quantifiers.anymatch-miss-is-false.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "xs",
+            "result": {
+              "found": true,
+              "value": {
+                "items": [
+                  {
+                    "kind": "text",
+                    "value": "a"
+                  },
+                  {
+                    "kind": "text",
+                    "value": "b"
+                  }
+                ],
+                "kind": "list"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "equals",
+          "right": {
+            "kind": "textLiteral",
+            "value": "hit"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "key": "xs",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: anyMatch Kleene true beats wrong-type element",
+      "id": "list-quantifiers.anymatch-kleene-true-wins-over-indeterminate.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "xs",
+            "result": {
+              "found": true,
+              "value": {
+                "items": [
+                  {
+                    "kind": "number",
+                    "value": 1
+                  },
+                  {
+                    "kind": "text",
+                    "value": "hit"
+                  }
+                ],
+                "kind": "list"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "equals",
+          "right": {
+            "kind": "textLiteral",
+            "value": "hit"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "key": "xs",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "code": "wrong-type",
+        "status": "indeterminate"
+      },
+      "from": "recorded: anyMatch Kleene false plus indeterminate yields indeterminate",
+      "id": "list-quantifiers.anymatch-kleene-false-and-indeterminate.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "xs",
+            "result": {
+              "found": true,
+              "value": {
+                "items": [
+                  {
+                    "kind": "text",
+                    "value": "miss"
+                  },
+                  {
+                    "kind": "number",
+                    "value": 1
+                  }
+                ],
+                "kind": "list"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "equals",
+          "right": {
+            "kind": "textLiteral",
+            "value": "hit"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "key": "xs",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "code": "wrong-type",
+        "status": "indeterminate"
+      },
+      "from": "recorded: anyMatch on non-list operand is wrong-type",
+      "id": "list-quantifiers.anymatch-non-list-wrong-type.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "item": {
+          "kind": "exists",
+          "operand": {
+            "kind": "item"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "kind": "textLiteral",
+          "value": "not-a-list"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "code": "not-found",
+        "status": "indeterminate"
+      },
+      "from": "recorded: anyMatch missing operand is not-found",
+      "id": "list-quantifiers.anymatch-missing-operand-not-found.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "item": {
+          "kind": "exists",
+          "operand": {
+            "kind": "item"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "key": "missing",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: allMatch over empty list is vacuously true",
+      "id": "list-quantifiers.allmatch-empty-is-true.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "xs",
+            "result": {
+              "found": true,
+              "value": {
+                "items": [],
+                "kind": "list"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "equals",
+          "right": {
+            "kind": "textLiteral",
+            "value": "hit"
+          }
+        },
+        "kind": "allMatch",
+        "operand": {
+          "key": "xs",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: allMatch all elements satisfy predicate",
+      "id": "list-quantifiers.allmatch-all-hit-is-true.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "xs",
+            "result": {
+              "found": true,
+              "value": {
+                "items": [
+                  {
+                    "kind": "text",
+                    "value": "docs/a.md"
+                  },
+                  {
+                    "kind": "text",
+                    "value": "docs/b.md"
+                  }
+                ],
+                "kind": "list"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "pathMatches",
+          "right": {
+            "kind": "textLiteral",
+            "value": "docs/*.md"
+          }
+        },
+        "kind": "allMatch",
+        "operand": {
+          "key": "xs",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: allMatch falsified by single element",
+      "id": "list-quantifiers.allmatch-one-miss-is-false.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "xs",
+            "result": {
+              "found": true,
+              "value": {
+                "items": [
+                  {
+                    "kind": "text",
+                    "value": "docs/a.md"
+                  },
+                  {
+                    "kind": "text",
+                    "value": "src/b.rs"
+                  }
+                ],
+                "kind": "list"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "pathMatches",
+          "right": {
+            "kind": "textLiteral",
+            "value": "docs/*.md"
+          }
+        },
+        "kind": "allMatch",
+        "operand": {
+          "key": "xs",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: allMatch Kleene false beats wrong-type element",
+      "id": "list-quantifiers.allmatch-kleene-false-wins-over-indeterminate.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "xs",
+            "result": {
+              "found": true,
+              "value": {
+                "items": [
+                  {
+                    "kind": "number",
+                    "value": 1
+                  },
+                  {
+                    "kind": "text",
+                    "value": "miss"
+                  }
+                ],
+                "kind": "list"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "equals",
+          "right": {
+            "kind": "textLiteral",
+            "value": "hit"
+          }
+        },
+        "kind": "allMatch",
+        "operand": {
+          "key": "xs",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "code": "wrong-type",
+        "status": "indeterminate"
+      },
+      "from": "recorded: allMatch Kleene true plus indeterminate yields indeterminate",
+      "id": "list-quantifiers.allmatch-kleene-true-and-indeterminate.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "xs",
+            "result": {
+              "found": true,
+              "value": {
+                "items": [
+                  {
+                    "kind": "text",
+                    "value": "hit"
+                  },
+                  {
+                    "kind": "number",
+                    "value": 1
+                  }
+                ],
+                "kind": "list"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "item": {
+          "kind": "textCompare",
+          "left": {
+            "kind": "item"
+          },
+          "op": "equals",
+          "right": {
+            "kind": "textLiteral",
+            "value": "hit"
+          }
+        },
+        "kind": "allMatch",
+        "operand": {
+          "key": "xs",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: nested list quantifier binds inner item cleanly",
+      "id": "list-quantifiers.nested-anymatch-scopes-inner-item.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "xs",
+            "result": {
+              "found": true,
+              "value": {
+                "items": [
+                  {
+                    "items": [
+                      {
+                        "kind": "text",
+                        "value": "a"
+                      },
+                      {
+                        "kind": "text",
+                        "value": "b"
+                      }
+                    ],
+                    "kind": "list"
+                  },
+                  {
+                    "items": [
+                      {
+                        "kind": "text",
+                        "value": "c"
+                      },
+                      {
+                        "kind": "text",
+                        "value": "target"
+                      }
+                    ],
+                    "kind": "list"
+                  }
+                ],
+                "kind": "list"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "item": {
+          "item": {
+            "kind": "textCompare",
+            "left": {
+              "kind": "item"
+            },
+            "op": "equals",
+            "right": {
+              "kind": "textLiteral",
+              "value": "target"
+            }
+          },
+          "kind": "anyMatch",
+          "operand": {
+            "kind": "item"
+          }
+        },
+        "kind": "anyMatch",
+        "operand": {
+          "key": "xs",
+          "kind": "reference"
+        }
+      }
+    },
+    {
+      "as": "expression",
+      "expect": {
+        "code": "wrong-type",
+        "status": "indeterminate"
+      },
+      "from": "recorded: item expression outside anyMatch/allMatch is wrong-type",
+      "id": "list-quantifiers.item-outside-quantifier-wrong-type.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "kind": "item"
+      }
+    }
+  ]
+}

@@ -158,6 +158,13 @@
         "ts": []
       }
     },
+    "trilean-sql/compile/text-affixes.json": {
+      "cases": 12,
+      "skip": {
+        "rust": [],
+        "ts": []
+      }
+    },
     "trilean-sql/execute/identifiers-long.json": {
       "cases": 8,
       "skip": {
@@ -263,6 +270,13 @@
         "ts": []
       }
     },
+    "trilean-sql/execute/text-affixes.json": {
+      "cases": 20,
+      "skip": {
+        "rust": [],
+        "ts": []
+      }
+    },
     "trilean-sql/guard/compile.dialects.json": {
       "cases": 2,
       "skip": {
@@ -321,6 +335,13 @@
     },
     "trilean-sql/guard/refusals.json": {
       "cases": 110,
+      "skip": {
+        "rust": [],
+        "ts": []
+      }
+    },
+    "trilean-sql/guard/unsupported-new.json": {
+      "cases": 8,
       "skip": {
         "rust": [],
         "ts": []
@@ -600,6 +621,13 @@
         "ts": []
       }
     },
+    "trilean/evaluate/list-quantifiers.json": {
+      "cases": 14,
+      "skip": {
+        "rust": [],
+        "ts": []
+      }
+    },
     "trilean/evaluate/lists.json": {
       "cases": 13,
       "skip": {
@@ -652,6 +680,13 @@
         "ts": []
       }
     },
+    "trilean/evaluate/text-predicates.json": {
+      "cases": 30,
+      "skip": {
+        "rust": [],
+        "ts": []
+      }
+    },
     "trilean/evaluate/tree-reference.json": {
       "cases": 6,
       "skip": {
@@ -682,7 +717,7 @@
       }
     },
     "trilean/serialise/serialise.json": {
-      "cases": 38,
+      "cases": 44,
       "generated": true,
       "skip": {
         "rust": [],
@@ -725,7 +760,7 @@
       }
     },
     "trilean/validate/tree.json": {
-      "cases": 110,
+      "cases": 122,
       "skip": {
         "rust": [],
         "ts": []

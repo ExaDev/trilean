@@ -1,0 +1,424 @@
+{
+  "cases": [
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": "a"
+          }
+        ],
+        "sql": "starts_with(\"name\", $1::text)"
+      },
+      "from": "recorded: trilean-sql compile startsWith \"a\" under postgres",
+      "id": "sql.compile.text-affixes.postgres-startswith-1",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "postgres"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a"
+        }
+      }
+    },
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": "a%_\\b"
+          }
+        ],
+        "sql": "starts_with(\"name\", $1::text)"
+      },
+      "from": "recorded: trilean-sql compile startsWith \"a%_\\\\b\" under postgres",
+      "id": "sql.compile.text-affixes.postgres-startswith-2",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "postgres"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a%_\\b"
+        }
+      }
+    },
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": ""
+          }
+        ],
+        "sql": "starts_with(\"name\", $1::text)"
+      },
+      "from": "recorded: trilean-sql compile startsWith \"\" under postgres",
+      "id": "sql.compile.text-affixes.postgres-startswith-3",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "postgres"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": ""
+        }
+      }
+    },
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": "a"
+          }
+        ],
+        "sql": "(SELECT right(\"l\", length(\"r\")) = \"r\" FROM (SELECT \"name\" AS \"l\", $1::text AS \"r\") AS \"t\")"
+      },
+      "from": "recorded: trilean-sql compile endsWith \"a\" under postgres",
+      "id": "sql.compile.text-affixes.postgres-endswith-4",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "postgres"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a"
+        }
+      }
+    },
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": "a%_\\b"
+          }
+        ],
+        "sql": "(SELECT right(\"l\", length(\"r\")) = \"r\" FROM (SELECT \"name\" AS \"l\", $1::text AS \"r\") AS \"t\")"
+      },
+      "from": "recorded: trilean-sql compile endsWith \"a%_\\\\b\" under postgres",
+      "id": "sql.compile.text-affixes.postgres-endswith-5",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "postgres"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a%_\\b"
+        }
+      }
+    },
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": ""
+          }
+        ],
+        "sql": "(SELECT right(\"l\", length(\"r\")) = \"r\" FROM (SELECT \"name\" AS \"l\", $1::text AS \"r\") AS \"t\")"
+      },
+      "from": "recorded: trilean-sql compile endsWith \"\" under postgres",
+      "id": "sql.compile.text-affixes.postgres-endswith-6",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "postgres"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": ""
+        }
+      }
+    },
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": "a"
+          }
+        ],
+        "sql": "(SELECT substr(\"l\", 1, length(\"r\")) = \"r\" FROM (SELECT \"name\" AS \"l\", ? AS \"r\"))"
+      },
+      "from": "recorded: trilean-sql compile startsWith \"a\" under sqlite",
+      "id": "sql.compile.text-affixes.sqlite-startswith-7",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "sqlite"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a"
+        }
+      }
+    },
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": "a%_\\b"
+          }
+        ],
+        "sql": "(SELECT substr(\"l\", 1, length(\"r\")) = \"r\" FROM (SELECT \"name\" AS \"l\", ? AS \"r\"))"
+      },
+      "from": "recorded: trilean-sql compile startsWith \"a%_\\\\b\" under sqlite",
+      "id": "sql.compile.text-affixes.sqlite-startswith-8",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "sqlite"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a%_\\b"
+        }
+      }
+    },
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": ""
+          }
+        ],
+        "sql": "(SELECT substr(\"l\", 1, length(\"r\")) = \"r\" FROM (SELECT \"name\" AS \"l\", ? AS \"r\"))"
+      },
+      "from": "recorded: trilean-sql compile startsWith \"\" under sqlite",
+      "id": "sql.compile.text-affixes.sqlite-startswith-9",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "sqlite"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": ""
+        }
+      }
+    },
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": "a"
+          }
+        ],
+        "sql": "(SELECT CASE WHEN \"l\" IS NULL OR \"r\" IS NULL THEN NULL WHEN length(\"r\") = 0 THEN TRUE WHEN length(\"l\") < length(\"r\") THEN FALSE ELSE substr(\"l\", length(\"l\") - length(\"r\") + 1) = \"r\" END FROM (SELECT \"name\" AS \"l\", ? AS \"r\"))"
+      },
+      "from": "recorded: trilean-sql compile endsWith \"a\" under sqlite",
+      "id": "sql.compile.text-affixes.sqlite-endswith-10",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "sqlite"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a"
+        }
+      }
+    },
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": "a%_\\b"
+          }
+        ],
+        "sql": "(SELECT CASE WHEN \"l\" IS NULL OR \"r\" IS NULL THEN NULL WHEN length(\"r\") = 0 THEN TRUE WHEN length(\"l\") < length(\"r\") THEN FALSE ELSE substr(\"l\", length(\"l\") - length(\"r\") + 1) = \"r\" END FROM (SELECT \"name\" AS \"l\", ? AS \"r\"))"
+      },
+      "from": "recorded: trilean-sql compile endsWith \"a%_\\\\b\" under sqlite",
+      "id": "sql.compile.text-affixes.sqlite-endswith-11",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "sqlite"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a%_\\b"
+        }
+      }
+    },
+    {
+      "expect": {
+        "params": [
+          {
+            "type": "text",
+            "value": ""
+          }
+        ],
+        "sql": "(SELECT CASE WHEN \"l\" IS NULL OR \"r\" IS NULL THEN NULL WHEN length(\"r\") = 0 THEN TRUE WHEN length(\"l\") < length(\"r\") THEN FALSE ELSE substr(\"l\", length(\"l\") - length(\"r\") + 1) = \"r\" END FROM (SELECT \"name\" AS \"l\", ? AS \"r\"))"
+      },
+      "from": "recorded: trilean-sql compile endsWith \"\" under sqlite",
+      "id": "sql.compile.text-affixes.sqlite-endswith-12",
+      "kind": "sql-compile",
+      "options": {
+        "columns": {
+          "name": {
+            "column": "name",
+            "paramType": "text"
+          }
+        },
+        "dialect": "sqlite"
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "name",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": ""
+        }
+      }
+    }
+  ]
+}
