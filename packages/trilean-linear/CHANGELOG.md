@@ -1,3 +1,14 @@
+## [1.0.26](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.25...trilean-linear%401.0.26) (2026-12-16)
+
+### Build System
+
+* **deps-dev:** bump eslint-config-prettier from 10.1.9 to 10.2.0 ([4aba173](https://github.com/ExaDev/trilean/commit/4aba1735d393b63f45da809f700eb0c0863ae75f))
+
+
+### Dependencies
+
+- Updated trilean to 3.9.1
+
 ## [1.0.25](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.24...trilean-linear%401.0.25) (2026-12-16)
 
 
