@@ -1,7 +1,7 @@
 node_modules/
 dist/
 dist-test/
-schemas/
+/packages/*/schemas/
 /packages/*/generated/
 /packages/*/measure/
 *.tsbuildinfo

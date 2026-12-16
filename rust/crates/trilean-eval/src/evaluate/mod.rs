@@ -12,6 +12,7 @@
 mod instant;
 mod numeric;
 mod operations;
+mod path_glob;
 mod regex;
 
 use std::cell::Cell;
@@ -33,8 +34,8 @@ pub use regex::{EcmaScriptRegex, EcmaScriptSubset};
 
 use operations::{
     Outcome, Reason, arithmetic, check_reference_unit, combine_and, combine_or, compare_text,
-    compare_values, domain_error, exhausted, first_indeterminate, indeterminate, membership_match,
-    negate, wrong_type,
+    compare_values, domain_error, exhausted, first_indeterminate, indeterminate, kind_name,
+    membership_match, negate, wrong_type,
 };
 
 /// The default of [`Evaluator::with_limits`]'s `max_nodes`: the most predicate and expression nodes one evaluation
@@ -379,6 +380,7 @@ impl<F: Functions, X: EcmaScriptRegex> Evaluator<F, X> {
         let scope = Scope {
             context,
             accumulator: None,
+            current_item: None,
             trees: &[],
             depth: 0,
         };
@@ -404,6 +406,7 @@ impl<F: Functions, X: EcmaScriptRegex> Evaluator<F, X> {
         let scope = Scope {
             context,
             accumulator: None,
+            current_item: None,
             trees: &[],
             depth: 0,
         };
@@ -419,10 +422,12 @@ struct Run<'a, F, X, R> {
 }
 
 /// What a node is evaluated in: the context, the running value of the innermost `reduce` (inside its `combine`
-/// only), the keys of the `treeReference` chain that led here, and the nesting depth.
+/// only), the current element of the innermost `anyMatch`/`allMatch`, the keys of the `treeReference` chain that
+/// led here, and the nesting depth.
 struct Scope<'s, C> {
     context: &'s C,
     accumulator: Option<&'s ComputedValue>,
+    current_item: Option<&'s ComputedValue>,
     trees: &'s [String],
     depth: usize,
 }
@@ -433,12 +438,13 @@ impl<'s, C> Scope<'s, C> {
         Scope {
             context: self.context,
             accumulator: self.accumulator,
+            current_item: self.current_item,
             trees: self.trees,
             depth: self.depth + 1,
         }
     }
 
-    /// The scope of a node evaluated for a collection's item: the item is the context and there is no accumulator.
+    /// The scope of a node evaluated for a collection's item: the item is the context and neither accumulator nor list item is carried in.
     fn item<'t>(&self, item: &'t C) -> Scope<'t, C>
     where
         's: 't,
@@ -446,6 +452,21 @@ impl<'s, C> Scope<'s, C> {
         Scope {
             context: item,
             accumulator: None,
+            current_item: None,
+            trees: self.trees,
+            depth: self.depth + 1,
+        }
+    }
+
+    /// The scope of a predicate evaluated for an element of `anyMatch` or `allMatch`.
+    fn list_item<'t>(&self, element: &'t ComputedValue) -> Scope<'t, C>
+    where
+        's: 't,
+    {
+        Scope {
+            context: self.context,
+            accumulator: None,
+            current_item: Some(element),
             trees: self.trees,
             depth: self.depth + 1,
         }
@@ -637,6 +658,31 @@ impl<F: Functions, X: EcmaScriptRegex, R> Run<'_, F, X, R> {
                 }
                 result
             }
+            PredicateNode::AnyMatch { operand, item }
+            | PredicateNode::AllMatch { operand, item } => {
+                let is_any = matches!(node, PredicateNode::AnyMatch { .. });
+                let list_value = match self.value(operand, &child)? {
+                    Ok(value) => value,
+                    Err(reason) => return Ok(Err(reason)),
+                };
+                let ComputedValue::List { items } = list_value else {
+                    return Ok(wrong_type(format!(
+                        "'{}' requires a 'list' operand; got '{}'",
+                        if is_any { "anyMatch" } else { "allMatch" },
+                        kind_name(&list_value)
+                    )));
+                };
+                let mut result = Ok(!is_any);
+                for element in &items {
+                    let vote = self.predicate(item, &scope.list_item(element))?;
+                    result = if is_any {
+                        combine_or(&result, &vote)
+                    } else {
+                        combine_and(&result, &vote)
+                    };
+                }
+                result
+            }
             PredicateNode::TreeReference { key } => {
                 let resolved = match self.tree(key, scope)? {
                     Ok(resolved) => resolved,
@@ -650,6 +696,7 @@ impl<F: Functions, X: EcmaScriptRegex, R> Run<'_, F, X, R> {
                             &Scope {
                                 context: scope.context,
                                 accumulator: scope.accumulator,
+                                current_item: scope.current_item,
                                 trees: &trees,
                                 depth: scope.depth + 1,
                             },
@@ -696,6 +743,10 @@ impl<F: Functions, X: EcmaScriptRegex, R> Run<'_, F, X, R> {
             }
             CoreExpressionNode::Accumulator => scope.accumulator.cloned().map_or_else(
                 || wrong_type("accumulator used outside a reduce fold's combine expression"),
+                Ok,
+            ),
+            CoreExpressionNode::Item => scope.current_item.cloned().map_or_else(
+                || wrong_type("item used outside an anyMatch or allMatch predicate"),
                 Ok,
             ),
             CoreExpressionNode::Call { function, args } => {
@@ -807,6 +858,7 @@ impl<F: Functions, X: EcmaScriptRegex, R> Run<'_, F, X, R> {
                             &Scope {
                                 context: scope.context,
                                 accumulator: scope.accumulator,
+                                current_item: scope.current_item,
                                 trees: &trees,
                                 depth: scope.depth + 1,
                             },
@@ -1001,6 +1053,7 @@ impl<F: Functions, X: EcmaScriptRegex, R> Run<'_, F, X, R> {
                 let initial_scope = Scope {
                     context: scope.context,
                     accumulator: None,
+                    current_item: None,
                     trees: scope.trees,
                     depth: scope.depth,
                 };
@@ -1014,6 +1067,7 @@ impl<F: Functions, X: EcmaScriptRegex, R> Run<'_, F, X, R> {
                         &Scope {
                             context: item,
                             accumulator: Some(&running),
+                            current_item: None,
                             trees: scope.trees,
                             depth: scope.depth,
                         },
@@ -1040,6 +1094,7 @@ impl<F: Functions, X: EcmaScriptRegex, R> Run<'_, F, X, R> {
                     let item_scope = Scope {
                         context: entry,
                         accumulator: None,
+                        current_item: None,
                         trees: scope.trees,
                         depth: scope.depth,
                     };

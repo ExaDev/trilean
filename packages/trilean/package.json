@@ -137,6 +137,14 @@
     "zod"
   ],
   "license": "MIT",
+  "peerDependencies": {
+    "zod": "^4.2.0"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
+  },
   "publishConfig": {
     "access": "public",
     "provenance": true,
@@ -172,13 +180,5 @@
     "typecheck": "turbo run _typecheck _typecheck:attw"
   },
   "type": "module",
-  "types": "./dist/index.d.ts",
-  "peerDependencies": {
-    "zod": "^4.2.0"
-  },
-  "peerDependenciesMeta": {
-    "zod": {
-      "optional": true
-    }
-  }
+  "types": "./dist/index.d.ts"
 }

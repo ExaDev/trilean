@@ -1,11 +1,17 @@
 import type { ComputedValue } from "./computed-value";
-import type { Evaluation, IndeterminateReason } from "./evaluation";
+import {
+  type Evaluation,
+  type IndeterminateReason,
+  definite,
+  indeterminate,
+} from "./evaluation";
 import type { EvaluationBudget } from "./evaluator-budget";
+import { compareValues } from "./evaluator-operations";
 import type { FunctionRegistry } from "./functions";
 import type { JsonValue } from "./json-value";
 import { type Task, all, wait } from "./evaluator-effect";
 import type { EvaluationContext, EvaluatorResolvers } from "./resolvers";
-import type { PredicateNode } from "./tree";
+import type { ComparisonOperator, ExpressionNode, PredicateNode } from "./tree";
 
 /** `resolveParticipatingItems`'s own view of `evaluatePredicateInternal` -- the exact signature that function has in evaluator.ts, injected here rather than imported directly so this module has no dependency back on evaluator.ts. Evaluating a `filter` genuinely does need the full recursive predicate evaluator (a filter can itself be arbitrarily nested), but taking it as a parameter rather than an import means this collection-resolution logic and evaluator.ts's mutually-recursive `evaluatePredicateInternal`/`evaluateValueInternal` pair never import each other, so there is no circular-import hazard between the two files. */
 export type EvaluatePredicate = (
@@ -19,6 +25,19 @@ export type EvaluatePredicate = (
   budget: Readonly<EvaluationBudget>,
   nestingDepth: number,
 ) => Task<Evaluation<boolean>>;
+
+/** `evaluateFold`'s own view of `evaluateValueInternal`, injected alongside `EvaluatePredicate` to avoid any circular dependency on evaluator.ts. */
+export type EvaluateValue = (
+  node: ExpressionNode,
+  context: EvaluationContext,
+  resolvers: Readonly<EvaluatorResolvers>,
+  accumulator: ComputedValue | undefined,
+  functions: Readonly<FunctionRegistry>,
+  visitedTreeKeys: ReadonlySet<string>,
+  treeReferenceDepth: number,
+  budget: Readonly<EvaluationBudget>,
+  nestingDepth: number,
+) => Task<Evaluation<ComputedValue>>;
 
 /** A collection candidate paired with its own pre-filter outcome: `"include"`/`"exclude"` when `filter` resolved definitely, or the filter's own indeterminate `Evaluation` when it did not (there is no third, definite-but-neither branch -- see `resolveParticipatingItems` below). */
 export interface ResolvedCollectionItem {
@@ -81,4 +100,113 @@ export function firstFilterIndeterminate(
   }
 
   return undefined;
+}
+
+/** Evaluates a `fold` expression node (`reduce`, `max`, `min`) using the injected recursive predicate and value evaluators. */
+export function* evaluateFold(
+  evaluatePredicate: EvaluatePredicate,
+  evaluateValue: EvaluateValue,
+  node: Readonly<Extract<ExpressionNode, { kind: "fold" }>>,
+  context: EvaluationContext,
+  resolvers: Readonly<EvaluatorResolvers>,
+  functions: Readonly<FunctionRegistry>,
+  visitedTreeKeys: ReadonlySet<string>,
+  treeReferenceDepth: number,
+  budget: Readonly<EvaluationBudget>,
+  nestingDepth: number,
+): Task<Evaluation<ComputedValue>> {
+  const participating = yield* resolveParticipatingItems(
+    evaluatePredicate,
+    node.collection,
+    node.filter,
+    context,
+    resolvers,
+    functions,
+    visitedTreeKeys,
+    treeReferenceDepth,
+    budget,
+    nestingDepth + 1,
+  );
+  const filterIndeterminateReason = firstFilterIndeterminate(participating);
+  if (filterIndeterminateReason !== undefined) {
+    return { status: "indeterminate", reason: filterIndeterminateReason };
+  }
+  const includedItems = participating
+    .filter(({ filterOutcome }) => filterOutcome === "include")
+    .map(({ item }) => item);
+
+  if (node.combiner.mode === "reduce") {
+    const initialResult = yield* evaluateValue(
+      node.combiner.initial,
+      context,
+      resolvers,
+      undefined,
+      functions,
+      visitedTreeKeys,
+      treeReferenceDepth,
+      budget,
+      nestingDepth + 1,
+    );
+    if (initialResult.status === "indeterminate") return initialResult;
+    let runningAccumulator = initialResult.value;
+    for (const item of includedItems) {
+      const stepResult = yield* evaluateValue(
+        node.combiner.combine,
+        item,
+        resolvers,
+        runningAccumulator,
+        functions,
+        visitedTreeKeys,
+        treeReferenceDepth,
+        budget,
+        nestingDepth + 1,
+      );
+      if (stepResult.status === "indeterminate") return stepResult;
+      runningAccumulator = stepResult.value;
+    }
+
+    return definite(runningAccumulator);
+  }
+
+  if (includedItems.length === 0) {
+    return indeterminate(
+      "domain-error",
+      `'${node.combiner.mode}' has no participating items to seed a running result from`,
+    );
+  }
+  const dominatesOp: ComparisonOperator =
+    node.combiner.mode === "max" ? "gt" : "lt";
+  let runningExtremum: ComputedValue | undefined;
+  for (const item of includedItems) {
+    const itemResult = yield* evaluateValue(
+      node.combiner.item,
+      item,
+      resolvers,
+      undefined,
+      functions,
+      visitedTreeKeys,
+      treeReferenceDepth,
+      budget,
+      nestingDepth + 1,
+    );
+    if (itemResult.status === "indeterminate") return itemResult;
+    if (runningExtremum === undefined) {
+      runningExtremum = itemResult.value;
+      continue;
+    }
+    const comparison = compareValues(
+      dominatesOp,
+      itemResult.value,
+      runningExtremum,
+    );
+    if (comparison.status === "indeterminate") return comparison;
+    if (comparison.value) runningExtremum = itemResult.value;
+  }
+  if (runningExtremum === undefined) {
+    throw new Error(
+      "unreachable: max/min over a non-empty participating list produced no running result",
+    );
+  }
+
+  return definite(runningExtremum);
 }

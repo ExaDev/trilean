@@ -5,22 +5,16 @@
         "ok": true,
         "unexpectedMember": 1,
         "value": {
-          "kind": "number",
-          "value": {
-            "$number": "-0"
-          }
+          "kind": "item"
         }
       },
-      "from": "recorded: a negative zero is read as a negative zero and not as a zero",
-      "id": "computed-value.a-negative-zero-is-kept.1",
+      "from": "recorded: trilean-eval ExpressionNodeSchema accepts item",
+      "id": "tree.expression-tree-round-trips-item.1",
       "input": {
-        "kind": "number",
-        "value": {
-          "$number": "-0"
-        }
+        "kind": "item"
       },
       "kind": "validate",
-      "schema": "ComputedValueSchema"
+      "schema": "ExpressionNodeSchema"
     }
   ]
 }

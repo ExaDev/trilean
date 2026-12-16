@@ -1,0 +1,24 @@
+[package]
+name = "trilean-py"
+description = "The Python binding of trilean, built by maturin into the trilean distribution."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "trilean"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+pyo3.workspace = true
+serde_json.workspace = true
+trilean-eval.workspace = true
+trilean-json-shape.workspace = true
+
+[lints]
+workspace = true

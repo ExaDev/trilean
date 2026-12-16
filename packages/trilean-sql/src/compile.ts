@@ -45,9 +45,14 @@ const COMPARISON_SQL: Readonly<Record<ComparisonOperator, string>> = {
  *
  * `=` and `<>` are ANSI-standard equality and identical everywhere; only the two pattern operators are the dialect's own. Built as a complete record rather than resolved per node so that a `TextComparisonOperator` added to trilean later is a compile error here, instead of an undefined operator spliced into the emitted SQL.
  */
+type InfixTextComparisonOperator = Exclude<
+  TextComparisonOperator,
+  "startsWith" | "endsWith" | "pathMatches"
+>;
+
 function textComparisonSqlFor(
   dialect: Readonly<DialectConfig>,
-): Readonly<Record<TextComparisonOperator, string>> {
+): Readonly<Record<InfixTextComparisonOperator, string>> {
   return {
     equals: "=",
     notEquals: "<>",
@@ -79,7 +84,9 @@ interface CompileContext {
   readonly options: SqlCompileOptions;
   /** Resolved once per compilation rather than looked up per node, alongside the `columnFor` memoisation, since the dialect cannot change mid-tree. */
   readonly dialect: Readonly<DialectConfig>;
-  readonly textComparison: Readonly<Record<TextComparisonOperator, string>>;
+  readonly textComparison: Readonly<
+    Record<InfixTextComparisonOperator, string>
+  >;
   readonly params: unknown[];
 }
 
@@ -328,6 +335,7 @@ function compileExpression(
     case "lookup":
     case "conditional":
     case "accumulator":
+    case "item":
     case "delegate":
     case "treeReference":
       break;
@@ -365,6 +373,22 @@ function compilePredicate(
       return `(${left} ${COMPARISON_SQL[node.op]} ${right})`;
     }
     case "textCompare": {
+      if (node.op === "pathMatches") {
+        return refuse(node.kind, "predicate");
+      }
+      if (node.op === "startsWith" || node.op === "endsWith") {
+        const leftSql = compileExpression(node.left, context);
+        const rightSql = compileExpression(node.right, context);
+        if (node.op === "startsWith") {
+          return context.options.dialect === "postgres"
+            ? `starts_with(${leftSql}, ${rightSql})`
+            : `(SELECT substr("l", 1, length("r")) = "r" FROM (SELECT ${leftSql} AS "l", ${rightSql} AS "r"))`;
+        }
+
+        return context.options.dialect === "postgres"
+          ? `(SELECT right("l", length("r")) = "r" FROM (SELECT ${leftSql} AS "l", ${rightSql} AS "r") AS "t")`
+          : `(SELECT CASE WHEN "l" IS NULL OR "r" IS NULL THEN NULL WHEN length("r") = 0 THEN TRUE WHEN length("l") < length("r") THEN FALSE ELSE substr("l", length("l") - length("r") + 1) = "r" END FROM (SELECT ${leftSql} AS "l", ${rightSql} AS "r"))`;
+      }
       const subject = compileExpression(node.left, context);
       // SQLite's GLOB reads its subject only up to the first NUL, so a stored value holding one would match as a shorter text. Such a value is unknown, never a wrong row, and the subject is written once.
       const left =
@@ -430,6 +454,8 @@ function compilePredicate(
         `ELSE TRUE END FROM (${participating}) AS "v")`
       );
     }
+    case "anyMatch":
+    case "allMatch":
     case "treeReference":
       break;
   }

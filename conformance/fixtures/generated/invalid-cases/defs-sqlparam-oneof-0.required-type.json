@@ -4,13 +4,13 @@
       "expect": {
         "params": [
           {
-            "value": "^a"
+            "value": ""
           }
         ],
-        "sql": "(\"name\" = $1::text)"
+        "sql": "starts_with(\"name\", $1::text)"
       },
-      "from": "compile.predicates.unit.test.ts: textCompare > compiles 'equals' to '='",
-      "id": "sql.compile.compile-predicates.textcompare-compiles-equals-to",
+      "from": "recorded: trilean-sql compile startsWith \"\" under postgres",
+      "id": "sql.compile.text-affixes.postgres-startswith-3",
       "kind": "sql-compile",
       "options": {
         "columns": {
@@ -27,10 +27,10 @@
           "key": "name",
           "kind": "reference"
         },
-        "op": "equals",
+        "op": "startsWith",
         "right": {
           "kind": "textLiteral",
-          "value": "^a"
+          "value": ""
         }
       }
     }

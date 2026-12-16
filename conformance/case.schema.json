@@ -2524,8 +2524,10 @@
           "description": "The export name of a schema of the package.",
           "enum": [
             "AccumulatorNodeSchema",
+            "AllMatchNodeSchema",
             "AllOfNodeSchema",
             "AndNodeSchema",
+            "AnyMatchNodeSchema",
             "AnyOfNodeSchema",
             "ArithmeticNodeSchema",
             "BooleanLiteralNodeSchema",
@@ -2544,6 +2546,7 @@
             "HitPolicySchema",
             "IndeterminateReasonSchema",
             "InstantLiteralNodeSchema",
+            "ItemNodeSchema",
             "LookupNodeSchema",
             "MemberOfNodeSchema",
             "NegateNodeSchema",

@@ -5,13 +5,13 @@
         "ok": false,
         "paths": "not-the-type"
       },
-      "from": "tree.unit.test.ts: predicate tree > not: parses a minimal node and rejects a missing operand",
-      "id": "tree.predicate-tree-not-parses-a-minimal-node-and-rejects-a-missing-operand.2",
+      "from": "recorded: trilean-eval list quantifiers (ItemNodeSchema wrong kind)",
+      "id": "tree.expression-tree-item-parses-and-rejects-wrong-kind.2",
       "input": {
-        "kind": "not"
+        "kind": "notItem"
       },
       "kind": "validate",
-      "schema": "NotNodeSchema"
+      "schema": "ItemNodeSchema"
     }
   ]
 }

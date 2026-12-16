@@ -1,8 +1,10 @@
 /** The predicate tree and the expression tree: the types, and a schema for each node kind and each enumeration. All of them are generated from the Rust definition in `rust/crates/trilean-eval`, so what a schema reads, the JSON Schema it publishes and the type a node has are one description. A schema is a Standard Schema (https://standardschema.dev): its `~standard.validate` reads a value, and its `jsonSchema` is the JSON Schema to embed in another. The plain arrays name every operator and node kind. */
 export type {
   AccumulatorNode,
+  AllMatchNode,
   AllOfNode,
   AndNode,
+  AnyMatchNode,
   AnyOfNode,
   ArithmeticNode,
   ArithmeticOperator,
@@ -24,6 +26,7 @@ export type {
   FoldNode,
   HitPolicy,
   InstantLiteralNode,
+  ItemNode,
   LookupNode,
   MemberOfNode,
   MembershipOperator,
@@ -41,8 +44,10 @@ export type {
 } from "../generated/schemas.js";
 export {
   AccumulatorNodeSchema,
+  AllMatchNodeSchema,
   AllOfNodeSchema,
   AndNodeSchema,
+  AnyMatchNodeSchema,
   AnyOfNodeSchema,
   ArithmeticNodeSchema,
   ArithmeticOperatorSchema,
@@ -64,6 +69,7 @@ export {
   FoldNodeSchema,
   HitPolicySchema,
   InstantLiteralNodeSchema,
+  ItemNodeSchema,
   LookupNodeSchema,
   MemberOfNodeSchema,
   MembershipOperatorSchema,

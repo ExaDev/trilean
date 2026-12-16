@@ -375,7 +375,7 @@ The operators and node kinds are plain arrays, `comparisonOperators`, `textCompa
 
 A generated JSON Schema document (written by the build from the same definition) is what a non-TypeScript consumer or an authoring UI would target.
 
-The generated document carries a version-pinned `$id`, a jsDelivr URL naming the exact published version, e.g. `https://cdn.jsdelivr.net/npm/trilean@1.2.3/schemas/trilean.schema.json`, so a consumer's own rule file can point its `$schema` at a fixed target rather than a moving one. The file's bytes are exactly its RFC 8785 (JSON Canonicalization Scheme) canonical form (keys sorted recursively, no whitespace between tokens, no trailing newline), so `canonicalize(JSON.parse(file)) === file` holds under any JCS implementation, and the same input always produces the same bytes. That makes the file's own SHA-256 re-derivable from its parsed content alone, which is what lets a downloaded copy be checked against this package's SBOM and build-provenance attestations (see the release workflow).
+The generated document carries the canonical raw GitHub `$id` URL `https://raw.githubusercontent.com/ExaDev/trilean/main/schemas/trilean.schema.json`. Consumers requiring immutable tag pinning can point `$schema` at `https://raw.githubusercontent.com/ExaDev/trilean/<tag>/schemas/trilean.schema.json` (matching the release tag). The file's bytes are exactly its RFC 8785 (JSON Canonicalization Scheme) canonical form (keys sorted recursively, no whitespace between tokens, no trailing newline), so `canonicalize(JSON.parse(file)) === file` holds under any JCS implementation, and the same input always produces the same bytes. That makes the file's own SHA-256 re-derivable from its parsed content alone, which is what lets a downloaded copy be checked against this package's SBOM and build-provenance attestations (see the release workflow).
 
 ## The predicate tree
 
@@ -383,7 +383,16 @@ A `PredicateNode` evaluates to `Evaluation<boolean>` — true, false, or indeter
 
 ```ts
 type ComparisonOperator = "gt" | "gte" | "lt" | "lte" | "eq" | "neq";
-type TextComparisonOperator = "equals" | "notEquals" | "matches" | "notMatches" | "portableMatches" | "portableNotMatches";
+type TextComparisonOperator =
+  | "equals"
+  | "notEquals"
+  | "matches"
+  | "notMatches"
+  | "portableMatches"
+  | "portableNotMatches"
+  | "startsWith"
+  | "endsWith"
+  | "pathMatches";
 type MembershipOperator = "in" | "notIn";
 
 type PredicateNode =
@@ -398,6 +407,8 @@ type PredicateNode =
   | { kind: "exists"; operand: ExpressionNode }
   | { kind: "some"; collection: JsonValue; item: PredicateNode; filter?: PredicateNode }
   | { kind: "every"; collection: JsonValue; item: PredicateNode; filter?: PredicateNode }
+  | { kind: "anyMatch"; operand: ExpressionNode; item: PredicateNode }
+  | { kind: "allMatch"; operand: ExpressionNode; item: PredicateNode }
   | { kind: "treeReference"; key: JsonValue };
 ```
 

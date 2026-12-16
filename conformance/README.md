@@ -148,17 +148,17 @@ The cases are the specification of the package's behaviour: the reason codes, th
 | `call` | 221 |
 | `cli` | 95 |
 | `document` | 36 |
-| `evaluate` | 839 |
+| `evaluate` | 883 |
 | `inputs` | 13 |
 | `number-format` | 40 |
 | `regex-match` | 139 |
 | `regex-parse` | 98 |
-| `serialise` | 38 |
-| `sql-compile` | 1488 |
-| `sql-execute` | 1163 |
-| `sql-guard` | 436 |
+| `serialise` | 44 |
+| `sql-compile` | 1500 |
+| `sql-execute` | 1183 |
+| `sql-guard` | 444 |
 | `sql-pattern` | 210 |
-| `validate` | 134 |
+| `validate` | 146 |
 
 Reason codes an expectation names: `domain-error`, `not-found`, `not-yet-known`, `wrong-type`.
 
@@ -437,7 +437,7 @@ A test stays in an implementation's own suite when a case cannot state it. Each 
 | json-schema.integration.test.ts | holds treeReference in both trees, and the one kind they share | T4 |
 | json-schema.integration.test.ts | resolves every reference it holds | T4 |
 | json-schema.integration.test.ts | and an exported schema's JSON Schema resolves its references within its own definitions | T4 |
-| json-schema.integration.test.ts | is the version-pinned $id, a draft 2020-12 schema whose root is either tree | T4 |
+| json-schema.integration.test.ts | is the canonical raw GitHub $id, a draft 2020-12 schema whose root is either tree | T4 |
 | json-schema.integration.test.ts | is able to tell two documents apart: a required key removed, a constant changed, a closed object opened and a member of a union dropped are each a difference | T4 |
 | json-schema.integration.test.ts | has the same meaning for %s: every constraint, every property and every alternative | T4 |
 | json-schema.integration.test.ts | reads %s alike for every tree of the corpus and every mutant | T4 |
@@ -466,7 +466,7 @@ A test stays in an implementation's own suite when a case cannot state it. Each 
 | smoke.e2e.test.ts | an empty bid list: fold's max has no first item to seed from: is indeterminate domain-error, not a crash or a silent default | T4 |
 | smoke.e2e.test.ts | is valid, parseable JSON with both node trees defined | T4 |
 | smoke.e2e.test.ts | is self-contained: every $ref resolves to a definition inside the document | T4 |
-| smoke.e2e.test.ts | carries a version-pinned $id identifying this exact published version on jsDelivr | T4 |
+| smoke.e2e.test.ts | carries the canonical raw GitHub $id URL | T4 |
 | smoke.e2e.test.ts | is RFC 8785 (JCS) canonical: re-canonicalizing its parsed content reproduces the file on disk byte for byte | T4 |
 | smoke.e2e.test.ts | satisfies RFC 8785's structural rules read straight off the raw bytes, independently of the canonicalize package | T4 |
 | smoke.e2e.test.ts | built package entry point: %s | T4 |

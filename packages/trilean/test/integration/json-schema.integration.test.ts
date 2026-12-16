@@ -155,13 +155,9 @@ describe("the published document", () => {
     }
   });
 
-  it("is the version-pinned $id, a draft 2020-12 schema whose root is either tree", () => {
-    const version = asRecord(
-      readJson(join(PACKAGE, "package.json")),
-      "package.json",
-    ).version;
+  it("is the canonical raw GitHub $id, a draft 2020-12 schema whose root is either tree", () => {
     expect(shipped.$id).toBe(
-      `https://cdn.jsdelivr.net/npm/trilean@${String(version)}/schemas/trilean.schema.json`,
+      "https://raw.githubusercontent.com/ExaDev/trilean/main/schemas/trilean.schema.json",
     );
     expect(shipped.$schema).toBe(
       "https://json-schema.org/draft/2020-12/schema",
@@ -170,6 +166,11 @@ describe("the published document", () => {
       { $ref: "#/$defs/PredicateNode" },
       { $ref: "#/$defs/ExpressionNode" },
     ]);
+    const rootSchema = asRecord(
+      readJson(join(CORPUS, "..", "schemas", "trilean.schema.json")),
+      "the root committed schema",
+    );
+    expect(rootSchema).toEqual(shipped);
   });
 });
 

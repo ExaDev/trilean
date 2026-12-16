@@ -1,6 +1,7 @@
 //! The `npm <package>` task builds an npm package from the Rust crates, run as `sh scripts/rust.sh xtask npm <package>`: it compiles the package's binding crate to wasm, runs `wasm-bindgen --target web`, and writes the files `wasm-bindgen` does not write. The generator is the `wasm-npm` crate, which every repository that ships a wasm package takes by git revision; this crate holds only what is particular to the packages of this repository.
 
 mod packages;
+mod python_stubs;
 mod schemas;
 
 use std::path::{Path, PathBuf};
@@ -21,7 +22,25 @@ fn main() -> ExitCode {
 }
 
 fn run(arguments: &[String]) -> Result<(), String> {
+    let rust = rust_directory();
+    let root = rust.parent().ok_or("the rust directory has no parent")?;
     match arguments {
+        [command, rest @ ..] if command == "schema" => {
+            let check = match rest {
+                [] => false,
+                [flag] if flag == "--check" => true,
+                _ => return Err("usage: cargo xtask schema [--check]".to_owned()),
+            };
+            schemas::write_root_schema(root, check)
+        }
+        [command, rest @ ..] if command == "python-stubs" => {
+            let check = match rest {
+                [] => false,
+                [flag] if flag == "--check" => true,
+                _ => return Err("usage: cargo xtask python-stubs [--check]".to_owned()),
+            };
+            python_stubs::write_stubs(&rust, check)
+        }
         [command, name, rest @ ..] if command == "npm" && rest.len() <= 1 => {
             let variant = match rest {
                 [] => None,
@@ -39,8 +58,6 @@ fn run(arguments: &[String]) -> Result<(), String> {
                     packages::names().join(", ")
                 )
             })?;
-            let rust = rust_directory();
-            let root = rust.parent().ok_or("the rust directory has no parent")?;
             let layout = Layout {
                 rust: &rust,
                 package_directory: &root.join("packages").join(package.name),
@@ -52,7 +69,10 @@ fn run(arguments: &[String]) -> Result<(), String> {
             };
             build_npm_package(package, variant, &layout, companion)
         }
-        _ => Err("usage: cargo xtask npm <package> [--test-hooks | --measure]".to_owned()),
+        _ => Err(
+            "usage: cargo xtask <npm <package> [--test-hooks | --measure] | schema [--check] | python-stubs [--check]>"
+                .to_owned(),
+        ),
     }
 }
 

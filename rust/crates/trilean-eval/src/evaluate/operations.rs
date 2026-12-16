@@ -299,6 +299,18 @@ pub(crate) fn compare_text(
             })?;
             Ok(is_match == (op == TextComparisonOperator::PortableMatches))
         }
+        TextComparisonOperator::StartsWith => Ok(text.starts_with(pattern)),
+        TextComparisonOperator::EndsWith => Ok(text.ends_with(pattern)),
+        TextComparisonOperator::PathMatches => {
+            super::path_glob::matches(pattern, text).or_else(|error| match error {
+                super::path_glob::GlobError::Syntax(message) => wrong_type(format!(
+                    "'{pattern}' is not a valid path glob pattern: {message}"
+                )),
+                super::path_glob::GlobError::WorkBoundExceeded(message) => domain_error(format!(
+                    "the text cannot be tested against '{pattern}': {message}"
+                )),
+            })
+        }
     }
 }
 

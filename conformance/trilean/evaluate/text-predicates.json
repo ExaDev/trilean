@@ -1,0 +1,1066 @@
+{
+  "cases": [
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare startsWith conformance",
+      "id": "text-predicates.startswith-matches-prefix.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "s",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "sec:read"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "s",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "sec:"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: textCompare startsWith conformance",
+      "id": "text-predicates.startswith-mismatches.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "s",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "ui:read"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "s",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "sec:"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare startsWith conformance",
+      "id": "text-predicates.startswith-empty-prefix.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "s",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "anything"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "s",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": ""
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: textCompare startsWith conformance",
+      "id": "text-predicates.startswith-longer-prefix.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "s",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "long"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "s",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "longer"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "code": "wrong-type",
+        "status": "indeterminate"
+      },
+      "from": "recorded: textCompare startsWith conformance",
+      "id": "text-predicates.startswith-wrong-type.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "kind": "numberLiteral",
+          "value": 1
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "code": "not-found",
+        "status": "indeterminate"
+      },
+      "from": "recorded: textCompare startsWith conformance",
+      "id": "text-predicates.startswith-missing-ref.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "missing",
+          "kind": "reference"
+        },
+        "op": "startsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare endsWith conformance",
+      "id": "text-predicates.endswith-matches-suffix.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "s",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "src/lib.rs"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "s",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": ".rs"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: textCompare endsWith conformance",
+      "id": "text-predicates.endswith-mismatches.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "s",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "src/lib.ts"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "s",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": ".rs"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare endsWith conformance",
+      "id": "text-predicates.endswith-empty-suffix.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "s",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": ""
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "s",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": ""
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: textCompare endsWith conformance",
+      "id": "text-predicates.endswith-longer-suffix.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "s",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "fix"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "s",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "suffix"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "code": "wrong-type",
+        "status": "indeterminate"
+      },
+      "from": "recorded: textCompare endsWith conformance",
+      "id": "text-predicates.endswith-wrong-type.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "kind": "numberLiteral",
+          "value": 1
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "code": "not-found",
+        "status": "indeterminate"
+      },
+      "from": "recorded: textCompare endsWith conformance",
+      "id": "text-predicates.endswith-missing-ref.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "missing",
+          "kind": "reference"
+        },
+        "op": "endsWith",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-empty-empty.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "kind": "textLiteral",
+          "value": ""
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": ""
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-empty-nonempty.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "kind": "textLiteral",
+          "value": "a"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": ""
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-star-single-segment.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "src/lib.rs"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "src/*.rs"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-star-does-not-cross-slash.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "src/a/lib.rs"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "src/*.rs"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-globstar-zero-segments.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "lib.rs"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "**/lib.rs"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-globstar-multi-segments.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "src/a/b/lib.rs"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "src/**/lib.rs"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-globstar-anchored-zero.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "src/lib.rs"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "src/**/lib.rs"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-globstar-suffix.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "docs/a/b.md"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "docs/**"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-qmark-single-char.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "abc"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a?c"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-qmark-rejects-slash.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "a/c"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a?c"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-char-class-range.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "v2.ts"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "v[1-3].ts"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-char-class-negated-bang.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "v2.ts"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "v[!1].ts"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-char-class-negated-rejects-slash.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "v/.ts"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "v[!1].ts"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": true
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-escaped-wildcard.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "a*b"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a\\*b"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "status": "definite",
+        "value": false
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-escaped-wildcard-mismatch.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        },
+        "values": [
+          {
+            "key": "p",
+            "result": {
+              "found": true,
+              "value": {
+                "kind": "text",
+                "value": "axb"
+              }
+            }
+          }
+        ]
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "p",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "a\\*b"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "code": "wrong-type",
+        "status": "indeterminate"
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-invalid-syntax-indeterminate.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "kind": "textLiteral",
+          "value": "abc"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "[unclosed"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "code": "wrong-type",
+        "status": "indeterminate"
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-wrong-type.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "kind": "numberLiteral",
+          "value": 1
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "*.rs"
+        }
+      }
+    },
+    {
+      "as": "predicate",
+      "expect": {
+        "code": "not-found",
+        "status": "indeterminate"
+      },
+      "from": "recorded: textCompare pathMatches conformance",
+      "id": "text-predicates.pathmatches-missing-ref.1",
+      "kind": "evaluate",
+      "resolvers": {
+        "default": {
+          "found": false
+        }
+      },
+      "tree": {
+        "kind": "textCompare",
+        "left": {
+          "key": "missing",
+          "kind": "reference"
+        },
+        "op": "pathMatches",
+        "right": {
+          "kind": "textLiteral",
+          "value": "*.rs"
+        }
+      }
+    }
+  ]
+}

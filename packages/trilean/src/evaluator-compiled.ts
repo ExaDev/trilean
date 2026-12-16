@@ -109,6 +109,7 @@ class NodeCompiler {
           0,
           budget,
           depth,
+          undefined,
         ),
       );
   }
@@ -132,6 +133,7 @@ class NodeCompiler {
           0,
           budget,
           depth,
+          undefined,
         ),
       );
   }
@@ -285,6 +287,8 @@ class NodeCompiler {
       }
       case "some":
       case "every":
+      case "anyMatch":
+      case "allMatch":
       case "treeReference":
         return this.interpretedPredicate(node, depth);
       default:
@@ -472,6 +476,7 @@ class NodeCompiler {
           return definite(resolution.value);
         });
       }
+      case "item":
       case "fold":
       case "treeReference":
         return this.interpretedValue(node, depth);
@@ -485,7 +490,7 @@ class NodeCompiler {
 /**
  * Compiles `node` to a function that evaluates it over the resolvers of each call, with the same `Evaluation` as the synchronous interpreter: status, value, and the reason an indeterminate result carries, including which of several candidate reasons it is. The tree is walked once here, so each call does no per-node dispatch, builds no generator or suspension objects, and precomputes everything that depends only on the tree (the messages of absence, the literal values).
  *
- * Compiled natively: `not`, `and`, `or`, `allOf`, `anyOf`, `compare`, `textCompare`, `memberOf` and `exists`, and the expression kinds `reference`, `accumulator`, every literal, `arithmetic`, `negate`, `call`, `lookup`, `conditional` (both hit policies) and `delegate`. Left to the interpreter, as a subtree evaluated by `evaluatePredicateInternal` or `evaluateValueInternal` with the same budget: `some`, `every`, `fold` and `treeReference`, since each re-evaluates a subtree per item or per resolved tree. A tree containing any of them, or more nodes than `maxNodes`, charges the budget at every node exactly as the interpreter does, so a limit is met at the same node; any other tree cannot exhaust either limit and skips the charge.
+ * Compiled natively: `not`, `and`, `or`, `allOf`, `anyOf`, `compare`, `textCompare`, `memberOf` and `exists`, and the expression kinds `reference`, `accumulator`, every literal, `arithmetic`, `negate`, `call`, `lookup`, `conditional` (both hit policies) and `delegate`. Left to the interpreter, as a subtree evaluated by `evaluatePredicateInternal` or `evaluateValueInternal` with the same budget: `some`, `every`, `anyMatch`, `allMatch`, `item`, `fold` and `treeReference`, since each re-evaluates a subtree per item or per resolved tree. A tree containing any of them, or more nodes than `maxNodes`, charges the budget at every node exactly as the interpreter does, so a limit is met at the same node; any other tree cannot exhaust either limit and skips the charge.
  *
  * Operands are evaluated in the interpreter's synchronous order, and every operand is evaluated even when an earlier one has settled the result, so the resolvers are called in the same sequence as `evaluatePredicate` calls them. A resolver that returns a promise makes the call throw, as it does there.
  *

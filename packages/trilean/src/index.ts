@@ -93,8 +93,10 @@ export {
 
 export type {
   AccumulatorNode,
+  AllMatchNode,
   AllOfNode,
   AndNode,
+  AnyMatchNode,
   AnyOfNode,
   ArithmeticNode,
   ArithmeticOperator,
@@ -116,6 +118,7 @@ export type {
   FoldNode,
   HitPolicy,
   InstantLiteralNode,
+  ItemNode,
   LookupNode,
   MemberOfNode,
   MembershipOperator,
@@ -133,8 +136,10 @@ export type {
 } from "./tree";
 export {
   AccumulatorNodeSchema,
+  AllMatchNodeSchema,
   AllOfNodeSchema,
   AndNodeSchema,
+  AnyMatchNodeSchema,
   AnyOfNodeSchema,
   ArithmeticNodeSchema,
   ArithmeticOperatorSchema,
@@ -156,6 +161,7 @@ export {
   FoldNodeSchema,
   HitPolicySchema,
   InstantLiteralNodeSchema,
+  ItemNodeSchema,
   LookupNodeSchema,
   MemberOfNodeSchema,
   MembershipOperatorSchema,

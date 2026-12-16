@@ -361,6 +361,13 @@ function findUnpushableExpression(
         path,
         reason: "an accumulator is only meaningful inside a reduce fold",
       };
+    case "item":
+      return {
+        kind: node.kind,
+        path,
+        reason:
+          "'item' reads the current element of an in-memory 'anyMatch'/'allMatch' list quantifier",
+      };
     case "delegate":
       return {
         kind: node.kind,
@@ -507,6 +514,14 @@ function findUnpushablePredicate(
       return undefined;
     }
     case "textCompare": {
+      if (node.op === "pathMatches") {
+        return {
+          kind: node.kind,
+          path,
+          reason:
+            "'pathMatches' uses hierarchical path-glob semantics that SQL LIKE/GLOB do not express identically across dialects; evaluate in process or use 'portableMatches'/'matches'",
+        };
+      }
       if (
         (node.op === "matches" || node.op === "notMatches") &&
         options?.dialect === "sqlite" &&
@@ -651,6 +666,13 @@ function findUnpushablePredicate(
         divergence,
       );
     }
+    case "anyMatch":
+    case "allMatch":
+      return {
+        kind: node.kind,
+        path,
+        reason: `'${node.kind}' quantifies over a list value in memory, which SQL columns do not carry; evaluate in process or model the collection as a joined table with 'some'/'every'`,
+      };
     case "treeReference":
       return {
         kind: node.kind,
