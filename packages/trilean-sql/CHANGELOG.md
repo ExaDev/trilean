@@ -1,3 +1,14 @@
+## [3.1.0](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.52...trilean-sql%403.1.0) (2026-12-16)
+
+### Features
+
+* add path/list predicates, raw GitHub schema URL, and abi3 Python binding ([#289](https://github.com/ExaDev/trilean/issues/289)) ([5759b0e](https://github.com/ExaDev/trilean/commit/5759b0edca6efba335f236dc86e98d564b26d8ed))
+
+
+### Dependencies
+
+- Updated trilean to 3.9.0
+
 ## [3.0.52](https://github.com/ExaDev/trilean/compare/trilean-sql%403.0.51...trilean-sql%403.0.52) (2026-12-15)
 
 ### Build System

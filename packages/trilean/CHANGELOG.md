@@ -1,3 +1,9 @@
+## [3.9.0](https://github.com/ExaDev/trilean/compare/trilean%403.8.4...trilean%403.9.0) (2026-12-16)
+
+### Features
+
+* add path/list predicates, raw GitHub schema URL, and abi3 Python binding ([#289](https://github.com/ExaDev/trilean/issues/289)) ([5759b0e](https://github.com/ExaDev/trilean/commit/5759b0edca6efba335f236dc86e98d564b26d8ed))
+
 ## [3.8.4](https://github.com/ExaDev/trilean/compare/trilean%403.8.3...trilean%403.8.4) (2026-12-15)
 
 ### Build System
