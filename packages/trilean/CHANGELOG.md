@@ -1,3 +1,9 @@
+## [3.9.2](https://github.com/ExaDev/trilean/compare/trilean%403.9.1...trilean%403.9.2) (2026-12-17)
+
+### Build System
+
+* **deps-dev:** bump tsdown from 0.23.9 to 0.23.10 ([3dd7a0e](https://github.com/ExaDev/trilean/commit/3dd7a0ef4afebae270d4946da832943beb58342f))
+
 ## [3.9.1](https://github.com/ExaDev/trilean/compare/trilean%403.9.0...trilean%403.9.1) (2026-12-16)
 
 ### Build System
