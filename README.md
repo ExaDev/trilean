@@ -23,7 +23,9 @@ The Rust crates the npm packages are built from are published to crates.io, each
 | [`trilean-json-shape`](https://crates.io/crates/trilean-json-shape), [`trilean-json-shape-derive`](https://crates.io/crates/trilean-json-shape-derive), [`trilean-json-shape-pattern`](https://crates.io/crates/trilean-json-shape-pattern) | `trilean` |
 | [`trilean-regex`](https://crates.io/crates/trilean-regex) | `trilean-regex` |
 
-crates.io holds `trilean` and `json-shape` for unrelated projects, hence the names. The binding crates, the corpus format, the test crates and `xtask` are not published (`publish = false`).
+crates.io holds `trilean` and `json-shape` for unrelated projects, hence the names. The WASM bindings (`trilean-wasm`, `trilean-regex-wasm`), the Python native extension (`rust/bindings/trilean-py`, `PyO3` `abi3-py311` for CPython 3.11+ packaged as `trilean` with PEP 561 stubs), `rust/crates/wasm-npm` (the shared WASM-to-npm `#init` bundler used via git pin across ExaDev repositories), the corpus format, the test crates and `xtask` are not published to crates.io (`publish = false`).
+
+The generated Draft 2020-12 schema lives at [`schemas/trilean.schema.json`](https://raw.githubusercontent.com/ExaDev/trilean/main/schemas/trilean.schema.json) ([local](schemas/trilean.schema.json)).
 
 ## Commands
 
@@ -54,8 +56,10 @@ The `pnpm <task>` scripts are thin wrappers over `turbo run _<task>`; the unders
 │   ├── trilean-sql/    the SQL compiler over trilean's predicate trees, likewise self-contained
 │   ├── trilean-linear/ the linear-system solver over trilean's matrix values, likewise self-contained
 │   └── trilean-regex/  the portable regex grammar trilean-sql pushes down where it can, likewise self-contained
+├── schemas/
+│   └── trilean.schema.json   generated Draft 2020-12 JSON Schema
 ├── conformance/        language-neutral cases every implementation of a package runs, and their format (its own README)
-├── rust/               the Rust workspace: its crates (the JSON shape mechanism, its derive and the corpus loader), toolchain pin and crate allowlist
+├── rust/               the Rust workspace: core crates (`trilean-eval`, `trilean-regex`, JSON shape crates, `wasm-npm`), `bindings/` (`trilean-wasm`, `trilean-regex-wasm`, `trilean-py`), toolchain pin and crate allowlist
 ├── scripts/            the checks that run outside turbo: every `check-*` script has a test that CI runs on pull requests; `rust.sh` has `test-rust-sh.sh`, and `rust-paths.sh` and `rust-checks.sh` are exercised by the pre-push and turbo-scope tests and by the `rust` job; the pre-push hook runs the Rust ones when a push touches Rust (`check-tool-pins.py` also checks against crates.io on a schedule)
 ├── pnpm-workspace.yaml package globs and pnpm's install-time settings
 ├── turbo.json          the task pipeline every package's tasks are ordered and cached by
