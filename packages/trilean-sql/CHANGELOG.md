@@ -1,3 +1,16 @@
+## [3.1.3](https://github.com/ExaDev/trilean/compare/trilean-sql%403.1.2...trilean-sql%403.1.3) (2026-12-20)
+
+### Build System
+
+* **deps-dev:** bump @electric-sql/pglite from 0.6.2 to 0.6.3 ([148e94c](https://github.com/ExaDev/trilean/commit/148e94c12454d47c8d0a2621fc28e1cbf5c94c53))
+* **deps-dev:** bump eslint from 10.16.0 to 10.17.0 ([71d640c](https://github.com/ExaDev/trilean/commit/71d640c73878ee952c121f2d3d6e59ec9b4b6410))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.23
+- Updated trilean to 3.9.3
+
 ## [3.1.2](https://github.com/ExaDev/trilean/compare/trilean-sql%403.1.1...trilean-sql%403.1.2) (2026-12-17)
 
 ### Build System
