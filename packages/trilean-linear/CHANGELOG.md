@@ -1,3 +1,14 @@
+## [1.0.29](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.28...trilean-linear%401.0.29) (2026-12-21)
+
+### Build System
+
+* **deps-dev:** bump @arethetypeswrong/cli from 0.18.5 to 0.18.6 ([3e7f75c](https://github.com/ExaDev/trilean/commit/3e7f75cb004854880feaeeb00ee4cdd15a4e8bb7))
+
+
+### Dependencies
+
+- Updated trilean to 3.9.4
+
 ## [1.0.28](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.27...trilean-linear%401.0.28) (2026-12-20)
 
 ### Build System

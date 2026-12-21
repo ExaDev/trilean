@@ -1,3 +1,15 @@
+## [3.1.4](https://github.com/ExaDev/trilean/compare/trilean-sql%403.1.3...trilean-sql%403.1.4) (2026-12-21)
+
+### Build System
+
+* **deps-dev:** bump @arethetypeswrong/cli from 0.18.5 to 0.18.6 ([3e7f75c](https://github.com/ExaDev/trilean/commit/3e7f75cb004854880feaeeb00ee4cdd15a4e8bb7))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.24
+- Updated trilean to 3.9.4
+
 ## [3.1.3](https://github.com/ExaDev/trilean/compare/trilean-sql%403.1.2...trilean-sql%403.1.3) (2026-12-20)
 
 ### Build System
