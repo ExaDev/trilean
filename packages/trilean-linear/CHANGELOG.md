@@ -1,3 +1,14 @@
+## [1.0.30](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.29...trilean-linear%401.0.30) (2026-12-23)
+
+### Build System
+
+* **deps-dev:** bump @types/node from 26.6.11 to 26.6.12 ([088cc81](https://github.com/ExaDev/trilean/commit/088cc813eb79f31891e1bd97c804a83b49b600cf))
+
+
+### Dependencies
+
+- Updated trilean to 3.9.5
+
 ## [1.0.29](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.28...trilean-linear%401.0.29) (2026-12-21)
 
 ### Build System
