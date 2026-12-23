@@ -1,3 +1,14 @@
+## [1.0.32](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.31...trilean-linear%401.0.32) (2026-12-23)
+
+### Build System
+
+* **deps-dev:** bump typescript-eslint from 8.75.0 to 8.76.0 ([1a30aa5](https://github.com/ExaDev/trilean/commit/1a30aa5adfb756b1140d443eba2ba7119016179c))
+
+
+### Dependencies
+
+- Updated trilean to 3.9.7
+
 ## [1.0.31](https://github.com/ExaDev/trilean/compare/trilean-linear%401.0.30...trilean-linear%401.0.31) (2026-12-23)
 
 ### Build System
