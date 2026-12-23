@@ -1,3 +1,15 @@
+## [3.1.6](https://github.com/ExaDev/trilean/compare/trilean-sql%403.1.5...trilean-sql%403.1.6) (2026-12-23)
+
+### Build System
+
+* **deps-dev:** bump prettier from 3.10.2 to 3.10.3 ([5f71ef0](https://github.com/ExaDev/trilean/commit/5f71ef051e9b84572c9c754f82e0d4ad21572e73))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.26
+- Updated trilean to 3.9.6
+
 ## [3.1.5](https://github.com/ExaDev/trilean/compare/trilean-sql%403.1.4...trilean-sql%403.1.5) (2026-12-23)
 
 ### Build System

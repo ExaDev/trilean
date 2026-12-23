@@ -1,3 +1,9 @@
+## [2.0.26](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.25...trilean-regex%402.0.26) (2026-12-23)
+
+### Build System
+
+* **deps-dev:** bump prettier from 3.10.2 to 3.10.3 ([5f71ef0](https://github.com/ExaDev/trilean/commit/5f71ef051e9b84572c9c754f82e0d4ad21572e73))
+
 ## [2.0.25](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.24...trilean-regex%402.0.25) (2026-12-23)
 
 ### Build System
