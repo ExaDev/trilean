@@ -229,7 +229,7 @@ dependencies = [
 
 [[package]]
 name = "trilean-eval"
-version = "3.9.7"
+version = "3.9.8"
 dependencies = [
  "serde_json",
  "trilean-json-shape",
@@ -238,7 +238,7 @@ dependencies = [
 
 [[package]]
 name = "trilean-json-shape"
-version = "3.9.7"
+version = "3.9.8"
 dependencies = [
  "serde",
  "serde_json",
@@ -248,7 +248,7 @@ dependencies = [
 
 [[package]]
 name = "trilean-json-shape-derive"
-version = "3.9.7"
+version = "3.9.8"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -258,7 +258,7 @@ dependencies = [
 
 [[package]]
 name = "trilean-json-shape-pattern"
-version = "3.9.7"
+version = "3.9.8"
 
 [[package]]
 name = "trilean-py"
@@ -272,7 +272,7 @@ dependencies = [
 
 [[package]]
 name = "trilean-regex"
-version = "2.0.27"
+version = "2.0.28"
 
 [[package]]
 name = "trilean-regex-wasm"

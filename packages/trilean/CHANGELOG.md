@@ -1,3 +1,15 @@
+## [3.9.8](https://github.com/ExaDev/trilean/compare/trilean%403.9.7...trilean%403.9.8) (2026-12-24)
+
+### Build System
+
+* **deps-dev:** bump @cloudflare/vitest-plugin from 1.11.3 to 1.13.0 ([e567b42](https://github.com/ExaDev/trilean/commit/e567b42ff9443720911df622a923b369bf4e5021))
+* **deps-dev:** bump turbo from 2.11.14 to 2.11.17 ([afba94b](https://github.com/ExaDev/trilean/commit/afba94b440f9a0580558b6d20c22802ee4ca0155))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.0.28
+
 ## [3.9.7](https://github.com/ExaDev/trilean/compare/trilean%403.9.6...trilean%403.9.7) (2026-12-23)
 
 ### Build System
