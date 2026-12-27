@@ -30,7 +30,7 @@ use crate::tree::{
     HitPolicy, MembershipOperator, PredicateNode,
 };
 
-pub use regex::{EcmaScriptRegex, EcmaScriptSubset};
+pub use regex::{EcmaScript, EcmaScriptRegex, EcmaScriptSubset};
 
 use operations::{
     Outcome, Reason, arithmetic, check_reference_unit, combine_and, combine_or, compare_text,

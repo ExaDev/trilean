@@ -22,7 +22,7 @@ pub trait EcmaScriptRegex {
 /// constructs that mean the same as in an unflagged ECMAScript `RegExp`, so every answer it gives is ECMAScript's.
 /// It runs every pattern the derived-pattern builders emit. A pattern outside the subset (a lookahead, a
 /// backreference, `.`, `\s`) is `wrong-type` with a message that names the problem, where a full ECMAScript engine
-/// would answer; a host with one (the host's `RegExp` in a wasm build) supplies it instead.
+/// would answer; a host that needs those supplies [`EcmaScript`], or its own (the host's `RegExp` in a wasm build).
 #[derive(Clone, Copy, Debug, Default)]
 pub struct EcmaScriptSubset;
 
@@ -41,6 +41,34 @@ impl EcmaScriptRegex for EcmaScriptSubset {
                     }
                 },
             }
+        })?;
+        compiled.test(text).map_err(|error| IndeterminateReason {
+            code: IndeterminateCode::DomainError,
+            message: format!("the text cannot be tested against '{pattern}': {error}"),
+        })
+    }
+}
+
+/// The whole of an unflagged ECMAScript `RegExp`, run by trilean-regex's `compile_ecmascript`, for a host with no
+/// engine of its own that has to answer what JavaScript would. A pattern `new RegExp` refuses is `wrong-type`, in the
+/// words the TypeScript evaluator uses. It differs from a JavaScript engine only where it stops: a pattern or a test
+/// past one of its limits is `domain-error`. A pattern with a backreference, a lookaround or a word boundary is run
+/// by backtracking, whose work is bounded but not linear in the text, so a host that evaluates patterns from a source
+/// it does not trust weighs that against [`EcmaScriptSubset`].
+#[derive(Clone, Copy, Debug, Default)]
+pub struct EcmaScript;
+
+impl EcmaScriptRegex for EcmaScript {
+    fn test(&self, pattern: &str, text: &str) -> Result<bool, IndeterminateReason> {
+        let compiled = trilean_regex::compile_ecmascript(pattern).map_err(|error| match error {
+            trilean_regex::EcmaScriptError::Invalid { .. } => IndeterminateReason {
+                code: IndeterminateCode::WrongType,
+                message: format!("'{pattern}' is not a valid regular expression pattern"),
+            },
+            limit @ trilean_regex::EcmaScriptError::Limit { .. } => IndeterminateReason {
+                code: IndeterminateCode::DomainError,
+                message: format!("'{pattern}' cannot be tested: {limit}"),
+            },
         })?;
         compiled.test(text).map_err(|error| IndeterminateReason {
             code: IndeterminateCode::DomainError,
