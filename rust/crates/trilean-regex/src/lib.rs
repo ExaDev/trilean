@@ -8,6 +8,7 @@
 
 mod ast;
 mod ecma;
+mod ecmascript;
 mod error;
 mod matcher;
 mod parser;
@@ -15,6 +16,10 @@ mod shorthand;
 
 pub use ast::{CharClassNode, CharRange, RegexNode, char_class_matches, range_contains};
 pub use ecma::{EcmaSubsetError, compile_ecmascript_subset, compile_ecmascript_subset_utf16};
+pub use ecmascript::{
+    EcmaScriptError, EcmaScriptPattern, EcmaScriptTestError, MAX_BACKTRACK_FRAMES,
+    compile_ecmascript, compile_ecmascript_utf16,
+};
 pub use error::{InputLimit, RegexInputError, RegexParseError, TestPatternError};
 pub use matcher::{
     CompiledPattern, MAX_INPUT_UNITS, MAX_STATES, MAX_WORK, compile_pattern, compile_pattern_utf16,
