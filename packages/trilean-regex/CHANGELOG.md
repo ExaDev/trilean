@@ -1,3 +1,9 @@
+## [2.1.0](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.28...trilean-regex%402.1.0) (2026-12-28)
+
+### Features
+
+* read the whole of an unflagged ECMAScript RegExp natively ([c0e8251](https://github.com/ExaDev/trilean/commit/c0e82514776466811c2df569997429896a3d5298))
+
 ## [2.0.28](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.27...trilean-regex%402.0.28) (2026-12-24)
 
 ### Build System
