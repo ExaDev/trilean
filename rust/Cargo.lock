@@ -265,6 +265,7 @@ name = "trilean-py"
 version = "0.0.0"
 dependencies = [
  "pyo3",
+ "pyo3-build-config",
  "serde_json",
  "trilean-eval",
  "trilean-json-shape",
