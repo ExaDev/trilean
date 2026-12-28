@@ -101,6 +101,15 @@ fn every_pattern_is_read_and_answered_as_the_engine_reads_and_answers_it() {
 }
 
 #[test]
+fn a_class_in_a_later_alternative_of_a_modifier_group_keeps_the_group_s_flags() {
+    // Node's V8 drops `i` from such a class, against the specification, so these are not in the table Node writes.
+    for (pattern, text) in [("(?i:x|[A-Z])", "a"), ("(?i:x|[A-Z])b", "ab")] {
+        let compiled = compile_ecmascript(pattern).expect("pattern");
+        assert_eq!(compiled.test(text), Ok(true), "{pattern} against {text}");
+    }
+}
+
+#[test]
 fn a_backtracking_pattern_that_would_run_for_ever_stops_at_the_work_limit() {
     let compiled = compile_ecmascript("^(a*)*\\1b$").expect("pattern");
     let text = format!("{}c", "a".repeat(64));

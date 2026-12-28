@@ -12,7 +12,12 @@
    generator), so a rerun writes the same file.
 
    With `--seed <number>` and `--count <number>` the generator writes another table of any size, which
-   `ECMASCRIPT_AGREEMENT=<file>` makes the test read instead, to search further than the committed one does. */
+   `ECMASCRIPT_AGREEMENT=<file>` makes the test read instead, to search further than the committed one does.
+
+   A difference such a search finds is not always the engine's: V8 (seen in Node 26) drops `i` from a character class in a
+   later alternative of a modifier group, so that `(?i:x|[A-Z])` does not match `a`, where JavaScriptCore and the
+   specification match it. Before changing the engine for a difference in a pattern with a modifier group, ask a second
+   engine. */
 const argument = (name, fallback) => {
   const at = process.argv.indexOf(name);
 
