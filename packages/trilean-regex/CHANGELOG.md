@@ -1,3 +1,9 @@
+## [2.1.1](https://github.com/ExaDev/trilean/compare/trilean-regex%402.1.0...trilean-regex%402.1.1) (2026-12-28)
+
+### Tests
+
+* pin the flags of a class in a modifier group, which V8 drops ([0c5d1d2](https://github.com/ExaDev/trilean/commit/0c5d1d2da04da1ee4adace3ac4faf0a85f98cff1))
+
 ## [2.1.0](https://github.com/ExaDev/trilean/compare/trilean-regex%402.0.28...trilean-regex%402.1.0) (2026-12-28)
 
 ### Features

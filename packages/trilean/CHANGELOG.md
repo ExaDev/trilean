@@ -1,3 +1,14 @@
+## [3.10.1](https://github.com/ExaDev/trilean/compare/trilean%403.10.0...trilean%403.10.1) (2026-12-28)
+
+### Tests
+
+* pin the flags of a class in a modifier group, which V8 drops ([0c5d1d2](https://github.com/ExaDev/trilean/commit/0c5d1d2da04da1ee4adace3ac4faf0a85f98cff1))
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.1.1
+
 ## [3.10.0](https://github.com/ExaDev/trilean/compare/trilean%403.9.8...trilean%403.10.0) (2026-12-28)
 
 ### Features

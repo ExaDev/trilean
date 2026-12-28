@@ -1,3 +1,11 @@
+## [3.1.10](https://github.com/ExaDev/trilean/compare/trilean-sql%403.1.9...trilean-sql%403.1.10) (2026-12-28)
+
+
+### Dependencies
+
+- Updated trilean-regex to 2.1.1
+- Updated trilean to 3.10.1
+
 ## [3.1.9](https://github.com/ExaDev/trilean/compare/trilean-sql%403.1.8...trilean-sql%403.1.9) (2026-12-28)
 
 
