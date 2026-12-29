@@ -1,3 +1,9 @@
+## [3.10.3](https://github.com/ExaDev/trilean/compare/trilean%403.10.2...trilean%403.10.3) (2026-12-29)
+
+### Build System
+
+* **deps-dev:** bump tsx from 4.23.15 to 4.23.16 ([1b38be1](https://github.com/ExaDev/trilean/commit/1b38be1e802ee2f4b6258dca41859874cd52d969))
+
 ## [3.10.2](https://github.com/ExaDev/trilean/compare/trilean%403.10.1...trilean%403.10.2) (2026-12-29)
 
 ### Build System
