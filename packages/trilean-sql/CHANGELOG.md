@@ -1,3 +1,14 @@
+## [3.1.11](https://github.com/ExaDev/trilean/compare/trilean-sql%403.1.10...trilean-sql%403.1.11) (2026-12-29)
+
+### Build System
+
+* **deps-dev:** bump tsdown from 0.23.10 to 0.23.11 ([6787907](https://github.com/ExaDev/trilean/commit/67879071468ac6a636db965bf9c46fb2604a9740))
+
+
+### Dependencies
+
+- Updated trilean to 3.10.2
+
 ## [3.1.10](https://github.com/ExaDev/trilean/compare/trilean-sql%403.1.9...trilean-sql%403.1.10) (2026-12-28)
 
 
